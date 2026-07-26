@@ -1,0 +1,23 @@
+[project]
+name = "pdf-extractor"
+version = "0.1.0"
+description = "Extrator e reconstrutor de PDF estruturado para Markdown fiel ao layout original, para consumo por LLMs."
+readme = "README.md"
+authors = [
+    { name = "sjacuru", email = "sjacuru@gmail.com" }
+]
+requires-python = ">=3.11"
+dependencies = [
+    "pymupdf>=1.28.0",
+    "shapely>=2.1.2",
+]
+
+[build-system]
+requires = ["uv_build>=0.11.32,<0.12.0"]
+build-backend = "uv_build"
+
+[dependency-groups]
+dev = [
+    "pillow>=12.3.0",
+    "pytest>=9.1.1",
+]
