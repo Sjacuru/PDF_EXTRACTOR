@@ -1,0 +1,93 @@
+"""Unica forma correta de conectar via SSH na maquina canonica -- ponto
+central para nao repetir (ou "esquecer") a logica de preferencia de rede em
+cada script novo. Qualquer coisa que precise SSH/SFTP na maquina canonica
+deve importar daqui, nunca reescrever `paramiko.SSHClient()` com IP fixo.
+
+Sempre prefere a rede local (mais estavel; a rota publica teve quedas
+consistentes em 2026-09-11, ver CLAUDE.md) e autentica por chave, nunca por
+senha (a senha em .env e so backup historico).
+"""
+
+from __future__ import annotations
+
+import socket
+from pathlib import Path
+
+import paramiko
+
+RAIZ_PROJETO = Path(__file__).resolve().parents[2]
+
+
+def carregar_env(caminho: Path = RAIZ_PROJETO / ".env") -> dict[str, str]:
+    valores = {}
+    for linha in caminho.read_text(encoding="utf-8").splitlines():
+        linha = linha.strip()
+        if not linha or linha.startswith("#") or "=" not in linha:
+            continue
+        chave, _, valor = linha.partition("=")
+        valores[chave.strip()] = valor.strip().strip('"')
+    return valores
+
+
+def host_alcancavel(ip: str, porta: int = 22, timeout: float = 2.0) -> bool:
+    try:
+        with socket.create_connection((ip, porta), timeout=timeout):
+            return True
+    except OSError:
+        return False
+
+
+def escolher_ip(env: dict[str, str] | None = None) -> str:
+    env = env or carregar_env()
+    ip_local = env.get("MAQUINA_CANONICA_IP_LOCAL")
+    if ip_local and host_alcancavel(ip_local):
+        return ip_local
+    return env["MAQUINA_CANONICA_IP_PUBLICO"]
+
+
+def conectar(env: dict[str, str] | None = None, timeout: float = 15.0) -> paramiko.SSHClient:
+    """Conecta na maquina canonica: rede local se alcancavel, senao IP
+    publico; sempre por chave. Devolve o cliente ja conectado -- quem chama
+    e responsavel por fechar (`cliente.close()`)."""
+    env = env or carregar_env()
+    ip = escolher_ip(env)
+    usuario = env["MAQUINA_CANONICA_SSH_USER"]
+    caminho_chave = Path(
+        env.get("MAQUINA_CANONICA_SSH_KEY_PATH", "~/.ssh/pdf_extractor_maquina_canonica")
+    ).expanduser()
+
+    cliente = paramiko.SSHClient()
+    cliente.set_missing_host_key_policy(paramiko.AutoAddPolicy())
+    cliente.connect(ip, username=usuario, key_filename=str(caminho_chave), timeout=timeout)
+    return cliente
+
+
+def rodar_comando(cliente: paramiko.SSHClient, comando: str) -> tuple[str, str, int]:
+    """Roda um comando ja aberto na conexao e devolve (stdout, stderr, codigo)."""
+    _, stdout, stderr = cliente.exec_command(comando)
+    saida = stdout.read().decode("utf-8", errors="replace")
+    codigo = stdout.channel.recv_exit_status()
+    erro = stderr.read().decode("utf-8", errors="replace")
+    return saida, erro, codigo
+
+
+def enviar_e_rodar_script(
+    cliente: paramiko.SSHClient, *scripts_locais: Path
+) -> tuple[str, str, int]:
+    """Sobe um ou mais .ps1 via SFTP para a pasta de scripts do projeto na
+    maquina remota e roda o ULTIMO deles com `-File` (os anteriores, se
+    houver, sao so dependencias como `comum.ps1`). Devolve (stdout, stderr,
+    codigo) do script principal."""
+    sftp = cliente.open_sftp()
+    saida, _, _ = rodar_comando(cliente, 'powershell -NoProfile -Command "Write-Output $env:USERPROFILE"')
+    userprofile = saida.strip()
+    pasta_remota = f"{userprofile}\\pdf_extractor_scripts".replace("\\", "/")
+    rodar_comando(cliente, f'powershell -NoProfile -Command "New-Item -ItemType Directory -Force -Path \'{pasta_remota}\' | Out-Null"')
+
+    for script_local in scripts_locais:
+        sftp.put(str(script_local), f"{pasta_remota}/{script_local.name}")
+    sftp.close()
+
+    caminho_remoto = f"{pasta_remota}/{scripts_locais[-1].name}".replace("/", "\\")
+    comando = f'powershell -NoProfile -ExecutionPolicy Bypass -File "{caminho_remoto}"'
+    return rodar_comando(cliente, comando)

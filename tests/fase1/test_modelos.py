@@ -26,8 +26,18 @@ def test_bounding_box_valido_e_aceito() -> None:
 @pytest.mark.parametrize(
     ("x0", "y0", "x1", "y1"),
     [
-        (10.0, 20.0, 10.0, 220.0),  # x1 == x0: largura zero
-        (10.0, 20.0, 110.0, 20.0),  # y1 == y0: altura zero
+        (10.0, 20.0, 10.0, 220.0),  # x1 == x0: linha vertical pura
+        (10.0, 20.0, 110.0, 20.0),  # y1 == y0: linha horizontal pura
+    ],
+)
+def test_bounding_box_degenerado_e_aceito(x0: float, y0: float, x1: float, y1: float) -> None:
+    caixa = BoundingBox(x0=x0, y0=y0, x1=x1, y1=y1)
+    assert (caixa.x0, caixa.y0, caixa.x1, caixa.y1) == (x0, y0, x1, y1)
+
+
+@pytest.mark.parametrize(
+    ("x0", "y0", "x1", "y1"),
+    [
         (110.0, 20.0, 10.0, 220.0),  # x1 < x0
         (10.0, 220.0, 110.0, 20.0),  # y1 < y0
     ],

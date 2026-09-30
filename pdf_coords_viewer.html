@@ -1,0 +1,170 @@
+<!-- python -m http.server 8000 -- Para executar o servidor local -->
+
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8"/>
+<title>PDF coords viewer</title>
+<style>
+#toolbar{position:sticky;top:0;z-index:999;padding:8px;background:#eee;display:flex;gap:8px;align-items:center}
+#coordInputs{margin-left:12px;display:flex;gap:6px;align-items:center;flex-wrap:nowrap;overflow:auto;white-space:nowrap}
+  body{font-family:sans-serif;margin:0}
+  <div style="margin-left:12px;display:flex;gap:6px;align-items:center">
+    <label>x0: <input id="x0" type="number" step="0.1" style="width:90px" placeholder="pts"></label>
+    <label>y0: <input id="y0" type="number" step="0.1" style="width:90px" placeholder="pts"></label>
+    <label>x1: <input id="x1" type="number" step="0.1" style="width:90px" placeholder="pts"></label>
+    <label>y1: <input id="y1" type="number" step="0.1" style="width:90px" placeholder="pts"></label>
+    <button id="drawBtn">Desenhar</button>
+    <button id="clearBtn">Limpar</button>
+  </div>
+
+  #toolbar{padding:8px;background:#eee;display:flex;gap:8px;align-items:center}
+  #canvasWrap{position:relative}
+  #overlay{position:absolute;left:0;top:0;z-index:10}
+  #pdfCanvas{display:block;z-index:1}
+  #coords{position:fixed;right:8px;bottom:8px;background:#000;color:#fff;padding:6px;border-radius:4px;opacity:.85}
+</style>
+</head>
+<body>
+<div id="toolbar">
+  <input id="file" type="file" accept="application/pdf"/>
+  <label>Scale: <input id="scale" type="number" value="1.5" step="0.1" style="width:70px"></label>
+  <button id="prev">◀</button><span id="pageInfo">-</span><button id="next">▶</button>
+</div>
+<div id="coordInputs"> 
+  <label>x0: <input id="x0" type="number" step="0.1" style="width:90px" placeholder="pts"></label> <label>y0: <input id="y0" type="number" step="0.1" style="width:90px" placeholder="pts"></label> <label>x1: <input id="x1" type="number" step="0.1" style="width:90px" placeholder="pts"></label> <label>y1: <input id="y1" type="number" step="0.1" style="width:90px" placeholder="pts"></label> <button id="drawBtn">Desenhar</button> <button id="clearBtn">Limpar</button> </div>
+<div id="canvasWrap">
+  <canvas id="pdfCanvas"></canvas>
+  <canvas id="overlay"></canvas>
+</div>
+<div id="coords">x: -, y: - (pdf pts)</div>
+
+<script src="https://unpkg.com/pdfjs-dist@3.7.107/build/pdf.min.js"></script>
+<script>
+const fileEl = document.getElementById('file');
+const scaleEl = document.getElementById('scale');
+const canvas = document.getElementById('pdfCanvas');
+const overlay = document.getElementById('overlay');
+const ctx = canvas.getContext('2d');
+const octx = overlay.getContext('2d');
+const coords = document.getElementById('coords');
+const pageInfo = document.getElementById('pageInfo');
+let pdfDoc = null, pageNum = 1, scale = parseFloat(scaleEl.value), viewport;
+
+pdfjsLib.GlobalWorkerOptions.workerSrc = 'https://unpkg.com/pdfjs-dist@3.7.107/build/pdf.worker.min.js';
+
+fileEl.onchange = async (e) => {
+  const file = e.target.files[0];
+  if (!file) return;
+  const array = await file.arrayBuffer();
+  pdfDoc = await pdfjsLib.getDocument({data: array}).promise;
+  pageNum = 1;
+  renderPage();
+};
+
+scaleEl.onchange = () => { scale = parseFloat(scaleEl.value); if (pdfDoc) renderPage(); }
+document.getElementById('prev').onclick = () => { if (pageNum>1){pageNum--; renderPage()} }
+document.getElementById('next').onclick = () => { if (pageNum < pdfDoc.numPages){pageNum++; renderPage()} }
+
+async function renderPage(){
+  const page = await pdfDoc.getPage(pageNum);
+  viewport = page.getViewport({scale});
+  canvas.width = Math.round(viewport.width);
+  canvas.height = Math.round(viewport.height);
+  overlay.width = canvas.width;
+  overlay.height = canvas.height;
+  const renderContext = {canvasContext: ctx, viewport};
+  await page.render(renderContext).promise;
+  pageInfo.textContent = `${pageNum} / ${pdfDoc.numPages}`;
+  octx.clearRect(0,0,overlay.width,overlay.height);
+}
+
+function canvasToPdfPoints(x_px, y_px){
+  // pdf pts = canvas_px / scale — usar origem top-left para casar com PDF_Extractor
+  const x_pt = x_px / scale;
+  const y_pt = y_px / scale;
+  return { x_pt, y_pt };
+}
+
+overlay.addEventListener('mousemove', (ev) => {
+  const rect = overlay.getBoundingClientRect();
+  const x = ev.clientX - rect.left;
+  const y = ev.clientY - rect.top;
+  const p = canvasToPdfPoints(x, y);
+  coords.textContent = `x: ${p.x_pt.toFixed(2)}, y: ${p.y_pt.toFixed(2)} pts  —  px: ${Math.round(x)}, ${Math.round(y)}`;
+});
+
+overlay.addEventListener('mouseleave', () => coords.textContent = 'x: -, y: - (pdf pts)');
+</script>
+<script>
+// Inicializador robusto: liga os inputs/botões após o DOM carregar
+document.addEventListener('DOMContentLoaded', () => {
+  try {
+    const canvas = document.getElementById('pdfCanvas');
+    const overlay = document.getElementById('overlay');
+    const scaleEl = document.getElementById('scale');
+    const drawBtn = document.getElementById('drawBtn');
+    const clearBtn = document.getElementById('clearBtn');
+    const x0El = document.getElementById('x0');
+    const y0El = document.getElementById('y0');
+    const x1El = document.getElementById('x1');
+    const y1El = document.getElementById('y1');
+
+    if (!canvas || !overlay) return;
+    const octx = overlay.getContext('2d');
+
+    const getScale = () => {
+      const s = parseFloat(scaleEl?.value);
+      return Number.isFinite(s) ? s : 1.0;
+    };
+
+    function ptsToCanvasPx(x_pt, y_pt){
+      const x_px = x_pt * scale;
+      const y_px = y_pt * scale; // sem inversão Y
+      return { x: x_px, y: y_px };
+    }
+
+    function clearOverlay(){
+      octx.clearRect(0,0,overlay.width,overlay.height);
+    }
+
+    function drawLineFromInputs(){
+      const x0 = parseFloat(x0El.value);
+      const y0 = parseFloat(y0El.value);
+      const x1 = parseFloat(x1El.value);
+      const y1 = parseFloat(y1El.value);
+      if ([x0,y0,x1,y1].some(v=>Number.isNaN(v))){
+        alert('Preencha os quatro valores em pontos (x0,y0,x1,y1).');
+        return;
+      }
+      if (!canvas.width || !canvas.height){
+        alert('Espere a página renderizar antes de desenhar. Recarregue se necessário.');
+        return;
+      }
+      clearOverlay();
+      const p0 = ptsToCanvasPx(x0,y0);
+      const p1 = ptsToCanvasPx(x1,y1);
+      octx.beginPath();
+      octx.moveTo(p0.x, p0.y);
+      octx.lineTo(p1.x, p1.y);
+      octx.lineWidth = Math.max(2, Math.round(3 * (getScale()/1.5)));
+      octx.strokeStyle = 'rgba(255,0,0,0.95)';
+      octx.stroke();
+      console.log('Desenhado (pts->px):', p0, p1);
+    }
+
+    if (drawBtn) drawBtn.addEventListener('click', drawLineFromInputs);
+    if (clearBtn) clearBtn.addEventListener('click', clearOverlay);
+
+    // pressionar Enter em qualquer input desenha
+    [x0El,y0El,x1El,y1El].forEach(el=>{
+      if (!el) return;
+      el.addEventListener('keydown', (e)=>{ if (e.key === 'Enter') drawLineFromInputs(); });
+    });
+
+    console.log('Viewer controls initialized');
+  } catch(err){ console.error('init error', err); }
+});
+</script>
+</body>
+</html>
