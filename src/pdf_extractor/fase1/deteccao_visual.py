@@ -20,7 +20,7 @@ import fitz
 from PIL import Image 
 from surya.detection import DetectionPredictor
 
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 
 
 def _rasterizar_pagina(pagina: fitz.Page, dpi: int) -> Image.Image:

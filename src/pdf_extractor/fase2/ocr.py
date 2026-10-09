@@ -27,8 +27,7 @@ from surya.inference.util import detect_repeat_token
 from surya.recognition import RecognitionPredictor
 from surya.settings import settings
 
-from pdf_extractor.fase1.modelos import BoundingBox
-from pdf_extractor.fase2.modelos import FalhaRegistrada, TipoFalha
+from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, TipoFalha
 
 # DPI de OCR. A Fase 1 rasteriza a 150 DPI para *detectar* onde há texto;
 # ler é outro requisito e ganha parâmetro próprio (testado: 150 e 300 deram

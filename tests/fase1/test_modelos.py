@@ -1,15 +1,14 @@
-"""Testes do modelo de dados central da Fase 1 (pdf_extractor.fase1.modelos).
+"""Testes do modelo de dados central da Fase 1 (pdf_extractor.modelos).
 
 Cobre as invariantes aplicadas em __post_init__: um BoundingBox precisa ter
-área positiva, e contem_texto só faz sentido para objetos do tipo IMAGEM.
-Não é teste de fidelidade de extração (isso é papel dos golden-files,
-quando a Fase 1 estiver completa) — é validação da estrutura de dados em
-si, isolada de qualquer PDF real.
+área positiva e contem_texto só faz sentido para objetos do tipo IMAGEM.
+Não é teste de fidelidade de extração (isso é papel dos golden-files) — é
+validação da estrutura de dados em si, isolada de qualquer PDF real.
 """
 
 import pytest
 
-from pdf_extractor.fase1.modelos import (
+from pdf_extractor.modelos import (
     BoundingBox,
     ConflitoRegistrado,
     ObjetoGeometrico,

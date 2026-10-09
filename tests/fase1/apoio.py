@@ -2,7 +2,7 @@
 de teste em si (sem prefixo `test_`, o pytest não tenta coletar daqui).
 """
 
-from pdf_extractor.fase1.modelos import ObjetoGeometrico
+from pdf_extractor.modelos import ObjetoGeometrico
 
 
 def renderizar_resumo_md(nome_documento: str, paginas: list[list[ObjetoGeometrico]]) -> str:

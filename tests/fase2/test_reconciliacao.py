@@ -11,9 +11,17 @@ from __future__ import annotations
 
 import pytest
 
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 from pdf_extractor.fase2.classificacao import ObjetoRoteado, Roteamento
-from pdf_extractor.fase2.modelos import CelulaTabela, EstruturaTabela, Proveniencia, TipoFalha
+from pdf_extractor.modelos import (
+    BoundingBox,
+    CelulaTabela,
+    EstruturaTabela,
+    ObjetoGeometrico,
+    Origem,
+    Proveniencia,
+    TipoFalha,
+    TipoObjeto,
+)
 from pdf_extractor.fase2.ocr import BlocoOCR, ResultadoOCRPagina
 from pdf_extractor.fase2.reconciliacao import (
     COBERTURA_MINIMA_CELULA,
@@ -359,7 +367,7 @@ def test_reconciliar_pagina_nao_toca_objetos_roteados_a_vlm() -> None:
 
 
 def test_reconciliar_pagina_agrega_falhas_do_item_4() -> None:
-    from pdf_extractor.fase2.modelos import FalhaRegistrada
+    from pdf_extractor.modelos import FalhaRegistrada
 
     falha_loop = FalhaRegistrada(
         tipo=TipoFalha.LOOP, tentativas=2, pagina=1, bbox=BoundingBox(0, 0, 1, 1), mensagem="loop"
@@ -369,3 +377,188 @@ def test_reconciliar_pagina_agrega_falhas_do_item_4() -> None:
     _, falhas = reconciliar_pagina(1, [], ocr)
 
     assert falha_loop in falhas
+
+
+# --- texto nativo sob o bloco do OCR (reabertura do item 5) --------------------
+
+
+def texto_nativo(bbox: BoundingBox, conteudo: str) -> ObjetoGeometrico:
+    return objeto(bbox, tipo=TipoObjeto.TEXTO_CORRIDO, conteudo=conteudo)
+
+
+def test_bloco_heading_sobre_texto_nativo_transfere_rotulo_e_nivel_sem_duplicar() -> None:
+    """O bug que reabriu o item: um bloco do OCR sobre um parágrafo nativo
+    virava um segundo objeto com o mesmo texto. Agora só o nativo fica —
+    texto exato da Fase 1, rótulo e nível do bloco."""
+    titulo = texto_nativo(BoundingBox(50, 100, 500, 130), "1. APRESENTAÇÃO")
+    ocr = resultado_ocr(
+        [bloco(BoundingBox(48, 98, 502, 132), conteudo="<h2>1. APRESENTAÇÃO</h2>", rotulo="SectionHeader")]
+    )
+
+    finais, falhas = reconciliar_pagina(1, [ObjetoRoteado(titulo, Roteamento.NENHUMA)], ocr)
+
+    [final] = finais
+    assert final is titulo
+    assert final.proveniencia is Proveniencia.NATIVA
+    assert final.rotulo_semantico == "SectionHeader"
+    assert final.conteudo == "<h2>1. APRESENTAÇÃO</h2>"
+    assert falhas == []
+
+
+def test_bloco_paragrafo_sobre_nativo_transfere_so_o_rotulo() -> None:
+    paragrafo = texto_nativo(BoundingBox(50, 100, 500, 130), "Texto do parágrafo.")
+    ocr = resultado_ocr([bloco(BoundingBox(48, 98, 502, 132), conteudo="<p>Texto do parágrafo.</p>", rotulo="Text")])
+
+    [final], _ = reconciliar_pagina(1, [ObjetoRoteado(paragrafo, Roteamento.NENHUMA)], ocr)
+
+    assert final.rotulo_semantico == "Text"
+    assert final.conteudo == "<p>Texto do parágrafo.</p>"
+
+
+def test_bloco_listgroup_rotula_mas_nao_transfere_estrutura_de_lista() -> None:
+    """A estrutura da lista está distribuída pelo HTML do bloco; reparti-la
+    entre objetos nativos é o alinhamento que o DAN-0006 recusou."""
+    item = texto_nativo(BoundingBox(50, 100, 500, 130), "primeiro item")
+    ocr = resultado_ocr(
+        [bloco(BoundingBox(48, 98, 502, 132), conteudo="<ul><li>primeiro item</li></ul>", rotulo="ListGroup")]
+    )
+
+    [final], _ = reconciliar_pagina(1, [ObjetoRoteado(item, Roteamento.NENHUMA)], ocr)
+
+    assert final.rotulo_semantico == "ListGroup"
+    assert final.conteudo == "<p>primeiro item</p>"
+
+
+def test_bloco_de_titulo_que_invade_o_paragrafo_de_baixo_rotula_so_o_titulo() -> None:
+    """A bbox do bloco é estimativa do VLM: o bloco do título toca o
+    parágrafo seguinte, mas o texto do bloco só explica o título — o
+    parágrafo não vira heading, e o bloco não vira objeto novo."""
+    titulo = texto_nativo(BoundingBox(50, 100, 500, 112), "Título da seção")
+    paragrafo = texto_nativo(BoundingBox(50, 116, 500, 200), "Texto do parágrafo nativo, logo abaixo do título.")
+    invasor = bloco(BoundingBox(48, 96, 502, 124), conteudo="<h2>Título da seção</h2>", rotulo="SectionHeader")
+    roteados = [ObjetoRoteado(titulo, Roteamento.NENHUMA), ObjetoRoteado(paragrafo, Roteamento.NENHUMA)]
+
+    finais, _ = reconciliar_pagina(1, roteados, resultado_ocr([invasor]))
+
+    assert finais == [titulo, paragrafo]
+    assert titulo.conteudo == "<h2>Título da seção</h2>"
+    assert paragrafo.rotulo_semantico is None
+    assert paragrafo.conteudo == "<p>Texto do parágrafo nativo, logo abaixo do título.</p>"
+
+
+def test_bbox_do_bloco_deslocada_nao_impede_o_rotulo_quando_o_texto_bate() -> None:
+    """Regressão da validação contra o manual real (página 4): o bloco
+    `SectionHeader` veio deslocado ~8 pt para cima, cobrindo só 54% da
+    área do título de 12 pt de altura — fração de área recusava o rótulo.
+    O critério é de texto: o bloco explica todas as palavras do nativo."""
+    titulo = texto_nativo(BoundingBox(106, 56, 209, 68), "1. APRESENTAÇÃO")
+    deslocado = bloco(BoundingBox(100, 48, 206, 63), conteudo="<h2>1. APRESENTAÇÃO</h2>", rotulo="SectionHeader")
+
+    [final], _ = reconciliar_pagina(1, [ObjetoRoteado(titulo, Roteamento.NENHUMA)], resultado_ocr([deslocado]))
+
+    assert final is titulo
+    assert final.rotulo_semantico == "SectionHeader"
+    assert final.conteudo == "<h2>1. APRESENTAÇÃO</h2>"
+
+
+def test_bloco_que_le_so_parte_do_nativo_nao_o_rotula() -> None:
+    """Título fundido ao parágrafo num bloco nativo só (DAN-0002): o bloco
+    `SectionHeader` explica o título, não o parágrafo — sem rótulo, texto
+    preservado como <p>."""
+    fundido = texto_nativo(BoundingBox(50, 100, 500, 200), "Título da seção Texto do parágrafo que o PyMuPDF fundiu ao título.")
+    cabecalho = bloco(BoundingBox(48, 98, 502, 114), conteudo="<h2>Título da seção</h2>", rotulo="SectionHeader")
+
+    [final], _ = reconciliar_pagina(1, [ObjetoRoteado(fundido, Roteamento.NENHUMA)], resultado_ocr([cabecalho]))
+
+    assert final.rotulo_semantico is None
+    assert final.conteudo.startswith("<p>Título da seção")
+
+
+def test_bloco_misto_sem_sobra_conta_o_glifo_no_nativo_e_nao_cria_objeto_de_ocr() -> None:
+    """Marcador de lista desenhado como vetor dentro de um parágrafo nativo:
+    o OCR lê "• Fiscalização do contrato", o nativo já diz "Fiscalização do
+    contrato" — o bloco não acrescenta nada."""
+    paragrafo = texto_nativo(BoundingBox(60, 100, 500, 130), "Fiscalização do contrato")
+    marcador = objeto(BoundingBox(50, 110, 56, 120))  # vetor, roteado a OCR
+    ocr = resultado_ocr([bloco(BoundingBox(48, 98, 502, 132), conteudo="<p>• Fiscalização do contrato</p>")])
+    roteados = [ObjetoRoteado(marcador, Roteamento.ABSORVIDO_OCR), ObjetoRoteado(paragrafo, Roteamento.NENHUMA)]
+
+    finais, falhas = reconciliar_pagina(1, roteados, ocr)
+
+    [final] = finais
+    assert final is paragrafo
+    assert final.glifos_absorvidos == 1
+    assert falhas == []
+
+
+def test_bloco_misto_com_sobra_gera_objeto_de_ocr_so_com_a_sobra() -> None:
+    """Imagem com texto segmentada junto com a legenda nativa: o objeto de
+    OCR fica com o que o nativo não explica, na bbox exata da imagem."""
+    legenda = texto_nativo(BoundingBox(50, 300, 500, 320), "Figura 3 – Fluxo de fiscalização")
+    imagem = ObjetoGeometrico(
+        bbox=BoundingBox(50, 100, 500, 290), tipo_preliminar=TipoObjeto.IMAGEM, origem=Origem.NATIVO, contem_texto=True
+    )
+    ocr = resultado_ocr(
+        [
+            bloco(
+                BoundingBox(48, 98, 502, 322),
+                conteudo="<p>ETAPAS DO FLUXO: planejar, executar, medir Figura 3 – Fluxo de fiscalização</p>",
+            )
+        ]
+    )
+    roteados = [ObjetoRoteado(imagem, Roteamento.ABSORVIDO_OCR), ObjetoRoteado(legenda, Roteamento.NENHUMA)]
+
+    finais, _ = reconciliar_pagina(1, roteados, ocr)
+
+    de_ocr = next(f for f in finais if f.proveniencia is Proveniencia.OCR)
+    assert de_ocr.conteudo == "<p>ETAPAS DO FLUXO: planejar, executar, medir</p>"
+    assert de_ocr.bbox == imagem.bbox
+    assert de_ocr.glifos_absorvidos == 1
+    assert legenda in finais
+    assert legenda.conteudo == "<p>Figura 3 – Fluxo de fiscalização</p>"
+
+
+def test_bloco_sobre_nativo_com_texto_a_mais_e_sem_absorvido_vira_objeto_so_com_a_sobra() -> None:
+    """O antigo "fantasma" (bloco sem absorvido vira objeto com a bbox do
+    bloco) continua existindo, restrito ao que o nativo não explica."""
+    paragrafo = texto_nativo(BoundingBox(50, 100, 500, 130), "Texto nativo do parágrafo.")
+    carimbado = bloco(BoundingBox(48, 98, 502, 160), conteudo="<p>Texto nativo do parágrafo. CONFIDENCIAL</p>")
+
+    finais, _ = reconciliar_pagina(1, [ObjetoRoteado(paragrafo, Roteamento.NENHUMA)], resultado_ocr([carimbado]))
+
+    de_ocr = next(f for f in finais if f.proveniencia is Proveniencia.OCR)
+    assert de_ocr.conteudo == "<p>CONFIDENCIAL</p>"
+    assert de_ocr.bbox == carimbado.bbox
+    assert de_ocr.origem is Origem.VISUAL
+    assert de_ocr.glifos_absorvidos == 0
+    assert paragrafo in finais
+
+
+def test_dois_blocos_sobre_o_mesmo_nativo_o_primeiro_na_ordem_do_ocr_rotula() -> None:
+    titulo = texto_nativo(BoundingBox(50, 100, 500, 130), "Título")
+    blocos = [
+        bloco(BoundingBox(48, 98, 502, 132), conteudo="<h2>Título</h2>", rotulo="SectionHeader"),
+        bloco(BoundingBox(48, 98, 502, 132), conteudo="<p>Título</p>", rotulo="Text"),
+    ]
+
+    [final], _ = reconciliar_pagina(1, [ObjetoRoteado(titulo, Roteamento.NENHUMA)], resultado_ocr(blocos))
+
+    assert final.rotulo_semantico == "SectionHeader"
+    assert final.conteudo == "<h2>Título</h2>"
+
+
+def test_nativo_consumido_por_celula_nao_e_rotulado_e_bloco_sobre_ele_nao_vira_fantasma() -> None:
+    """Célula não é heading; mas o texto da célula ainda explica o bloco do
+    OCR que a cobre, então o bloco não vira objeto."""
+    celula = CelulaTabela(linha=0, coluna=0, bbox=BoundingBox(0, 0, 50, 20))
+    vetor = objeto(BoundingBox(0, 0, 50, 20))
+    vetor.estrutura_tabela = EstruturaTabela(n_linhas=1, n_colunas=1, celulas=(celula,))
+    nativo = texto_nativo(BoundingBox(5, 5, 45, 15), "cabeçalho")
+    ocr = resultado_ocr([bloco(BoundingBox(0, 0, 50, 20), conteudo="<p>cabeçalho</p>", rotulo="SectionHeader")])
+    roteados = [ObjetoRoteado(vetor, Roteamento.PARSER_TABELA), ObjetoRoteado(nativo, Roteamento.NENHUMA)]
+
+    finais, _ = reconciliar_pagina(1, roteados, ocr)
+
+    [tabela] = finais
+    assert tabela.estrutura_tabela.celulas[0].conteudo == "<p>cabeçalho</p>"
+    assert nativo.rotulo_semantico is None

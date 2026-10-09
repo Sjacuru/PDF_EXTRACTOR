@@ -24,6 +24,15 @@ _Avoid_: máscara, área coberta
 **Glifo Vetorial**: caractere desenhado como contorno vetorial, em vez de texto selecionável ou de imagem rasterizada.
 _Avoid_: letra vetorizada, curva de texto
 
+**Bloco Repetido**: conjunto de Objetos Geométricos que ocupam a mesma posição em duas ou mais páginas com o mesmo conteúdo, ou variando só por um contador de página.
+_Avoid_: cabeçalho, rodapé (são os casos comuns, mas a detecção não presume margem), boilerplate
+
+**Continuidade de Tabela**: ligação entre dois Objetos Geométricos de páginas consecutivas que são trechos de uma mesma tabela.
+_Avoid_: tabela fundida, tabela mesclada, tabela multipágina
+
+**Sobra do OCR**: texto de um bloco do OCR de página inteira que o texto nativo por baixo do bloco não explica.
+_Avoid_: resto, diferença, texto extra, fantasma
+
 **Golden-file**: arquivo de saída aprovado manualmente por um humano e versionado, contra o qual execuções futuras são comparadas automaticamente.
 _Avoid_: fixture, snapshot, baseline
 
@@ -35,6 +44,9 @@ _Avoid_: fixture, snapshot, baseline
 - Um **Objeto Geométrico** que tenha conteúdo tem exatamente uma **Proveniência**
 - Um ou mais **Glifo Vetorial** compõem uma linha de texto
 - As Bounding Boxes de origem nativa de uma Página compõem sua **Cobertura Nativa**
+- Um **Bloco Repetido** reúne dois ou mais **Objeto Geométrico**, no máximo um por página
+- Uma **Continuidade de Tabela** liga exatamente dois **Objeto Geométrico**, um em cada página de um par consecutivo
+- Um bloco do OCR com texto nativo por baixo produz zero ou uma **Sobra do OCR**; sem texto nativo por baixo, o bloco inteiro é conteúdo
 
 ## Exemplo de diálogo
 
@@ -48,3 +60,4 @@ _Avoid_: fixture, snapshot, baseline
 - **"origem"** vinha sendo usada tanto para "quem achou a geometria" quanto para "quem produziu o texto" — resolvido: **Origem** é exclusivamente sobre geometria; conteúdo usa **Proveniência**. São eixos independentes: uma imagem tem Origem nativa e Proveniência de OCR.
 - **"vetor gráfico"** vinha sendo usado indistintamente para tabela, glifo e desenho decorativo — resolvido: é a classificação **preliminar** da Fase 1, deliberadamente indiferenciada; distinguir os três é trabalho da Fase 2.
 - **"golden-file"** vinha sendo confundido com os arquivos `saida_exemplo_*.md` — resolvido: só é Golden-file o que foi aprovado por um humano e é comparado automaticamente; arquivo que apenas se regenera para inspeção não é Golden-file.
+- **"rótulo semântico"** vinha sendo lido como atributo exclusivo de objeto cujo conteúdo veio do OCR — resolvido: é o julgamento de leiaute do OCR sobre uma região, carregado por qualquer Objeto Geométrico que represente a região, inclusive texto nativo (a Proveniência continua nativa).

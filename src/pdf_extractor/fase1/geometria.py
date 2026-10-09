@@ -13,7 +13,7 @@ from collections.abc import Sequence
 import shapely
 from shapely.geometry.base import BaseGeometry
 
-from pdf_extractor.fase1.modelos import BoundingBox
+from pdf_extractor.modelos import BoundingBox
 
 
 def _proximos(a: BoundingBox, b: BoundingBox, tolerancia: float) -> bool:

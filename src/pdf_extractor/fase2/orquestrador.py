@@ -23,10 +23,16 @@ from surya.inference.backends.llamacpp import LlamaCppBackend
 from surya.inference.backends.spawn import SpawnError
 from surya.recognition import RecognitionPredictor
 
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, TipoObjeto
 from pdf_extractor.fase2.classificacao import ObjetoRoteado, Roteamento, classificar_pagina
 from pdf_extractor.fase2.descricao import DPI_DESCRICAO, descrever_pagina
-from pdf_extractor.fase2.modelos import FalhaRegistrada, Proveniencia, TipoFalha
+from pdf_extractor.modelos import (
+    BoundingBox,
+    FalhaRegistrada,
+    ObjetoGeometrico,
+    Proveniencia,
+    TipoFalha,
+    TipoObjeto,
+)
 from pdf_extractor.fase2.ocr import DPI_OCR, ResultadoOCRPagina, configurar_ambiente_ocr, ocr_pagina
 from pdf_extractor.fase2.reconciliacao import reconciliar_pagina
 from pdf_extractor.fase2.tabela import reconstruir_tabela

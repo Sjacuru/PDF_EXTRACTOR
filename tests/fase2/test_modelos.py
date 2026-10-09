@@ -11,13 +11,16 @@ import sys
 
 import pytest
 
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
-from pdf_extractor.fase2.modelos import (
+from pdf_extractor.modelos import (
+    BoundingBox,
     CelulaTabela,
     EstruturaTabela,
     FalhaRegistrada,
+    ObjetoGeometrico,
+    Origem,
     Proveniencia,
     TipoFalha,
+    TipoObjeto,
 )
 
 BBOX = BoundingBox(x0=10.0, y0=20.0, x1=110.0, y1=220.0)
@@ -26,30 +29,36 @@ BBOX = BoundingBox(x0=10.0, y0=20.0, x1=110.0, y1=220.0)
 # --- Independência entre as fases -----------------------------------------
 
 
-def test_importar_fase1_nao_carrega_fase2_em_runtime() -> None:
-    """A anotação de tipo não pode virar dependência real.
+def test_importar_fase1_nao_carrega_logica_da_fase2_em_runtime() -> None:
+    """Fase 1 não pode depender da lógica da Fase 2 em runtime.
 
-    Os campos novos de `ObjetoGeometrico` são anotados com tipos da Fase 2,
-    importados apenas sob `TYPE_CHECKING`. Como `fase1/modelos.py` usa
-    `from __future__ import annotations`, as anotações ficam como string e
-    o módulo da Fase 2 nunca é carregado por causa delas.
+    Antes da promoção do modelo compartilhado (`pdf_extractor/modelos.py`),
+    esta garantia era sobre `fase1/modelos.py` não carregar `fase2/modelos.py`
+    por causa da anotação de tipo dos campos que a Fase 2 acrescentava a
+    `ObjetoGeometrico`. Com o modelo compartilhado, `pdf_extractor.modelos`
+    é importado pelos dois lados de propósito — não é isso que se audita
+    mais. O que continua importando é que a **lógica** da Fase 1
+    (introspecção nativa, geometria, detecção visual, fusão, orquestrador)
+    não carregue a **lógica** da Fase 2 (classificação, tabela, OCR,
+    reconciliação, descrição, orquestrador).
 
-    Roda em subprocesso limpo porque, no processo de teste, os imports do
-    topo deste arquivo já teriam carregado a Fase 2 — o teste não teria
-    como falhar mesmo se a regressão existisse.
+    Roda em subprocesso limpo pelo mesmo motivo de sempre: no processo de
+    teste, outros imports já teriam carregado a Fase 2 de qualquer forma,
+    e o teste não teria como falhar mesmo se a regressão existisse.
     """
     codigo = (
         "import sys; "
-        "import pdf_extractor.fase1.modelos; "
-        "print('pdf_extractor.fase2.modelos' in sys.modules)"
+        "import pdf_extractor.fase1.orquestrador; "
+        "modulos_fase2 = sorted(m for m in sys.modules if m.startswith('pdf_extractor.fase2')); "
+        "print(modulos_fase2)"
     )
     resultado = subprocess.run(
         [sys.executable, "-c", codigo], capture_output=True, text=True, check=True
     )
-    assert resultado.stdout.strip() == "False", (
-        "Importar a Fase 1 carregou a Fase 2 — a dependência deixou de ser "
-        "apenas de anotação. Verifique se o import continua sob TYPE_CHECKING "
-        "e se `from __future__ import annotations` segue no topo do módulo."
+    assert resultado.stdout.strip() == "[]", (
+        "Importar a Fase 1 carregou módulo(s) de lógica da Fase 2: "
+        f"{resultado.stdout.strip()} — a dependência deixou de ser só do "
+        "modelo compartilhado."
     )
 
 

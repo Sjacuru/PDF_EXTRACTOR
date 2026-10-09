@@ -13,7 +13,7 @@ import pytest
 from surya.detection import DetectionPredictor
 
 from pdf_extractor.fase1.deteccao_visual import detectar_texto_visual
-from pdf_extractor.fase1.modelos import Origem, TipoObjeto
+from pdf_extractor.modelos import Origem, TipoObjeto
 from tests.fixtures.gerar_pdf_sintetico import gerar_pdf_sintetico
 
 

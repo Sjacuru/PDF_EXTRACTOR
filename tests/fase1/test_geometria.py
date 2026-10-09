@@ -15,7 +15,7 @@ from pdf_extractor.fase1.geometria import (
     calcular_cobertura_nativa,
     uniao_bbox,
 )
-from pdf_extractor.fase1.modelos import BoundingBox
+from pdf_extractor.modelos import BoundingBox
 
 
 def test_caixas_tocando_ficam_no_mesmo_grupo() -> None:

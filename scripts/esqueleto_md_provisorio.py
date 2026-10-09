@@ -31,7 +31,7 @@ import fitz
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "src"))
 
-from pdf_extractor.fase1.modelos import (  # noqa: E402
+from pdf_extractor.modelos import (  # noqa: E402
     BoundingBox,
     ObjetoGeometrico,
     Origem,

@@ -13,7 +13,7 @@ motivou a própria existência da detecção de mescla).
 
 import pytest
 
-from pdf_extractor.fase1.modelos import BoundingBox
+from pdf_extractor.modelos import BoundingBox
 from pdf_extractor.fase2.tabela import forma_grade, reconstruir_tabela
 
 
@@ -358,7 +358,7 @@ def test_diferenca_dentro_da_tolerancia_nao_vira_orfao() -> None:
 
 
 def test_estrutura_tabela_valida_celula_mesclada_dentro_da_grade() -> None:
-    from pdf_extractor.fase2.modelos import CelulaTabela, EstruturaTabela
+    from pdf_extractor.modelos import CelulaTabela, EstruturaTabela
 
     estrutura = EstruturaTabela(
         n_linhas=2,
@@ -369,7 +369,7 @@ def test_estrutura_tabela_valida_celula_mesclada_dentro_da_grade() -> None:
 
 
 def test_estrutura_tabela_rejeita_mescla_que_extrapola_a_grade() -> None:
-    from pdf_extractor.fase2.modelos import CelulaTabela, EstruturaTabela
+    from pdf_extractor.modelos import CelulaTabela, EstruturaTabela
 
     with pytest.raises(ValueError, match="não cabe em n_colunas"):
         EstruturaTabela(
@@ -380,7 +380,7 @@ def test_estrutura_tabela_rejeita_mescla_que_extrapola_a_grade() -> None:
 
 
 def test_celula_tabela_rejeita_span_menor_que_um() -> None:
-    from pdf_extractor.fase2.modelos import CelulaTabela
+    from pdf_extractor.modelos import CelulaTabela
 
     with pytest.raises(ValueError, match="colspan e rowspan"):
         CelulaTabela(linha=0, coluna=0, bbox=BoundingBox(0, 0, 1, 1), colspan=0)

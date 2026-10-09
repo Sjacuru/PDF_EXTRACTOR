@@ -12,7 +12,7 @@ classificada como glifo.
 
 import pytest
 
-from pdf_extractor.fase1.modelos import (
+from pdf_extractor.modelos import (
     BoundingBox,
     ConflitoRegistrado,
     ObjetoGeometrico,

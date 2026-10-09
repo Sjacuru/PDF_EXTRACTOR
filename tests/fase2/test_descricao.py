@@ -23,7 +23,6 @@ from surya.inference.schema import BatchOutputItem
 from surya.settings import settings
 
 import pdf_extractor.fase2.descricao as descricao_module
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 from pdf_extractor.fase2.descricao import (
     MAX_TOKENS_DESCRICAO,
     PROMPT_DESCRICAO,
@@ -31,7 +30,7 @@ from pdf_extractor.fase2.descricao import (
     configurar_ambiente_descricao,
     descrever_pagina,
 )
-from pdf_extractor.fase2.modelos import Proveniencia, TipoFalha
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, Proveniencia, TipoFalha, TipoObjeto
 
 TEXTO_EM_LOOP = "17" * 500
 

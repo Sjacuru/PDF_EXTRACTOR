@@ -6,6 +6,12 @@ deve importar daqui, nunca reescrever `paramiko.SSHClient()` com IP fixo.
 Sempre prefere a rede local (mais estavel; a rota publica teve quedas
 consistentes em 2026-09-11, ver CLAUDE.md) e autentica por chave, nunca por
 senha (a senha em .env e so backup historico).
+
+A porta SSH pode diferir entre as duas rotas: desde 2026-10-08 o roteador
+expoe o SSH publico na 443 (a 22 deixou de responder de fora), enquanto na
+rede local continua na 22. Cada rota le a sua em .env
+(`MAQUINA_CANONICA_SSH_PORTA_LOCAL` / `MAQUINA_CANONICA_SSH_PORTA_PUBLICA`,
+padrao 22) -- quem conecta nunca precisa saber qual rota foi escolhida.
 """
 
 from __future__ import annotations
@@ -16,6 +22,7 @@ from pathlib import Path
 import paramiko
 
 RAIZ_PROJETO = Path(__file__).resolve().parents[2]
+PORTA_SSH_PADRAO = 22
 
 
 def carregar_env(caminho: Path = RAIZ_PROJETO / ".env") -> dict[str, str]:
@@ -29,7 +36,7 @@ def carregar_env(caminho: Path = RAIZ_PROJETO / ".env") -> dict[str, str]:
     return valores
 
 
-def host_alcancavel(ip: str, porta: int = 22, timeout: float = 2.0) -> bool:
+def host_alcancavel(ip: str, porta: int = PORTA_SSH_PADRAO, timeout: float = 2.0) -> bool:
     try:
         with socket.create_connection((ip, porta), timeout=timeout):
             return True
@@ -37,20 +44,34 @@ def host_alcancavel(ip: str, porta: int = 22, timeout: float = 2.0) -> bool:
         return False
 
 
-def escolher_ip(env: dict[str, str] | None = None) -> str:
+def _porta_ssh(env: dict[str, str], chave: str) -> int:
+    return int(env.get(chave, PORTA_SSH_PADRAO))
+
+
+def escolher_destino(env: dict[str, str] | None = None) -> tuple[str, int]:
+    """(ip, porta SSH) da maquina canonica: rede local se alcancavel na
+    porta local, senao rota publica na porta publica."""
     env = env or carregar_env()
     ip_local = env.get("MAQUINA_CANONICA_IP_LOCAL")
-    if ip_local and host_alcancavel(ip_local):
-        return ip_local
-    return env["MAQUINA_CANONICA_IP_PUBLICO"]
+    porta_local = _porta_ssh(env, "MAQUINA_CANONICA_SSH_PORTA_LOCAL")
+    if ip_local and host_alcancavel(ip_local, porta_local):
+        return ip_local, porta_local
+    return env["MAQUINA_CANONICA_IP_PUBLICO"], _porta_ssh(env, "MAQUINA_CANONICA_SSH_PORTA_PUBLICA")
+
+
+def escolher_ip(env: dict[str, str] | None = None) -> str:
+    """So o IP da rota escolhida -- para as URLs HTTP dos servidores de
+    inferencia, cujas portas (8081/8082/8083) sao fixas e iguais nas duas
+    rotas. Para SSH, usar `escolher_destino` ou `conectar`."""
+    return escolher_destino(env)[0]
 
 
 def conectar(env: dict[str, str] | None = None, timeout: float = 15.0) -> paramiko.SSHClient:
     """Conecta na maquina canonica: rede local se alcancavel, senao IP
-    publico; sempre por chave. Devolve o cliente ja conectado -- quem chama
-    e responsavel por fechar (`cliente.close()`)."""
+    publico, cada rota na sua porta; sempre por chave. Devolve o cliente ja
+    conectado -- quem chama e responsavel por fechar (`cliente.close()`)."""
     env = env or carregar_env()
-    ip = escolher_ip(env)
+    ip, porta = escolher_destino(env)
     usuario = env["MAQUINA_CANONICA_SSH_USER"]
     caminho_chave = Path(
         env.get("MAQUINA_CANONICA_SSH_KEY_PATH", "~/.ssh/pdf_extractor_maquina_canonica")
@@ -58,7 +79,7 @@ def conectar(env: dict[str, str] | None = None, timeout: float = 15.0) -> parami
 
     cliente = paramiko.SSHClient()
     cliente.set_missing_host_key_policy(paramiko.AutoAddPolicy())
-    cliente.connect(ip, username=usuario, key_filename=str(caminho_chave), timeout=timeout)
+    cliente.connect(ip, port=porta, username=usuario, key_filename=str(caminho_chave), timeout=timeout)
     return cliente
 
 

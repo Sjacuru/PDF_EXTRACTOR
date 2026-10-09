@@ -24,7 +24,7 @@ from __future__ import annotations
 from dataclasses import dataclass
 from enum import StrEnum
 
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 from pdf_extractor.fase2.tabela import forma_grade
 
 # Folga ao testar se um traço está contido na bbox de um objeto. A união de

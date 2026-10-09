@@ -34,8 +34,7 @@ que motivou o limiar ser simétrico entre as duas direções.
 
 from __future__ import annotations
 
-from pdf_extractor.fase1.modelos import BoundingBox
-from pdf_extractor.fase2.modelos import CelulaTabela, EstruturaTabela
+from pdf_extractor.modelos import BoundingBox, CelulaTabela, EstruturaTabela
 
 # Quanto uma dimensão precisa superar a outra para o traço contar como reta
 # orientada. Traços de tabela costumam ser degenerados (espessura zero), mas

@@ -12,7 +12,7 @@ from __future__ import annotations
 import fitz
 
 from pdf_extractor.fase1.geometria import agrupar_por_conectividade, uniao_bbox
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 
 
 def _extrair_blocos_de_texto(pagina: fitz.Page) -> list[ObjetoGeometrico]:
@@ -23,6 +23,13 @@ def _extrair_blocos_de_texto(pagina: fitz.Page) -> list[ObjetoGeometrico]:
     mesma linha são concatenados diretamente (o espaçamento real já está
     no texto de cada span); linhas diferentes são unidas com espaço, para
     não colar a última palavra de uma linha com a primeira da próxima.
+
+    O dicionário traz também tamanho e nome da fonte de cada span, e eles
+    são deliberadamente ignorados: hierarquia de título em texto nativo
+    vem do rótulo semântico do OCR de página inteira, transferido na
+    reconciliação da Fase 2 (ver `modelos.ObjetoGeometrico`), não de
+    ranking de tamanho — título no tamanho do corpo, só em negrito, é
+    comum demais para o tamanho decidir.
 
     Limitação conhecida (DAN-0002): se dois blocos de texto nativos se
     sobrepõem espacialmente na página, o próprio PyMuPDF já os funde em um

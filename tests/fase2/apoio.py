@@ -3,7 +3,7 @@ de teste em si (sem prefixo `test_`, o pytest não tenta coletar daqui).
 Espelha `tests/fase1/apoio.py`, mas mostra os campos que a Fase 2 preenche.
 """
 
-from pdf_extractor.fase1.modelos import ObjetoGeometrico
+from pdf_extractor.modelos import ObjetoGeometrico
 
 
 def renderizar_resumo_fase2_md(nome_documento: str, paginas: list[list[ObjetoGeometrico]]) -> str:

@@ -6,7 +6,7 @@ objetos já extraídos por outras etapas.
 """
 
 from pdf_extractor.fase1.fusao import fundir_nativo_e_visual
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 
 
 def _nativo(tipo: TipoObjeto, bbox: BoundingBox, **kwargs) -> ObjetoGeometrico:

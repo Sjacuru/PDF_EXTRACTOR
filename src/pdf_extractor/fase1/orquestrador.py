@@ -18,7 +18,7 @@ from surya.detection import DetectionPredictor
 from pdf_extractor.fase1.deteccao_visual import detectar_texto_visual
 from pdf_extractor.fase1.fusao import fundir_nativo_e_visual
 from pdf_extractor.fase1.introspeccao_nativa import introspectar_pagina_nativa
-from pdf_extractor.fase1.modelos import ObjetoGeometrico
+from pdf_extractor.modelos import ObjetoGeometrico
 
 
 def mapear_geometria(

@@ -21,8 +21,7 @@ from surya.recognition.schema import BlockOCRResult, PageOCRResult
 from surya.settings import settings
 
 import pdf_extractor.fase2.ocr as ocr_module
-from pdf_extractor.fase1.modelos import BoundingBox
-from pdf_extractor.fase2.modelos import TipoFalha
+from pdf_extractor.modelos import BoundingBox, TipoFalha
 from pdf_extractor.fase2.ocr import (
     RODADAS_DE_REGENERACAO,
     BlocoOCR,

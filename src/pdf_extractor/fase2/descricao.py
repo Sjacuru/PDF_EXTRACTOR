@@ -45,8 +45,7 @@ from surya.inference.util import detect_repeat_token
 from surya.settings import settings
 
 from pdf_extractor.fase1.geometria import agrupar_por_conectividade, uniao_bbox
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, TipoObjeto
-from pdf_extractor.fase2.modelos import FalhaRegistrada, Proveniencia, TipoFalha
+from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, ObjetoGeometrico, Proveniencia, TipoFalha, TipoObjeto
 
 # Tolerância de `agrupar_por_conectividade` para fundir fragmentos de imagem
 # antes da descrição (ver `_consolidar_imagens_adjacentes`) — mesmo default

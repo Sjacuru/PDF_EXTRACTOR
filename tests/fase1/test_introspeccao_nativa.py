@@ -17,7 +17,7 @@ import fitz
 import pytest
 
 from pdf_extractor.fase1.introspeccao_nativa import introspectar_pagina_nativa
-from pdf_extractor.fase1.modelos import ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import ObjetoGeometrico, Origem, TipoObjeto
 from tests.fase1.apoio import renderizar_resumo_md
 from tests.fixtures.gerar_pdf_sintetico import gerar_pdf_sintetico
 

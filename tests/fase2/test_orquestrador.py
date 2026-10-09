@@ -16,7 +16,14 @@ substituição de fragmentos) é estável e correta.
 `FalsoRecognitionPredictor` devolve um único bloco cobrindo a página
 inteira — suficiente para consolidar qualquer objeto `ABSORVIDO_OCR` real
 da página num resultado determinístico, sem precisar prever de antemão
-bboxes exatas de segmentação (que só um modelo real produziria).
+bboxes exatas de segmentação (que só um modelo real produziria). No
+golden-file, o texto desse bloco é o que um OCR perfeito leria: o texto
+nativo da própria página, mais a transcrição do que está desenhado nos
+pixels da imagem com texto (`ocr_perfeito_por_pagina`). Desde a reabertura
+do item 5, o bloco que cobre texto nativo não vira objeto — transfere o
+rótulo ao nativo e só a *sobra* (o que o nativo não explica) vira conteúdo
+de OCR; um texto falso sem relação com a página seria todo sobra e o
+golden-file não exercitaria essa subtração.
 """
 
 from __future__ import annotations
@@ -34,9 +41,8 @@ from surya.settings import settings
 import pdf_extractor.fase2.descricao as descricao_module
 import pdf_extractor.fase2.ocr as ocr_module
 import surya.recognition as _surya_recognition_module
-from pdf_extractor.fase1.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
 from pdf_extractor.fase1.orquestrador import mapear_geometria
-from pdf_extractor.fase2.modelos import Proveniencia, TipoFalha
+from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, Proveniencia, TipoFalha, TipoObjeto
 from pdf_extractor.fase2.orquestrador import classificar_e_extrair
 from tests.fase2.apoio import renderizar_resumo_fase2_md
 
@@ -92,11 +98,26 @@ def isolar_ambiente_fase2(tmp_path, monkeypatch):
 # --- fakes -------------------------------------------------------------------
 
 
+def ocr_perfeito_por_pagina(paginas: list[list[ObjetoGeometrico]]) -> dict[int, str]:
+    """HTML que um OCR perfeito devolveria para cada página do sintético: o
+    texto nativo da página, num bloco só, mais — na página 1 — o texto que
+    `gerar_pdf_sintetico` desenha nos pixels da imagem com texto, que só o
+    OCR consegue ler."""
+    html_por_pagina = {}
+    for numero, objetos in enumerate(paginas):
+        textos = [o.conteudo for o in objetos if o.tipo_preliminar is TipoObjeto.TEXTO_CORRIDO and o.conteudo]
+        if numero == 0:
+            textos.append("TEXTO DENTRO DA IMAGEM")
+        html_por_pagina[numero] = "<p>" + " ".join(textos) + "</p>"
+    return html_por_pagina
+
+
 class FalsoRecognitionPredictor:
     """Devolve um único bloco "Text" cobrindo a página inteira (bbox grande
     o bastante para qualquer tamanho de página do corpus de teste) — assim
     qualquer objeto `ABSORVIDO_OCR` real da página é coberto, sem precisar
-    prever bboxes de segmentação que só um modelo real produziria."""
+    prever bboxes de segmentação que só um modelo real produziria. O texto
+    do bloco vem de `html_por_pagina`; sem ele, um texto fixo por página."""
 
     def __init__(self, html_por_pagina: dict[int, str] | None = None) -> None:
         self._html_por_pagina = html_por_pagina or {}
@@ -164,7 +185,7 @@ def objeto_texto_visual(bbox: BoundingBox) -> ObjetoGeometrico:
 def test_fase2_completa_do_sintetico_bate_com_golden_file(det_predictor: DetectionPredictor) -> None:
     paginas = mapear_geometria(CAMINHO_PDF_SINTETICO, det_predictor)
 
-    recognition_predictor = FalsoRecognitionPredictor()
+    recognition_predictor = FalsoRecognitionPredictor(ocr_perfeito_por_pagina(paginas))
     backend = FalsoBackendDescricao("uma imagem qualquer, sem texto legível")
 
     paginas_finais, falhas = classificar_e_extrair(

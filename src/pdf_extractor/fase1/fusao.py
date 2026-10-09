@@ -18,7 +18,7 @@ from __future__ import annotations
 import shapely
 
 from pdf_extractor.fase1.geometria import calcular_cobertura_nativa
-from pdf_extractor.fase1.modelos import (
+from pdf_extractor.modelos import (
     BoundingBox,
     ConflitoRegistrado,
     ObjetoGeometrico,
