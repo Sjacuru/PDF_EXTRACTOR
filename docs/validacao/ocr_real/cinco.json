@@ -1,0 +1,2335 @@
+{
+ "pdf": "Cinco_Pag_teste_inicial..pdf",
+ "dpi": 300,
+ "paginas": {
+  "0": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1055.7,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       171.6
+      ],
+      [
+       1055.7,
+       171.6
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<p>MANUAL DE<br/>GESTÃO E FISCALIZAÇÃO<br/>DE CONTRATOS</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1055.7,
+      82.5,
+      1453.4999999999998,
+      171.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       201.29999999999998
+      ],
+      [
+       2096.1,
+       201.29999999999998
+      ],
+      [
+       2096.1,
+       257.4
+      ],
+      [
+       418.20000000000005,
+       257.4
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 1,
+     "html": "<h2>2. CONCEITOS E OBJETIVOS DA GESTÃO E FISCALIZAÇÃO DE CONTRATOS</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      201.29999999999998,
+      2096.1,
+      257.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       303.6
+      ],
+      [
+       1453.4999999999998,
+       303.6
+      ],
+      [
+       1453.4999999999998,
+       706.1999999999999
+      ],
+      [
+       418.20000000000005,
+       706.1999999999999
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>A Gestão e a Fiscalização de contratos são atividades complementares e têm como objetivo zelar pelo emprego adequado dos recursos públicos e têm definições e atribuições distintas, não sendo adequada a acumulação dessas atividades por um único responsável.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      303.6,
+      1453.4999999999998,
+      706.1999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1466.25,
+       339.9
+      ],
+      [
+       2511.75,
+       339.9
+      ],
+      [
+       2511.75,
+       788.6999999999999
+      ],
+      [
+       1466.25,
+       788.6999999999999
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 3,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      1466.25,
+      339.9,
+      2511.75,
+      788.6999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       808.5
+      ],
+      [
+       2187.9,
+       808.5
+      ],
+      [
+       2187.9,
+       930.5999999999999
+      ],
+      [
+       418.20000000000005,
+       930.5999999999999
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>Os principais objetivos do acompanhamento e da fiscalização de contratos são:</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      808.5,
+      2187.9,
+      930.5999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       425.85,
+       976.8
+      ],
+      [
+       2187.9,
+       976.8
+      ],
+      [
+       2187.9,
+       1610.3999999999999
+      ],
+      [
+       425.85,
+       1610.3999999999999
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "ListGroup",
+     "raw_label": "List-Group",
+     "reading_order": 5,
+     "html": "<ul style=\"list-style-type: none;\"><li><input checked=\"\" type=\"checkbox\"/> Assegurar que os recursos públicos serão aplicados em conformidade com o interesse público;</li><li><input checked=\"\" type=\"checkbox\"/> Assegurar que o objeto contratado será entregue na quantidade, qualidade, na forma e tempo devidos;</li><li><input checked=\"\" type=\"checkbox\"/> Assegurar que os contratos administrativos sejam fielmente executados pelas partes, buscando a finalidade pública; e</li><li><input checked=\"\" type=\"checkbox\"/> Aferir o cumprimento das obrigações acessórias pelo contratado em conformidade com a legislação vigente.</li></ul>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      425.85,
+      976.8,
+      2187.9,
+      1610.3999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1716.0
+      ],
+      [
+       2182.8,
+       1716.0
+      ],
+      [
+       2182.8,
+       1844.7000000000003
+      ],
+      [
+       418.20000000000005,
+       1844.7000000000003
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p>A INSTRUÇÃO NORMATIVA N° 05/2017 editada pelo Governo Federal traz a seguinte definição:</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1716.0,
+      2182.8,
+      1844.7000000000003
+     ]
+    },
+    {
+     "polygon": [
+      [
+       392.7,
+       1877.6999999999998
+      ],
+      [
+       877.1999999999999,
+       1877.6999999999998
+      ],
+      [
+       877.1999999999999,
+       2445.3
+      ],
+      [
+       392.7,
+       2445.3
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 7,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      392.7,
+      1877.6999999999998,
+      877.1999999999999,
+      2445.3
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1313.25,
+       1851.3000000000002
+      ],
+      [
+       1938.0,
+       1851.3000000000002
+      ],
+      [
+       1938.0,
+       1907.3999999999999
+      ],
+      [
+       1313.25,
+       1907.3999999999999
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 8,
+     "html": "<h3>Instrução Normativa 05/2017</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1313.25,
+      1851.3000000000002,
+      1938.0,
+      1907.3999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1004.7,
+       1947.0
+      ],
+      [
+       2259.3,
+       1947.0
+      ],
+      [
+       2259.3,
+       2442.0
+      ],
+      [
+       1004.7,
+       2442.0
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 9,
+     "html": "<p>art. 39. As atividades de gestão e fiscalização da execução contratual são o conjunto de ações que tem por objetivo <b>aferir o cumprimento dos resultados previstos pela Administração</b> para os serviços contratados, <b>verificar a regularidade</b> das obrigações previdenciárias, fiscais e trabalhistas [...] com vista a <b>assegurar o cumprimento das cláusulas</b> avençadas e a solução de problemas relativos ao objeto.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1004.7,
+      1947.0,
+      2259.3,
+      2442.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2494.8
+      ],
+      [
+       2190.45,
+       2494.8
+      ],
+      [
+       2190.45,
+       2762.1
+      ],
+      [
+       418.20000000000005,
+       2762.1
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p>Verifica-se, portanto, que a Administração Pública tem o papel de exercer a fiscalização de seus contratos como atividade de controle, buscando acompanhar o cumprimento das cláusulas acordadas e também verificando os resultados alcançados face ao que era esperado.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2494.8,
+      2190.45,
+      2762.1
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2798.4
+      ],
+      [
+       2190.45,
+       2798.4
+      ],
+      [
+       2190.45,
+       2993.1
+      ],
+      [
+       418.20000000000005,
+       2993.1
+      ]
+     ],
+     "confidence": 0.989012736349707,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>O desempenho das atividades de Gestão e Fiscalização, além dos aspectos legais, deve levar em consideração as dimensões de economicidade, eficiência, eficácia e efetividade.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2798.4,
+      2190.45,
+      2993.1
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2550.0,
+    3300.0
+   ],
+   "tamanho": [
+    2550,
+    3300
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 22.2
+  },
+  "1": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1055.7,
+       82.5
+      ],
+      [
+       1450.9499999999998,
+       82.5
+      ],
+      [
+       1450.9499999999998,
+       171.6
+      ],
+      [
+       1055.7,
+       171.6
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<p>MANUAL DE<br/>GESTÃO E FISCALIZAÇÃO<br/>DE CONTRATOS</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1055.7,
+      82.5,
+      1450.9499999999998,
+      171.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1499.3999999999999,
+       132.0
+      ],
+      [
+       2328.15,
+       132.0
+      ],
+      [
+       2328.15,
+       396.0
+      ],
+      [
+       1499.3999999999999,
+       396.0
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 1,
+     "html": "<p>Economicidade - é a característica de algo que pode ser realizado com baixo custo e atendendo ao interesse público.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1499.3999999999999,
+      132.0,
+      2328.15,
+      396.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       175.95000000000002,
+       353.09999999999997
+      ],
+      [
+       816.0,
+       353.09999999999997
+      ],
+      [
+       816.0,
+       620.4
+      ],
+      [
+       175.95000000000002,
+       620.4
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>Efetividade – garantir que o resultado previsto seja alcançado gerando o impacto almejado.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      175.95000000000002,
+      353.09999999999997,
+      816.0,
+      620.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       367.2,
+       838.2
+      ],
+      [
+       1091.4,
+       838.2
+      ],
+      [
+       1091.4,
+       966.9
+      ],
+      [
+       367.2,
+       966.9
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 3,
+     "html": "<p>Eficácia – é atingir os objetivos da organização.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      367.2,
+      838.2,
+      1091.4,
+      966.9
+     ]
+    },
+    {
+     "polygon": [
+      [
+       821.1,
+       171.6
+      ],
+      [
+       1688.1000000000001,
+       171.6
+      ],
+      [
+       1688.1000000000001,
+       1046.1
+      ],
+      [
+       821.1,
+       1046.1
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Diagram",
+     "raw_label": "Diagram",
+     "reading_order": 4,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      821.1,
+      171.6,
+      1688.1000000000001,
+      1046.1
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1718.7,
+       485.09999999999997
+      ],
+      [
+       2295.0,
+       485.09999999999997
+      ],
+      [
+       2295.0,
+       825.0
+      ],
+      [
+       1718.7,
+       825.0
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 5,
+     "html": "<p>Eficiência – é a adequada relação entre os custos incorridos e os benefícios advindos do alcance dos objetivos.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1718.7,
+      485.09999999999997,
+      2295.0,
+      825.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1102.2
+      ],
+      [
+       1035.3000000000002,
+       1102.2
+      ],
+      [
+       1035.3000000000002,
+       1161.6
+      ],
+      [
+       418.20000000000005,
+       1161.6
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 6,
+     "html": "<h3>3. O DEVER DE FISCALIZAR</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1102.2,
+      1035.3000000000002,
+      1161.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       558.45,
+       1201.2
+      ],
+      [
+       2185.35,
+       1201.2
+      ],
+      [
+       2185.35,
+       1263.9
+      ],
+      [
+       558.45,
+       1263.9
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p>A Lei 14.133/2021 traz em seu bojo a obrigação de se fiscalizar os contratos.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      558.45,
+      1201.2,
+      2185.35,
+      1263.9
+     ]
+    },
+    {
+     "polygon": [
+      [
+       300.9,
+       1296.9
+      ],
+      [
+       504.90000000000003,
+       1296.9
+      ],
+      [
+       504.90000000000003,
+       1650.0
+      ],
+      [
+       300.9,
+       1650.0
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 8,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      300.9,
+      1296.9,
+      504.90000000000003,
+      1650.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       991.95,
+       1445.4
+      ],
+      [
+       1642.2,
+       1445.4
+      ],
+      [
+       1642.2,
+       1504.8
+      ],
+      [
+       991.95,
+       1504.8
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 9,
+     "html": "<h4>Art. 104, III da Lei 14.133/21</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      991.95,
+      1445.4,
+      1642.2,
+      1504.8
+     ]
+    },
+    {
+     "polygon": [
+      [
+       469.2,
+       1547.6999999999998
+      ],
+      [
+       2180.25,
+       1547.6999999999998
+      ],
+      [
+       2180.25,
+       1676.4
+      ],
+      [
+       469.2,
+       1676.4
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p>“O regime jurídico dos contratos instituído por esta Lei confere à Administração, em relação a eles, as prerrogativas de:</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      469.2,
+      1547.6999999999998,
+      2180.25,
+      1676.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       469.2,
+       1716.0
+      ],
+      [
+       1081.2,
+       1716.0
+      ],
+      [
+       1081.2,
+       1775.4
+      ],
+      [
+       469.2,
+       1775.4
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>III - fiscalizar sua execução. ”</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      469.2,
+      1716.0,
+      1081.2,
+      1775.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1027.65,
+       1910.6999999999998
+      ],
+      [
+       1609.05,
+       1910.6999999999998
+      ],
+      [
+       1609.05,
+       1966.8
+      ],
+      [
+       1027.65,
+       1966.8
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 12,
+     "html": "<h4>Art. 117 da Lei 14.133/21</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1027.65,
+      1910.6999999999998,
+      1609.05,
+      1966.8
+     ]
+    },
+    {
+     "polygon": [
+      [
+       469.2,
+       2006.3999999999999
+      ],
+      [
+       2185.35,
+       2006.3999999999999
+      ],
+      [
+       2185.35,
+       2346.2999999999997
+      ],
+      [
+       469.2,
+       2346.2999999999997
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 13,
+     "html": "<p>“A execução do contrato <b>deverá ser acompanhada e fiscalizada por 1 (um) ou mais fiscais do contrato</b>, representantes da Administração especialmente designados conforme requisitos estabelecidos no art. 7º desta Lei, ou pelos respectivos substitutos, permitida a contratação de terceiros para assisti-los e subsidiá-los com informações pertinentes a essa atribuição. ”</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      469.2,
+      2006.3999999999999,
+      2185.35,
+      2346.2999999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       2101.2,
+       2217.6000000000004
+      ],
+      [
+       2391.8999999999996,
+       2217.6000000000004
+      ],
+      [
+       2391.8999999999996,
+       2544.3
+      ],
+      [
+       2101.2,
+       2544.3
+      ]
+     ],
+     "confidence": 0.974049502518439,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 14,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      2101.2,
+      2217.6000000000004,
+      2391.8999999999996,
+      2544.3
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2550.0,
+    3300.0
+   ],
+   "tamanho": [
+    2550,
+    3300
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 14.0
+  },
+  "2": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1055.7,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       171.6
+      ],
+      [
+       1055.7,
+       171.6
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<p>MANUAL DE<br/>GESTÃO E FISCALIZAÇÃO<br/>DE CONTRATOS</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1055.7,
+      82.5,
+      1453.4999999999998,
+      171.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       201.29999999999998
+      ],
+      [
+       2190.45,
+       201.29999999999998
+      ],
+      [
+       2190.45,
+       330.0
+      ],
+      [
+       418.20000000000005,
+       330.0
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 1,
+     "html": "<p>O acórdão 2204/2010 reforça que a designação da fiscalização é ato obrigatório</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      201.29999999999998,
+      2190.45,
+      330.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       453.9,
+       435.6
+      ],
+      [
+       892.5,
+       435.6
+      ],
+      [
+       892.5,
+       940.4999999999999
+      ],
+      [
+       453.9,
+       940.4999999999999
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 2,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      453.9,
+      435.6,
+      892.5,
+      940.4999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1185.75,
+       353.09999999999997
+      ],
+      [
+       1879.35,
+       353.09999999999997
+      ],
+      [
+       1879.35,
+       409.2
+      ],
+      [
+       1185.75,
+       409.2
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 3,
+     "html": "<h3><b>Acórdão 2204/2010 - Plenário</b></h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1185.75,
+      353.09999999999997,
+      1879.35,
+      409.2
+     ]
+    },
+    {
+     "polygon": [
+      [
+       918.0,
+       455.40000000000003
+      ],
+      [
+       2157.2999999999997,
+       455.40000000000003
+      ],
+      [
+       2157.2999999999997,
+       924.0000000000001
+      ],
+      [
+       918.0,
+       924.0000000000001
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>\"A designação dos fiscais do contrato nos termos prescritos em lei, <b>não é ato discricionário</b>, e sim um instrumento de controle <b>indispensável</b> que a administração exerce sobre o contratado que proporcionará o adequado cumprimento do cronograma de obras e da sua execução em aderência aos padrões especificados no projeto\".</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      918.0,
+      455.40000000000003,
+      2157.2999999999997,
+      924.0000000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       476.85,
+       1108.8000000000002
+      ],
+      [
+       940.9499999999999,
+       1108.8000000000002
+      ],
+      [
+       940.9499999999999,
+       1178.1
+      ],
+      [
+       476.85,
+       1178.1
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 5,
+     "html": "<p><b>IMPORTANTE</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      476.85,
+      1108.8000000000002,
+      940.9499999999999,
+      1178.1
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1119.45,
+       1009.8
+      ],
+      [
+       2190.45,
+       1009.8
+      ],
+      [
+       2190.45,
+       1204.5
+      ],
+      [
+       1119.45,
+       1204.5
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p>Para cada contrato celebrado, <b>deverão</b> ser designados fiscais para o respectivo acompanhamento de sua execução</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1119.45,
+      1009.8,
+      2190.45,
+      1204.5
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1442.1
+      ],
+      [
+       2190.45,
+       1442.1
+      ],
+      [
+       2190.45,
+       1570.8
+      ],
+      [
+       418.20000000000005,
+       1570.8
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 7,
+     "html": "<h2><b>4. ASPECTOS RELACIONADOS À DESIGNAÇÃO, COMPOSIÇÃO DE COMISSÃO E PERFIL DE GESTORES E FISCAIS</b></h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1442.1,
+      2190.45,
+      1570.8
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1686.3
+      ],
+      [
+       1267.35,
+       1686.3
+      ],
+      [
+       1267.35,
+       1742.4
+      ],
+      [
+       418.20000000000005,
+       1742.4
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 8,
+     "html": "<h3><b>4.1 Representantes da Administração</b></h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1686.3,
+      1267.35,
+      1742.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1785.3000000000002
+      ],
+      [
+       2190.45,
+       1785.3000000000002
+      ],
+      [
+       2190.45,
+       2115.3
+      ],
+      [
+       418.20000000000005,
+       2115.3
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 9,
+     "html": "<p>De acordo com o Decreto Rio nº 51.629/2022, os gestores e fiscais de contratos, e os respectivos substitutos, serão representantes da Administração para acompanhar e fiscalizar a execução do contrato e devem ser, preferencialmente, servidores efetivos ou empregados públicos dos quadros permanentes da Administração Pública.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1785.3000000000002,
+      2190.45,
+      2115.3
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2158.2000000000003
+      ],
+      [
+       2190.45,
+       2158.2000000000003
+      ],
+      [
+       2190.45,
+       2415.6
+      ],
+      [
+       418.20000000000005,
+       2415.6
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p>Nos casos em que não seja possível que todos os fiscais sejam do quadro permanente, recomenda-se que ao menos um dos componentes da comissão de fiscalização seja servidor público efetivo, concursado, da Administração Direta ou Indireta.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2158.2000000000003,
+      2190.45,
+      2415.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2461.8
+      ],
+      [
+       2190.45,
+       2461.8
+      ],
+      [
+       2190.45,
+       2659.8
+      ],
+      [
+       418.20000000000005,
+       2659.8
+      ]
+     ],
+     "confidence": 0.9875553960239758,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>Somente no caso de impossibilidade efetiva de haver gestores e fiscais do quadro permanente, o órgão ou entidade deve designar gestores e fiscais os agentes públicos sem vínculo permanente.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2461.8,
+      2190.45,
+      2659.8
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2550.0,
+    3300.0
+   ],
+   "tamanho": [
+    2550,
+    3300
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 17.5
+  },
+  "3": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1055.7,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       171.6
+      ],
+      [
+       1055.7,
+       171.6
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<p>MANUAL DE<br/>GESTÃO E FISCALIZAÇÃO<br/>DE CONTRATOS</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1055.7,
+      82.5,
+      1453.4999999999998,
+      171.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       201.29999999999998
+      ],
+      [
+       935.85,
+       201.29999999999998
+      ],
+      [
+       935.85,
+       260.7
+      ],
+      [
+       418.20000000000005,
+       260.7
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 1,
+     "html": "<h2>4.2 Designação formal</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      201.29999999999998,
+      935.85,
+      260.7
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       300.3
+      ],
+      [
+       2190.45,
+       300.3
+      ],
+      [
+       2190.45,
+       498.3
+      ],
+      [
+       418.20000000000005,
+       498.3
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>A designação deve ser realizada nominalmente com a identificação de matrícula e do contrato objeto da fiscalização, sendo publicada no Diário Oficial do Município de forma tempestiva.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      300.3,
+      2190.45,
+      498.3
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       537.9
+      ],
+      [
+       2190.45,
+       537.9
+      ],
+      [
+       2190.45,
+       871.2
+      ],
+      [
+       418.20000000000005,
+       871.2
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 3,
+     "html": "<p>Nos casos de designação de Fiscal Técnico, Fiscal Administrativo e Fiscal Setorial definidos detalhadamente no Subitem 4.6 deste Manual, a publicação da designação formal dos fiscais deve vincular respectivamente a matrícula dos agentes públicos ao perfil que irá desempenhar na fiscalização conforme §2º do art. 27 do Decreto Rio nº 51.629/2022.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      537.9,
+      2190.45,
+      871.2
+     ]
+    },
+    {
+     "polygon": [
+      [
+       558.45,
+       953.6999999999999
+      ],
+      [
+       1412.7,
+       953.6999999999999
+      ],
+      [
+       1412.7,
+       1016.4
+      ],
+      [
+       558.45,
+       1016.4
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>Destaca-se o seguinte Acórdão do TCU:</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      558.45,
+      953.6999999999999,
+      1412.7,
+      1016.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       420.75,
+       1065.9
+      ],
+      [
+       770.1,
+       1065.9
+      ],
+      [
+       770.1,
+       1471.8
+      ],
+      [
+       420.75,
+       1471.8
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 5,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      420.75,
+      1065.9,
+      770.1,
+      1471.8
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1093.95,
+       1108.8000000000002
+      ],
+      [
+       1925.25,
+       1108.8000000000002
+      ],
+      [
+       1925.25,
+       1164.8999999999999
+      ],
+      [
+       1093.95,
+       1164.8999999999999
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 6,
+     "html": "<h3><b>Acórdão TCU 3.676/2014-2ª Câmara</b></h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1093.95,
+      1108.8000000000002,
+      1925.25,
+      1164.8999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       910.3499999999999,
+       1230.9
+      ],
+      [
+       2113.95,
+       1230.9
+      ],
+      [
+       2113.95,
+       1541.1000000000001
+      ],
+      [
+       910.3499999999999,
+       1541.1000000000001
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p>[...]A nomeação genérica de servidores para atuarem como fiscais, sem especificação dos nomes nem dos contratos a serem fiscalizados, contraria o princípio da eficiência, por inviabilizar a atribuição de responsabilidade específica a determinado servidor.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      910.3499999999999,
+      1230.9,
+      2113.95,
+      1541.1000000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       1623.6
+      ],
+      [
+       2190.45,
+       1623.6
+      ],
+      [
+       2190.45,
+       1821.6000000000001
+      ],
+      [
+       418.20000000000005,
+       1821.6000000000001
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p>O Agente Público deve atentar para o fato que mesmo que ele não tenha sido designado como fiscal mas tenha praticado, ato concernente ao de fiscal, como atestação, ele poderá ser responsabilizado.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      1623.6,
+      2190.45,
+      1821.6000000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       420.75,
+       1950.3
+      ],
+      [
+       770.1,
+       1950.3
+      ],
+      [
+       770.1,
+       2356.2
+      ],
+      [
+       420.75,
+       2356.2
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 9,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      420.75,
+      1950.3,
+      770.1,
+      2356.2
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1048.05,
+       1976.6999999999998
+      ],
+      [
+       1968.6000000000001,
+       1976.6999999999998
+      ],
+      [
+       1968.6000000000001,
+       2039.4
+      ],
+      [
+       1048.05,
+       2039.4
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 10,
+     "html": "<h3><b>Acórdão 12489/2019 – Segunda Câmara</b></h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1048.05,
+      1976.6999999999998,
+      1968.6000000000001,
+      2039.4
+     ]
+    },
+    {
+     "polygon": [
+      [
+       910.3499999999999,
+       2095.5
+      ],
+      [
+       2113.95,
+       2095.5
+      ],
+      [
+       2113.95,
+       2343.0
+      ],
+      [
+       910.3499999999999,
+       2343.0
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>“A ausência de designação formal não obsta a responsabilização do agente que tenha praticado atos concernentes à função de fiscal de contrato, como o atesto de notas fiscais”.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      910.3499999999999,
+      2095.5,
+      2113.95,
+      2343.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2461.8
+      ],
+      [
+       966.45,
+       2461.8
+      ],
+      [
+       966.45,
+       2524.5
+      ],
+      [
+       418.20000000000005,
+       2524.5
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 12,
+     "html": "<h2>4.3 Cientificação formal</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2461.8,
+      966.45,
+      2524.5
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2557.5
+      ],
+      [
+       2190.45,
+       2557.5
+      ],
+      [
+       2190.45,
+       2758.7999999999997
+      ],
+      [
+       418.20000000000005,
+       2758.7999999999997
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 13,
+     "html": "<p>Os fiscais deverão ser cientificados formalmente, da indicação e das respectivas atribuições antes da formalização do ato de designação. (§ 4º, art.17 do Decreto Rio nº 51.629/2022).</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2557.5,
+      2190.45,
+      2758.7999999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2798.4
+      ],
+      [
+       2190.45,
+       2798.4
+      ],
+      [
+       2190.45,
+       2927.1
+      ],
+      [
+       418.20000000000005,
+       2927.1
+      ]
+     ],
+     "confidence": 0.9875897890742992,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 14,
+     "html": "<p>Deverão ser fornecidos, logo após a cientificação formal de suas designações, o acesso ao processo administrativo da contratação e de todos os</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2798.4,
+      2190.45,
+      2927.1
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2550.0,
+    3300.0
+   ],
+   "tamanho": [
+    2550,
+    3300
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 19.5
+  },
+  "4": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1055.7,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       82.5
+      ],
+      [
+       1453.4999999999998,
+       171.6
+      ],
+      [
+       1055.7,
+       171.6
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<p>MANUAL DE<br/>GESTÃO E FISCALIZAÇÃO<br/>DE CONTRATOS</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1055.7,
+      82.5,
+      1453.4999999999998,
+      171.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       201.29999999999998
+      ],
+      [
+       2185.35,
+       201.29999999999998
+      ],
+      [
+       2185.35,
+       330.0
+      ],
+      [
+       418.20000000000005,
+       330.0
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 1,
+     "html": "<p>documentos e informações necessárias ao pleno exercício de suas funções. (§ 8º, do art.17 do Decreto Rio nº 51.629/2022).</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      201.29999999999998,
+      2185.35,
+      330.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       363.0
+      ],
+      [
+       2185.35,
+       363.0
+      ],
+      [
+       2185.35,
+       495.0
+      ],
+      [
+       418.20000000000005,
+       495.0
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>É recomendável que o órgão disponibilize termo de ciência para assinatura do fiscal.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      363.0,
+      2185.35,
+      495.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       541.2
+      ],
+      [
+       1473.8999999999999,
+       541.2
+      ],
+      [
+       1473.8999999999999,
+       600.6
+      ],
+      [
+       418.20000000000005,
+       600.6
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 3,
+     "html": "<h4><b>4.4 Recusa do representante da Administração</b></h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      541.2,
+      1473.8999999999999,
+      600.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       640.2
+      ],
+      [
+       2185.35,
+       640.2
+      ],
+      [
+       2185.35,
+       765.6
+      ],
+      [
+       418.20000000000005,
+       765.6
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>Via de regra, o representante da administração não pode se negar a ser fiscal.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      640.2,
+      2185.35,
+      765.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       808.5
+      ],
+      [
+       2185.35,
+       808.5
+      ],
+      [
+       2185.35,
+       937.1999999999999
+      ],
+      [
+       418.20000000000005,
+       937.1999999999999
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 5,
+     "html": "<p>A impossibilidade de rejeitar a função se fundamenta no dever que os agentes públicos têm de <b>cumprir ordens superiores, exceto quando ilegais.</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      808.5,
+      2185.35,
+      937.1999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       976.8
+      ],
+      [
+       2185.35,
+       976.8
+      ],
+      [
+       2185.35,
+       1171.5
+      ],
+      [
+       418.20000000000005,
+       1171.5
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p>O servidor <b>deverá acumular suas tarefas normais</b> do cargo que ocupa na administração pública com as de fiscal de contrato, <b>sob pena de, não o fazendo, cometer insubordinação.</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      976.8,
+      2185.35,
+      1171.5
+     ]
+    },
+    {
+     "polygon": [
+      [
+       979.2,
+       1214.4
+      ],
+      [
+       2190.45,
+       1214.4
+      ],
+      [
+       2190.45,
+       1749.0
+      ],
+      [
+       979.2,
+       1749.0
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p>Para os contratos de aquisições e serviços comuns, a argumentação de não conhecer o objeto pode ser considerada refutável. O desconhecimento do objeto do contrato, exceto no caso de contratação de serviços complexos e especializados, não é motivo para que o agente público se oponha a exercer a função, já que desempenhar a fiscalização de contratos pressupõe estudar o objeto e entender em detalhes o contrato.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      979.2,
+      1214.4,
+      2190.45,
+      1749.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       392.7,
+       1425.6
+      ],
+      [
+       864.45,
+       1425.6
+      ],
+      [
+       864.45,
+       1494.9
+      ],
+      [
+       392.7,
+       1494.9
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p><b>IMPORTANTE</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      392.7,
+      1425.6,
+      864.45,
+      1494.9
+     ]
+    },
+    {
+     "polygon": [
+      [
+       372.29999999999995,
+       1973.3999999999999
+      ],
+      [
+       724.1999999999999,
+       1973.3999999999999
+      ],
+      [
+       724.1999999999999,
+       2382.6
+      ],
+      [
+       372.29999999999995,
+       2382.6
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 9,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      372.29999999999995,
+      1973.3999999999999,
+      724.1999999999999,
+      2382.6
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1132.2,
+       1920.6
+      ],
+      [
+       1802.85,
+       1920.6
+      ],
+      [
+       1802.85,
+       1976.6999999999998
+      ],
+      [
+       1132.2,
+       1976.6999999999998
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 10,
+     "html": "<h4><b>Acórdão 468/2007 – Plenário</b></h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1132.2,
+      1920.6,
+      1802.85,
+      1976.6999999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       757.3499999999999,
+       2016.3
+      ],
+      [
+       2185.35,
+       2016.3
+      ],
+      [
+       2185.35,
+       2557.5
+      ],
+      [
+       757.3499999999999,
+       2557.5
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>O servidor designado para exercer o encargo de fiscal <b>não pode oferecer recusa</b>, porquanto não se trata de ordem ilegal. Entretanto, tem a opção de expor ao superior hierárquico as deficiências e limitações que possam impedi-lo de cumprir diligentemente suas obrigações. A opção que não se aceita é uma atuação a esmo (com imprudência, negligência, omissão, ausência de cautela e de zelo profissional), sob pena de configurar grave infração à norma legal.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      757.3499999999999,
+      2016.3,
+      2185.35,
+      2557.5
+     ]
+    },
+    {
+     "polygon": [
+      [
+       558.45,
+       2692.7999999999997
+      ],
+      [
+       1813.05,
+       2692.7999999999997
+      ],
+      [
+       1813.05,
+       2755.5
+      ],
+      [
+       558.45,
+       2755.5
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 12,
+     "html": "<h4><b>4.4.1 – Possibilidade de recusa por conflito de interesse</b></h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      558.45,
+      2692.7999999999997,
+      1813.05,
+      2755.5
+     ]
+    },
+    {
+     "polygon": [
+      [
+       418.20000000000005,
+       2795.1
+      ],
+      [
+       2185.35,
+       2795.1
+      ],
+      [
+       2185.35,
+       2923.8
+      ],
+      [
+       418.20000000000005,
+       2923.8
+      ]
+     ],
+     "confidence": 0.9883218595946686,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 13,
+     "html": "<p>De acordo com o art. 19 do Decreto Rio nº 51.629/2022, são hipóteses de conflito de interesse que geram impedimento na designação para funções de</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      418.20000000000005,
+      2795.1,
+      2185.35,
+      2923.8
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2550.0,
+    3300.0
+   ],
+   "tamanho": [
+    2550,
+    3300
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 21.1
+  }
+ }
+}

@@ -103,19 +103,31 @@ def test_proveniencia_cobre_todas_as_ferramentas_do_grill_me() -> None:
     }
 
 
-# --- TipoFalha: só timeout e loop dão retry (Ramo 8) -----------------------
+# --- TipoFalha: só valores que algum código emite (Ramo 8) ------------------
 
 
-@pytest.mark.parametrize("tipo", [TipoFalha.TIMEOUT, TipoFalha.LOOP])
-def test_falhas_transitorias_merecem_retry(tipo: TipoFalha) -> None:
-    assert tipo.merece_retry is True
-
-
-@pytest.mark.parametrize("tipo", [TipoFalha.VAZIO, TipoFalha.ERRO_FERRAMENTA])
-def test_vazio_e_erro_de_ferramenta_nao_repetem(tipo: TipoFalha) -> None:
-    """Vazio é resposta determinada, não falha transitória: repetir devolve
-    o mesmo vazio e só queima tempo."""
-    assert tipo.merece_retry is False
+def test_tipo_falha_tem_so_os_valores_revistos() -> None:
+    """Fotografia dos valores, cada um com quem o grave — conferido nos
+    testes de cada produtor e na Parte D de
+    `scripts/validar_reabertura_fase2.py`. `LOOP`: `fase2/ocr.py` (bloco
+    ainda em loop depois das rodadas de regeneração) e `fase2/descricao.py`
+    (descrição do VLM em loop). `VAZIO`: `fase2/reconciliacao.py` (objeto
+    roteado ao OCR sem bloco por cima) e `fase2/descricao.py` (resposta
+    vazia do VLM). `ERRO_FERRAMENTA`: `fase2/ocr.py` (bloco do modo bloco
+    e página sem bloco) e `fase2/descricao.py`, a partir do `error=True` do
+    cliente do Surya, que inclui o timeout esgotado, e
+    `fase2/orquestrador.py` (grade de tabela não reconstruível, frente C).
+    `SERVIDOR_INDISPONIVEL`:
+    `fase2/orquestrador.py` (`SpawnError`, de OCR ou de VLM). `TIMEOUT`
+    saiu em 2026-11-11 por não ter produtor (ver a docstring de
+    `TipoFalha`); um valor novo precisa de produtor, e este teste obriga a
+    revê-lo."""
+    assert {t.value for t in TipoFalha} == {
+        "loop",
+        "vazio",
+        "erro_ferramenta",
+        "servidor_indisponivel",
+    }
 
 
 # --- FalhaRegistrada -------------------------------------------------------
@@ -123,16 +135,26 @@ def test_vazio_e_erro_de_ferramenta_nao_repetem(tipo: TipoFalha) -> None:
 
 def test_falha_registrada_guarda_o_contexto_da_tentativa() -> None:
     falha = FalhaRegistrada(
-        tipo=TipoFalha.TIMEOUT,
-        tentativas=5,
+        tipo=TipoFalha.LOOP,
+        tentativas=4,
         pagina=3,
         bbox=BBOX,
-        mensagem="llama-server nao respondeu em 600s",
+        mensagem="descrição do VLM em loop de repetição",
     )
 
-    assert falha.tentativas == 5
+    assert falha.tentativas == 4
     assert falha.pagina == 3
     assert falha.bbox == BBOX
+
+
+def test_tentativas_nao_observaveis_ficam_none() -> None:
+    """`None` é valor final (frente E): o número não é observável ou não se
+    aplica — ver a docstring de `FalhaRegistrada`."""
+    falha = FalhaRegistrada(
+        tipo=TipoFalha.LOOP, tentativas=None, pagina=1, bbox=BBOX, mensagem="HTML do bloco 'Text' em loop de repetição"
+    )
+
+    assert falha.tentativas is None
 
 
 def test_falha_registrada_exige_ao_menos_uma_tentativa() -> None:

@@ -2,7 +2,7 @@
 
 **Status:** Active
 **ADR Relacionado:** nenhum (decisão reversível por construção — não se qualifica para ADR)
-**Última atualização:** 2026-07-30
+**Última atualização:** 2026-12-01
 
 ## Contexto
 
@@ -35,5 +35,6 @@ Mesma causa raiz conceitual do **DAN-0002** (introspecção nativa fundindo obje
 ## Gatilhos Futuros
 
 - **Primeiro caso confirmado** de fusão indevida de vetores em um documento-alvo real (não sintético).
+  - **Disparado em 2026-10-10, pelo Diário Oficial de teste** (`docs/Testes_PDF/DO_paginas_teste.pdf`, texto todo em glifo vetorial, 6.700–7.500 desenhos por página): a página 2 inteira virou 36 objetos vetoriais (os quadros do organograma e do sumário, cada um com centenas de palavras, são um componente conectado cada — a moldura e as linhas-guia encostam em tudo), e na capa a foto e as três colunas de texto saíram num único grupo. Consequência na reconciliação (item 5 da Fase 2): o primeiro bloco do OCR que encosta no grupo absorve-o inteiro (`glifos_absorvidos=1` para centenas de glifos), o objeto final fica com bbox quase do tamanho da página ("Foto: Marcos de Paula" com 22–575 × 163–742 pt) e, combinado com o descarte de bloco `Table` (DAN-0006), o texto dos quadros se perde. A ordem de leitura (item 5 da Fase 3) tolera os objetos gigantes (regra vertical pela borda superior; moldura que contém o par não separa), mas eles escondem o problema. **Decisão do usuário (2026-10-21):** registrado agora; a separação ativa fica para depois da Fase 3, salvo se a correção agendada do DAN-0006 precisar dela. **A correção do DAN-0006 (frente A1 da reabertura, 2026-12-01) não precisou dela:** o bloco `Table` de cada quadro vira conteúdo e o texto chega ao Markdown. A geometria continua errada pelo mesmo motivo: o grupo gigante de cada quadro é reivindicado pelo `SectionHeader` acima dele, que o toca em 0,3% (organograma) e 0,4% (sumário) (a regra de reivindicação é o primeiro bloco na ordem do OCR que toca — a da maior fração contida daria o grupo ao `Table`, mas piora a ordem de leitura no resto do documento; DAN-0011), e o objeto "PREFEITURA DA CIDADE DO RIO DE JANEIRO" sai com a caixa do quadro inteiro (22–564 × 141–535 pt), enquanto o `<table>` do quadro fica com a caixa estimada pelo VLM. A ordem de leitura da p.2 não se altera (0 de 21 pares fora da ordem do OCR).
 - **Golden-files revelando o erro.**
 - **Ao reabrir:** mesma abordagem gradual do DAN-0002 — começar por telemetria/detecção (sinalizar grupos suspeitos, sem alterar o agrupamento), só promover para separação ativa se exemplos reais demonstrarem necessidade.

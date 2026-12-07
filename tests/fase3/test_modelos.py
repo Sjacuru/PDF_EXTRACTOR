@@ -15,6 +15,7 @@ import pytest
 from pdf_extractor.fase3.modelos import BlocoRepetido, ContinuidadeTabela, ResultadoExtracao
 from pdf_extractor.modelos import (
     BoundingBox,
+    CelulaTabela,
     EstruturaTabela,
     FalhaRegistrada,
     ObjetoGeometrico,
@@ -121,6 +122,33 @@ def test_continuidade_aceita_os_limites_do_intervalo(linhas: int) -> None:
     )
 
     assert ligacao.linhas_cabecalho_repetidas == linhas
+
+
+def test_continuidade_rejeita_trecho_que_continua_a_si_mesmo() -> None:
+    unico = tabela()
+    with pytest.raises(ValueError, match="dois trechos distintos"):
+        ContinuidadeTabela(anterior=unico, continuacao=unico, linhas_cabecalho_repetidas=0)
+
+
+def test_continuidade_rejeita_corte_dentro_de_celula_mesclada() -> None:
+    """O detector recua o corte até a âncora; o modelo garante o mesmo para
+    ligação montada à mão — a serialização descarta linhas inteiras e um
+    `rowspan` cortado deslocaria as linhas seguintes."""
+    continuacao = ObjetoGeometrico(
+        bbox=BBOX,
+        tipo_preliminar=TipoObjeto.VETOR_GRAFICO,
+        origem=Origem.NATIVO,
+        proveniencia=Proveniencia.PARSER_TABELA,
+        estrutura_tabela=EstruturaTabela(
+            n_linhas=4,
+            n_colunas=2,
+            celulas=(CelulaTabela(linha=1, coluna=0, bbox=BBOX, rowspan=2), CelulaTabela(linha=1, coluna=1, bbox=BBOX)),
+        ),
+    )
+    with pytest.raises(ValueError, match="corta uma célula mesclada"):
+        ContinuidadeTabela(anterior=tabela(), continuacao=continuacao, linhas_cabecalho_repetidas=2)
+    for corte_valido in (1, 3):  # na âncora, ou logo depois da célula
+        ContinuidadeTabela(anterior=tabela(), continuacao=continuacao, linhas_cabecalho_repetidas=corte_valido)
 
 
 # --- BlocoRepetido -----------------------------------------------------------

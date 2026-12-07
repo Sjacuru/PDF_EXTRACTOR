@@ -10,15 +10,19 @@ degeneradas —, nunca um "vão mínimo" entre colunas ou um limiar de leiaute
 
 `PISO_RUIDO_EXTRACAO` é esse piso: 0,1 pt, o mesmo valor que
 `fase1/geometria.py` já usa como `margem_degenerado` ao calcular a
-cobertura nativa. Fica aqui, nomeado, para os usos da Fase 3 não repetirem
-o número.
+cobertura nativa. Nasceu aqui (item 3) e foi promovido para
+`fase1/geometria.py` na frente A2 da reabertura da Fase 2 (2026-11-30),
+quando a reconciliação da Fase 2 passou a precisar dele, junto com
+`sobrepoe_na_horizontal`; os dois continuam importáveis daqui, para os
+usos da Fase 3 não mudarem.
 """
 
 from __future__ import annotations
 
+from pdf_extractor.fase1.geometria import PISO_RUIDO_EXTRACAO, sobrepoe_na_horizontal
 from pdf_extractor.modelos import BoundingBox
 
-PISO_RUIDO_EXTRACAO = 0.1
+__all__ = ["PISO_RUIDO_EXTRACAO", "mesma_coordenada", "mesma_posicao_entre_paginas", "sobrepoe_na_horizontal"]
 
 
 def mesma_coordenada(a: float, b: float) -> bool:

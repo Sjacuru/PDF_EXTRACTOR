@@ -43,7 +43,12 @@ import pdf_extractor.fase2.ocr as ocr_module
 import surya.recognition as _surya_recognition_module
 from pdf_extractor.fase1.orquestrador import mapear_geometria
 from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, Proveniencia, TipoFalha, TipoObjeto
-from pdf_extractor.fase2.orquestrador import classificar_e_extrair
+from pdf_extractor.fase2.classificacao import ObjetoRoteado, Roteamento
+from pdf_extractor.fase2.orquestrador import (
+    MENSAGEM_GRADE_NAO_RECONSTRUIVEL,
+    classificar_e_extrair,
+    reconstruir_ou_registrar_falha,
+)
 from tests.fase2.apoio import renderizar_resumo_fase2_md
 
 CAMINHO_PDF_SINTETICO = (
@@ -260,6 +265,7 @@ def test_ocr_indisponivel_marca_objetos_sem_derrubar_documento(tmp_path) -> None
         assert objeto.proveniencia is Proveniencia.OCR
         [falha] = objeto.falhas
         assert falha.tipo is TipoFalha.SERVIDOR_INDISPONIVEL
+        assert falha.tentativas is None  # o servidor não subiu: nenhuma geração (frente E)
     assert sum(f.tipo is TipoFalha.SERVIDOR_INDISPONIVEL for f in falhas) == 2
 
 
@@ -288,4 +294,84 @@ def test_vlm_indisponivel_marca_objetos_sem_derrubar_documento(tmp_path) -> None
         assert objeto.proveniencia is Proveniencia.VLM
         [falha] = objeto.falhas
         assert falha.tipo is TipoFalha.SERVIDOR_INDISPONIVEL
+        assert falha.tentativas is None  # o servidor não subiu: nenhuma geração (frente E)
     assert sum(f.tipo is TipoFalha.SERVIDOR_INDISPONIVEL for f in falhas) == 2
+
+
+# --- grade não reconstruível (frente C da reabertura, 2026-11-30) ------------------
+
+
+def _grade_2x2() -> tuple[BoundingBox, ...]:
+    """Três traços horizontais e três verticais de 100 pt: grade 2x2."""
+    horizontais = tuple(BoundingBox(0, y, 100, y) for y in (0, 50, 100))
+    verticais = tuple(BoundingBox(x, 0, x, 100) for x in (0, 50, 100))
+    return horizontais + verticais
+
+
+def test_reconstruir_ou_registrar_falha_com_grade_grava_a_estrutura() -> None:
+    """A bbox do objeto, maior que a grade à direita, vira região órfã: a
+    função passa a bbox ao parser (mutante que a omitia sobrevivia à suíte;
+    revisão da frente C)."""
+    objeto = ObjetoGeometrico(bbox=BoundingBox(0, 0, 120, 100), tipo_preliminar=TipoObjeto.VETOR_GRAFICO, origem=Origem.NATIVO)
+    roteado = ObjetoRoteado(objeto, Roteamento.PARSER_TABELA, _grade_2x2())
+
+    assert reconstruir_ou_registrar_falha(roteado, 3) is None
+    assert (objeto.estrutura_tabela.n_linhas, objeto.estrutura_tabela.n_colunas) == (2, 2)
+    assert objeto.estrutura_tabela.orfaos == (BoundingBox(100, 0, 120, 100),)
+    assert objeto.falhas == []
+    assert objeto.proveniencia is None  # a reconciliação decide, depois de preencher as células
+
+
+def test_reconstruir_ou_registrar_falha_sem_grade_registra_erro_da_ferramenta() -> None:
+    objeto = ObjetoGeometrico(bbox=BoundingBox(10, 20, 110, 220), tipo_preliminar=TipoObjeto.TABELA_NATIVA, origem=Origem.NATIVO)
+    roteado = ObjetoRoteado(objeto, Roteamento.PARSER_TABELA, ())
+
+    falha = reconstruir_ou_registrar_falha(roteado, 3)
+
+    assert objeto.estrutura_tabela is None
+    assert objeto.falhas == [falha]
+    assert objeto.proveniencia is Proveniencia.PARSER_TABELA
+    assert falha.tipo is TipoFalha.ERRO_FERRAMENTA
+    assert falha.tentativas == 1  # geometria determinística, uma execução
+    assert falha.pagina == 3
+    assert falha.bbox == objeto.bbox
+    assert falha.mensagem == MENSAGEM_GRADE_NAO_RECONSTRUIVEL == "grade de tabela não reconstruível a partir dos traços vetoriais"
+
+
+def test_reconstruir_ou_registrar_falha_recusa_objeto_que_nao_e_tabela() -> None:
+    objeto = ObjetoGeometrico(bbox=BoundingBox(0, 0, 10, 10), tipo_preliminar=TipoObjeto.VETOR_GRAFICO, origem=Origem.NATIVO)
+    with pytest.raises(ValueError, match="não roteado a tabela"):
+        reconstruir_ou_registrar_falha(ObjetoRoteado(objeto, Roteamento.NENHUMA), 0)
+
+
+def test_grade_nao_reconstruivel_chega_com_falha_no_objeto_e_no_documento(tmp_path) -> None:
+    """A rota pela qual o caso é alcançável hoje: `TABELA_NATIVA`, que a
+    classificação manda ao parser sem checar grade, numa página sem traço
+    nenhum. Antes da frente C, o objeto saía sem estrutura, sem conteúdo e
+    sem falha — e sumia do Markdown da Fase 3 sem aviso."""
+    import fitz
+
+    caminho_pdf = tmp_path / "duas_paginas.pdf"
+    documento = fitz.open()
+    documento.new_page(width=200, height=200)
+    documento.new_page(width=200, height=200)
+    documento.save(caminho_pdf)
+    documento.close()
+    tabela = ObjetoGeometrico(bbox=BoundingBox(10, 10, 150, 150), tipo_preliminar=TipoObjeto.TABELA_NATIVA, origem=Origem.NATIVO)
+
+    # Na segunda página: a falha grava o índice da página (mutante que
+    # gravava 0 sobrevivia; revisão da frente C).
+    paginas_finais, falhas = classificar_e_extrair(
+        [[], [tabela]], caminho_pdf, FalsoRecognitionPredictorVazio(), FalsoBackendDescricao()
+    )
+
+    [[], [final]] = paginas_finais
+    assert final is tabela
+    assert final.estrutura_tabela is None
+    assert final.proveniencia is Proveniencia.PARSER_TABELA
+    [falha] = final.falhas
+    assert falha.tipo is TipoFalha.ERRO_FERRAMENTA
+    assert falha.mensagem == MENSAGEM_GRADE_NAO_RECONSTRUIVEL
+    assert falha.pagina == 1
+    assert [id(f) for f in falhas] == [id(falha)]
+

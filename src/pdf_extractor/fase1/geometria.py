@@ -15,6 +15,29 @@ from shapely.geometry.base import BaseGeometry
 
 from pdf_extractor.modelos import BoundingBox
 
+# Ruído de representação de uma coordenada que o PyMuPDF dá em pontos — o
+# que sobra de erro de ponto flutuante na conversão de matrizes, nunca um
+# limiar de leiaute. 0,1 pt, o mesmo valor de `margem_degenerado` abaixo.
+# Nasceu na Fase 3 (`fase3/geometria.py`, item 3), que compara coordenadas
+# entre páginas e entre objetos; foi promovido para cá na frente A2 da
+# reabertura da Fase 2 (2026-11-30), quando a reconciliação da Fase 2
+# passou a precisar dele para decidir se uma linha de texto atravessa a
+# divisória de uma célula. A Fase 3 o importa daqui.
+PISO_RUIDO_EXTRACAO = 0.1
+
+
+def sobrepoe_na_horizontal(a: BoundingBox, b: BoundingBox) -> bool:
+    """Faixas horizontais com sobreposição além do piso de ruído.
+
+    Caixas que só encostam, ou que se sobrepõem menos que o piso ou
+    exatamente o piso, não se sobrepõem. A ordem de leitura (item 5 da Fase
+    3) usa para decidir se um par cai na regra vertical, a continuidade de
+    tabela (item 6 da Fase 3) para saber se um texto está na mesma coluna
+    que uma tabela, e a reconciliação da Fase 2 para saber se uma linha de
+    texto atravessa a divisória de uma célula (frente A2). Promovida da
+    Fase 3 junto com o piso."""
+    return a.x0 < b.x1 - PISO_RUIDO_EXTRACAO and b.x0 < a.x1 - PISO_RUIDO_EXTRACAO
+
 
 def _proximos(a: BoundingBox, b: BoundingBox, tolerancia: float) -> bool:
     """True se `a` (expandida por `tolerancia` em todas as direções) toca

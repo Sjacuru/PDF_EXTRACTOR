@@ -34,8 +34,10 @@ from __future__ import annotations
 
 import json
 import os
+import re
 import socket
 import time
+from html import escape, unescape
 from pathlib import Path
 
 from PIL import Image
@@ -45,6 +47,7 @@ from surya.inference.util import detect_repeat_token
 from surya.settings import settings
 
 from pdf_extractor.fase1.geometria import agrupar_por_conectividade, uniao_bbox
+from pdf_extractor.fase2.cliente_surya import tentativas_da_saida, verificar_cliente_surya
 from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, ObjetoGeometrico, Proveniencia, TipoFalha, TipoObjeto
 
 # Tolerância de `agrupar_por_conectividade` para fundir fragmentos de imagem
@@ -136,6 +139,11 @@ def configurar_ambiente_descricao() -> None:
     if _ambiente_configurado:
         return
 
+    # Primeiro, antes de qualquer efeito: o número de tentativas das falhas
+    # depende do cliente do Surya, e uma versão que mudou é recusada aqui, não
+    # depois de mexer no ambiente (`fase2/cliente_surya.py`).
+    verificar_cliente_surya()
+
     _parar_servidor_llamacpp_existente()
 
     settings.LLAMA_CPP_NGL = int(os.environ.get("PDF_EXTRACTOR_LLAMA_NGL", "0"))
@@ -169,6 +177,21 @@ def _bbox_para_pixels(bbox: BoundingBox, dpi: int) -> tuple[int, int, int, int]:
         int(bbox.x1 * fator),
         int(bbox.y1 * fator),
     )
+
+
+_TAG_HTML = re.compile(r"<[^>]+>")
+
+
+def _tem_texto_util(resposta: str) -> bool:
+    """A resposta do VLM tem alguma palavra fora de tag HTML e de entidade?
+
+    `<br>` ou `&nbsp;` sozinhos são resposta vazia, não conteúdo (decisão do
+    usuário, 2026-11-04, a partir da revisão do item 9 da Fase 3): gravados
+    como conteúdo, chegariam à serialização como descrição que não produz
+    Markdown. Mesma normalização de `fase3/cabecalho_rodape.tokens_sem_tags`,
+    reescrita aqui porque a Fase 2 não importa a Fase 3.
+    """
+    return bool(unescape(_TAG_HTML.sub(" ", resposta)).split())
 
 
 def _recortar(imagem_pagina: Image.Image, bbox: BoundingBox, dpi: int) -> Image.Image:
@@ -240,8 +263,8 @@ def descrever_pagina(
 
     `objetos` deve conter só objetos já roteados a `DESCRICAO_VLM` (imagem
     com `contem_texto=False`) — mesmo contrato de confiança no chamador já
-    usado em `_consolidar_absorvidos`/`_preencher_tabela_com_texto_nativo`
-    (item 5): quem filtra é o roteamento (item 2) e o orquestrador (item 7),
+    usado em `_consolidar_absorvidos`/`_repartir_texto_nativo` (item 5):
+    quem filtra é o roteamento (item 2) e o orquestrador (item 7),
     não este adaptador.
 
     Consolida fragmentos adjacentes antes de descrever (ver
@@ -249,8 +272,12 @@ def descrever_pagina(
     de entrada em vista**: um grupo fundido produz um objeto novo, que não
     existe na lista `objetos` recebida. Devolve a lista final de objetos
     (pós-consolidação, já com `conteudo`/`proveniencia` preenchidos) junto
-    com as falhas novas; o chamador (item 7) usa a lista devolvida no lugar
-    dos fragmentos originais, não a lista que passou como argumento.
+    com as falhas novas — cada falha também anexada ao objeto a que se
+    refere, para a Fase 3 emitir o marcador na posição dele; o chamador
+    (item 7) usa a lista devolvida no lugar dos fragmentos originais, não a
+    lista que passou como argumento. A descrição é gravada como texto
+    dentro de `<p>` (`<`, `>` e `&` escapados), e resposta sem palavra fora
+    de tag e de entidade é falha `VAZIO` (ver `_tem_texto_util`).
 
     Uma requisição por imagem consolidada (não uma por página, ao contrário
     do OCR): são conteúdos semanticamente distintos, cada um precisa da
@@ -290,44 +317,60 @@ def descrever_pagina(
     for objeto, saida in zip(objetos_consolidados, saidas):
         objeto.proveniencia = Proveniencia.VLM
 
+        # A falha vai para a lista do documento E para o objeto: é o objeto que
+        # chega à Fase 3, e o marcador de falha (Ramo 7 da Fase 3) só tem o que
+        # disparar se ela estiver nele — mesmo padrão de `_consolidar_absorvidos`
+        # e de `_falha_servidor_indisponivel`. Até 2026-10-30 só a lista recebia
+        # a falha, e uma imagem com VLM falho chegava à Fase 3 sem conteúdo e sem
+        # falha (achado do item 9 da Fase 3).
+        #
+        # `tentativas_da_saida` nos três casos (frente E, 2026-11-13): o erro dá
+        # o número exato; o loop também, quando o critério do cliente o vê como
+        # loop, senão `None` (o nosso testa sem os espaços das pontas e pode ver
+        # loop onde o cliente não repetiu); o vazio dá `None` quando o cliente
+        # não o repetiu (pode ter repetido erros antes dele) e o número exato
+        # quando era só de espaços que o cliente viu como loop.
         if saida.error:
-            falhas.append(
-                FalhaRegistrada(
-                    tipo=TipoFalha.ERRO_FERRAMENTA,
-                    tentativas=1,
-                    pagina=numero_pagina,
-                    bbox=objeto.bbox,
-                    mensagem="VLM de descrição retornou erro para este recorte",
-                )
+            falha = FalhaRegistrada(
+                tipo=TipoFalha.ERRO_FERRAMENTA,
+                tentativas=tentativas_da_saida(saida),
+                pagina=numero_pagina,
+                bbox=objeto.bbox,
+                mensagem="VLM de descrição retornou erro para este recorte",
             )
+            falhas.append(falha)
+            objeto.falhas = [falha]
             continue
 
         texto = saida.raw.strip()
 
         if texto and detect_repeat_token(texto):
-            falhas.append(
-                FalhaRegistrada(
-                    tipo=TipoFalha.LOOP,
-                    tentativas=1,
-                    pagina=numero_pagina,
-                    bbox=objeto.bbox,
-                    mensagem="descrição do VLM em loop de repetição",
-                )
+            falha = FalhaRegistrada(
+                tipo=TipoFalha.LOOP,
+                tentativas=tentativas_da_saida(saida),
+                pagina=numero_pagina,
+                bbox=objeto.bbox,
+                mensagem="descrição do VLM em loop de repetição",
             )
+            falhas.append(falha)
+            objeto.falhas = [falha]
             continue
 
-        if not texto:
-            falhas.append(
-                FalhaRegistrada(
-                    tipo=TipoFalha.VAZIO,
-                    tentativas=1,
-                    pagina=numero_pagina,
-                    bbox=objeto.bbox,
-                    mensagem="VLM de descrição devolveu resposta vazia",
-                )
+        if not _tem_texto_util(texto):
+            falha = FalhaRegistrada(
+                tipo=TipoFalha.VAZIO,
+                tentativas=tentativas_da_saida(saida),
+                pagina=numero_pagina,
+                bbox=objeto.bbox,
+                mensagem="VLM de descrição devolveu resposta vazia",
             )
+            falhas.append(falha)
+            objeto.falhas = [falha]
             continue
 
-        objeto.conteudo = f"<p>{texto}</p>"
+        # A resposta do modelo é texto, não HTML: `<`, `>` e `&` viram
+        # entidades, senão um "a<b" na descrição seria lido como tag na
+        # serialização e perderia palavras (mesma família do DAN-0006).
+        objeto.conteudo = f"<p>{escape(texto, quote=False)}</p>"
 
     return objetos_consolidados, falhas

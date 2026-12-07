@@ -8,13 +8,15 @@ célula mesclada.
 Os casos de regressão usam números medidos contra documentos reais:
 `Cinco_Pag_teste_inicial..pdf` (dois falsos positivos da heurística anterior)
 e o Anexo D do manual de 48 páginas (tabela majoritariamente mesclada, que
-motivou a própria existência da detecção de mescla).
+motivou a própria existência da detecção de mescla). A reabertura da Fase 2
+acrescentou os casos de sombreado (manual, p.38 e p.43) e um título sobre
+barra do Diário Oficial, com as coordenadas reais dos desenhos.
 """
 
 import pytest
 
 from pdf_extractor.modelos import BoundingBox
-from pdf_extractor.fase2.tabela import forma_grade, reconstruir_tabela
+from pdf_extractor.fase2.tabela import TOLERANCIA_COLAPSO, forma_grade, reconstruir_tabela
 
 
 def grade_de_tracos(
@@ -119,13 +121,286 @@ def test_caixa_de_citacao_com_texto_dentro_nao_e_tabela() -> None:
 def test_titulo_com_barra_de_fundo_nao_e_tabela() -> None:
     """Falso positivo real (mesmo PDF, pág. 3): título de seção sobre barra
     colorida, detectado pela primeira heurística como 'tabela com 81
-    retas'."""
-    bbox = BoundingBox(105, 348, 521, 380)
-    barra = [BoundingBox(105, 348, 521, 380)]
-    traços = barra + hastes_de_letras(bbox, 80)
+    retas'.
 
-    assert len(traços) == 81
+    Coordenadas reais dos 9 traços orientados do objeto (os outros 72 são
+    contornos de letra sem orientação dominante). A barra são dois
+    retângulos de 16 pt empilhados: contadas as duas arestas de cada um
+    (regra medida e reprovada na reabertura da Fase 2), dariam três
+    fronteiras horizontais e o título viraria grade; pelo centro, como
+    antes da reabertura, davam duas. Pela regra atual nenhuma das duas é
+    traço — são área preenchida — e não sobra fronteira horizontal alguma.
+    """
+    barra = [
+        BoundingBox(104.52, 347.52, 521.16, 363.96),
+        BoundingBox(104.52, 363.96, 521.16, 380.28),
+    ]
+    hastes = [
+        BoundingBox(214.8, 351.6, 216.6, 359.52),
+        BoundingBox(304.2, 351.6, 306.0, 359.52),
+        BoundingBox(411.72, 351.6, 413.52, 359.52),
+        BoundingBox(487.8, 351.6, 489.6, 359.52),
+        BoundingBox(142.2, 368.28, 144.0, 376.2),
+        BoundingBox(245.52, 368.28, 247.32, 376.2),
+        BoundingBox(270.36, 368.28, 272.16, 376.2),
+    ]
+    traços = barra + hastes
+
     assert forma_grade(traços) is False
+    assert reconstruir_tabela(traços) is None
+
+
+def test_titulo_sobre_barra_do_diario_oficial_nao_e_tabela() -> None:
+    """Falso positivo real do Diário Oficial (p.3, "ATOS DO PREFEITO";
+    `docs/Testes_PDF/DO_paginas_teste.pdf`), um dos quatro títulos de seção
+    que a classificação mandava ao parser antes da reabertura da Fase 2.
+
+    Os 17 traços orientados reais do objeto: dez segmentos do contorno da
+    caixa (degenerados), o fundo cinza (24 pt de altura), o sublinhado
+    preto (2,4 pt), a haste de um "I" e quatro marcas mínimas. Pelo centro,
+    o fundo dava a terceira fronteira horizontal (o centro do sublinhado
+    colapsa na base da caixa), a haste e uma das marcas davam a segunda e a
+    terceira de quatro verticais, e havia 8 cruzamentos: grade. Pela regra
+    atual o fundo é área, sobram duas fronteiras horizontais (topo e base
+    da caixa) e não há grade. O sublinhado não decide nada aqui.
+    """
+    traços = [
+        BoundingBox(33.05, 145.51, 298.5, 169.55),  # fundo cinza
+        BoundingBox(86.04, 169.44, 245.52, 171.84),  # sublinhado preto, 2,4 pt
+        BoundingBox(32.57, 145.51, 86.07, 145.51),
+        BoundingBox(86.07, 145.51, 245.36, 145.51),
+        BoundingBox(245.36, 145.51, 298.86, 145.51),
+        BoundingBox(33.05, 145.99, 33.05, 167.27),
+        BoundingBox(33.05, 167.27, 33.05, 169.19),
+        BoundingBox(298.5, 145.99, 298.5, 167.27),
+        BoundingBox(298.5, 167.27, 298.5, 169.19),
+        BoundingBox(32.57, 169.55, 86.07, 169.55),
+        BoundingBox(86.07, 169.55, 245.36, 169.55),
+        BoundingBox(245.36, 169.55, 298.86, 169.55),
+        BoundingBox(122.4, 152.64, 123.96, 160.32),  # haste do "I"
+        BoundingBox(168.36, 167.28, 168.48, 167.88),
+        BoundingBox(59.28, 170.52, 59.76, 170.64),
+        BoundingBox(86.04, 170.52, 86.52, 170.64),
+        BoundingBox(271.68, 170.52, 272.16, 170.64),
+    ]
+
+    assert forma_grade(traços) is False
+
+
+# --- sombreado não é traço (reabertura da Fase 2) ---------------------------
+
+
+def borda_desenhada_celula_a_celula(
+    xs: list[float],
+    ys: list[float],
+    espessura: float,
+    espessuras_verticais: list[float] | None = None,
+    espessuras_horizontais: list[float] | None = None,
+) -> list[BoundingBox]:
+    """Bordas de tabela como o PDF do manual as traz: retângulos
+    preenchidos, um segmento horizontal por célula, um quadradinho em cada
+    canto e um segmento vertical por linha.
+
+    `xs` e `ys` são as posições das bordas (canto superior esquerdo de cada
+    uma), na ordem; com `espessura` uniforme, reproduz exatamente os
+    desenhos medidos nas páginas 38 e 43 do manual. As listas opcionais dão
+    a espessura de cada borda vertical (por índice de `xs`) e horizontal
+    (por índice de `ys`), para moldura ou separador mais grossos.
+    """
+    tx = espessuras_verticais or [espessura] * len(xs)
+    ty = espessuras_horizontais or [espessura] * len(ys)
+    caixas = []
+    for i, y in enumerate(ys):
+        for j, x in enumerate(xs):
+            caixas.append(BoundingBox(x, y, x + tx[j], y + ty[i]))
+        for j in range(len(xs) - 1):
+            caixas.append(BoundingBox(xs[j] + tx[j], y, xs[j + 1], y + ty[i]))
+    for i in range(len(ys) - 1):
+        for j, x in enumerate(xs):
+            caixas.append(BoundingBox(x, ys[i] + ty[i], x + tx[j], ys[i + 1]))
+    return caixas
+
+
+def test_sombreado_da_celula_e_da_linha_de_texto_nao_vira_fronteira() -> None:
+    """Caso real: as três primeiras linhas da tabela do Anexo B (manual,
+    p.38), bordas de 0,48 pt. As duas primeiras são sombreadas, e o Word
+    desenha o sombreado em dois retângulos por célula: o interior da célula,
+    entre as bordas, e a caixa da linha de texto, recuada 3 pt e com a base
+    3 pt acima da borda de baixo.
+
+    Antes da reabertura da Fase 2 cada linha sombreada ganhava uma
+    fronteira no centro da caixa da linha de texto (80,28 e 94,68 pt),
+    e a tabela saía com 5 linhas em vez de 3.
+    """
+    bordas = borda_desenhada_celula_a_celula([58.8, 565.44], [74.4, 88.8, 103.44, 118.8], 0.48)
+    sombreado = [
+        BoundingBox(59.52, 74.88, 565.44, 88.8),  # interior da célula
+        BoundingBox(62.4, 74.88, 562.32, 85.68),  # caixa da linha de texto
+        BoundingBox(59.52, 89.28, 565.44, 103.44),
+        BoundingBox(62.4, 89.28, 562.32, 100.08),
+    ]
+
+    estrutura = reconstruir_tabela(bordas + sombreado)
+
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 1)
+    assert [round(c.bbox.y0, 2) for c in estrutura.celulas] == [74.64, 89.04, 103.68]
+    assert all(c.rowspan == 1 and c.colspan == 1 for c in estrutura.celulas)
+
+
+def test_linha_sombreada_de_varias_colunas_nao_gera_fatia_nem_rowspan() -> None:
+    """Caso real: cabeçalho, linha de seção "1 Início dos serviços" e
+    primeira linha de dados do checklist G1 (manual, p.43), bordas de
+    0,96 pt, quatro colunas. Na linha de seção cada célula tem o interior
+    sombreado e a caixa da linha de texto; nas colunas Sim/Não/NA e
+    Observação a caixa da linha fica 2,2 pt mais baixa que nas outras duas.
+
+    Antes da reabertura da Fase 2 isso dava duas fronteiras fantasmas no
+    meio da linha de seção (179,64 e 181,8 pt) — duas linhas-fatia e
+    `rowspan` espúrio. Agora: 3 linhas, 4 colunas, nenhuma mescla.
+    """
+    bordas = borda_desenhada_celula_a_celula(
+        [102.0, 127.92, 400.8, 461.28, 521.76], [155.52, 171.36, 187.2, 210.0], 0.96
+    )
+    sombreado = [
+        BoundingBox(103.2, 172.32, 128.16, 187.2),  # interiores das quatro células
+        BoundingBox(128.64, 172.32, 400.8, 187.2),
+        BoundingBox(401.28, 172.32, 461.28, 187.2),
+        BoundingBox(461.76, 172.32, 521.76, 187.2),
+        BoundingBox(105.84, 174.24, 125.28, 185.04),  # caixas das linhas de texto
+        BoundingBox(131.76, 174.24, 398.16, 185.04),
+        BoundingBox(404.64, 176.4, 458.4, 187.2),
+        BoundingBox(465.12, 176.4, 518.88, 187.2),
+    ]
+    traços = bordas + sombreado
+
+    estrutura = reconstruir_tabela(traços)
+
+    assert forma_grade(traços) is True
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 4)
+    assert len(estrutura.celulas) == 12
+    assert all(c.rowspan == 1 and c.colspan == 1 for c in estrutura.celulas)
+
+
+def test_sombreado_de_coluna_nao_vira_fronteira_vertical() -> None:
+    """A regra vale nas duas direções: o interior sombreado de uma célula
+    numa coluna estreita e alta (11 x 59 pt) e a caixa do texto dentro dele
+    são retângulos verticais, e pelo centro abriam uma coluna fantasma."""
+    xs = [50.0, 62.0, 250.0, 350.0]
+    ys = [100.0, 160.0, 220.0, 280.0]
+    grade = [BoundingBox(xs[0], y, xs[-1], y) for y in ys] + [BoundingBox(x, ys[0], x, ys[-1]) for x in xs]
+    sombreado = [BoundingBox(50.5, 100.5, 61.5, 159.5), BoundingBox(53.0, 105.0, 59.0, 155.0)]
+
+    estrutura = reconstruir_tabela(grade + sombreado)
+
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 3)
+    assert all(c.rowspan == 1 and c.colspan == 1 for c in estrutura.celulas)
+
+
+def test_sombreado_de_celula_mesclada_nao_parte_a_celula() -> None:
+    """A regra vale também na detecção de mescla (`_tem_traco_horizontal`),
+    não só no cálculo das fronteiras: o interior sombreado de uma célula
+    mesclada de duas linhas tem o centro exatamente sobre a fronteira entre
+    elas (que existe, vinda da coluna da direita), e pelo centro contava
+    como divisória e partia a célula."""
+    traços = [
+        BoundingBox(50.0, 100.0, 350.0, 100.0),
+        BoundingBox(50.0, 140.0, 350.0, 140.0),
+        BoundingBox(50.0, 160.0, 350.0, 160.0),
+        BoundingBox(250.0, 120.0, 350.0, 120.0),  # divisória só na coluna da direita
+        BoundingBox(50.0, 100.0, 50.0, 160.0),
+        BoundingBox(250.0, 100.0, 250.0, 160.0),
+        BoundingBox(350.0, 100.0, 350.0, 160.0),
+        BoundingBox(50.5, 100.5, 249.5, 139.5),  # interior sombreado da célula mesclada, centro y=120
+    ]
+
+    estrutura = reconstruir_tabela(traços)
+
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 2)
+    primeira = next(c for c in estrutura.celulas if (c.linha, c.coluna) == (0, 0))
+    assert primeira.rowspan == 2
+
+
+def _grade_de_retangulos_unicos(espessura: float) -> list[BoundingBox]:
+    """Grade 3x3 de 300x90 pt com cada borda desenhada como um único
+    retângulo preenchido de `espessura`, de ponta a ponta."""
+    caixas = []
+    for i in range(4):
+        y = i * 30.0
+        caixas.append(BoundingBox(0, y, 300, y + espessura))
+    for j in range(4):
+        x = j * 100.0
+        caixas.append(BoundingBox(x, 0, x + espessura, 90 + espessura))
+    return caixas
+
+
+def test_borda_com_espessura_ate_a_tolerancia_conta_como_traco() -> None:
+    """Fronteira da regra: um retângulo é linha enquanto sua espessura não
+    passa de `TOLERANCIA_COLAPSO` (as duas arestas caem na mesma
+    fronteira)."""
+    estrutura = reconstruir_tabela(_grade_de_retangulos_unicos(TOLERANCIA_COLAPSO))
+
+    assert forma_grade(_grade_de_retangulos_unicos(TOLERANCIA_COLAPSO)) is True
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 3)
+
+
+def test_limitacao_borda_mais_grossa_que_a_tolerancia_deixa_de_ser_traco() -> None:
+    """Limitação declarada em `_orientacao`: borda mais grossa que
+    `TOLERANCIA_COLAPSO` desenhada como um único retângulo é tratada como
+    área, e a tabela não é reconhecida — a estrutura se perde sem aviso,
+    o texto não (DAN-0004). Este teste fixa o comportamento; se um dia ele
+    mudar, a limitação mudou."""
+    traços = _grade_de_retangulos_unicos(TOLERANCIA_COLAPSO + 0.01)
+
+    assert forma_grade(traços) is False
+    assert reconstruir_tabela(traços) is None
+
+
+_XS_4_COLUNAS = [50.0, 150.0, 250.0, 350.0, 450.0]
+_YS_4_LINHAS = [100.0, 120.0, 140.0, 160.0, 180.0]
+
+
+def test_limitacao_moldura_externa_grossa_encolhe_a_grade_para_o_miolo() -> None:
+    """Limitação declarada em `_orientacao`: moldura externa de 2,25 pt (uma
+    das espessuras de borda que o Word oferece) sobre bordas internas de
+    0,48 pt, desenhada célula a célula. A grade certa é 4x4; a regra atual
+    só enxerga o miolo de bordas finas e devolve 2x2 — o texto da primeira
+    e da última linha e coluna fica fora da tabela, como parágrafo. Antes da
+    reabertura da Fase 2 este caso saía 4x4."""
+    moldura = [2.25, 0.48, 0.48, 0.48, 2.25]
+    traços = borda_desenhada_celula_a_celula(
+        _XS_4_COLUNAS, _YS_4_LINHAS, 0.48, espessuras_verticais=moldura, espessuras_horizontais=moldura
+    )
+
+    estrutura = reconstruir_tabela(traços)
+
+    assert forma_grade(traços) is True
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (2, 2)
+
+
+def test_limitacao_separador_grosso_funde_as_duas_linhas_que_separa() -> None:
+    """Limitação declarada em `_orientacao`: separador de 2,25 pt sob a
+    primeira linha, resto das bordas de 0,48 pt. A grade certa é 4x3; a
+    regra atual perde a fronteira do separador e devolve 3x3, com o
+    cabeçalho e a primeira linha de dados na mesma linha de células. Antes
+    da reabertura da Fase 2 este caso saía 4x3."""
+    traços = borda_desenhada_celula_a_celula(
+        _XS_4_COLUNAS[:4],
+        _YS_4_LINHAS,
+        0.48,
+        espessuras_horizontais=[0.48, 2.25, 0.48, 0.48, 0.48],
+    )
+
+    estrutura = reconstruir_tabela(traços)
+
+    assert estrutura is not None
+    assert (estrutura.n_linhas, estrutura.n_colunas) == (3, 3)
+    assert round(estrutura.celulas[0].bbox.y1, 2) == 140.24
 
 
 def test_tabela_de_verdade_sobrevive_ao_filtro_de_glifos() -> None:

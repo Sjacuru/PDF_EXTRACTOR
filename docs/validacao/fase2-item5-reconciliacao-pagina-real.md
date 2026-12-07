@@ -21,6 +21,8 @@ O OCR domina >94% do tempo em ambas as páginas; todo o resto do pipeline (Fase 
 
 **Achado de timeout, corrigido só nesta validação:** o timeout padrão do Surya (`SURYA_INFERENCE_TIMEOUT_SECONDS=600s`) é curto demais para páginas densas em CPU — a decodificação de até `max_tokens=12288` a ~9,5 tok/s pode passar de 1300s. Pior: `chat_completions_batch` tem `max_retries=3` interno (não configurável), em cima das rodadas de regeneração já capadas em 2 — pior caso, 2×4×600s ≈ 80 min só de timeout antes do fallback a modo bloco. Elevado para 3600s só neste script de validação; **não alterado em `fase2/ocr.py`** — ainda sem evidência de que a máquina canônica (GPU) precise do mesmo ajuste.
 
+> Nota (2026-11-13, frente E da reabertura da Fase 2): o pior caso acima não contava os reenvios HTTP da biblioteca `openai` (até dois por geração, cada um com o próprio timeout). Conferido contra o pacote: 2 × 4 × 3 × 600 s ≈ 4 h por página antes do modo bloco; ver `docs/validacao/fase2-reabertura-E-tentativas.md`.
+
 **Lacuna em aberto:** esta validação não exercitou o modo bloco (full-page teve sucesso em toda tentativa computada até o fim) — o único dado de modo bloco disponível é o do item 4 (página simples, ~17,3s/bloco).
 
 ---

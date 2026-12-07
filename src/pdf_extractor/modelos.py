@@ -115,9 +115,13 @@ class Proveniencia(StrEnum):
     """Ferramenta que produziu o **conteúdo** de um objeto.
 
     Não confundir com `Origem` (acima), que diz quem achou a **geometria**.
-    São eixos independentes: uma imagem tem `origem=NATIVO` (o PyMuPDF a
-    encontrou na estrutura do PDF) e `proveniencia=OCR` (o texto dela veio
-    de transcrição). A distinção está registrada em CONTEXT.md >
+    São eixos independentes: uma imagem sem texto tem `origem=NATIVO` (o
+    PyMuPDF a encontrou na estrutura do PDF) e `proveniencia=VLM` (a
+    descrição veio do modelo de visão); um glifo vetorial tem
+    `origem=NATIVO` e o texto que o lê vem com `proveniencia=OCR`. A imagem
+    com texto é transcrita pelo OCR de página inteira e a reconciliação a
+    re-tipa como texto corrido de OCR — só chega adiante como imagem quando
+    ficou sem OCR, com falha. A distinção está registrada em CONTEXT.md >
     "Ambiguidades sinalizadas".
 
     `NENHUMA` não é ausência de decisão — é a decisão de que aquele objeto
@@ -138,17 +142,32 @@ class Proveniencia(StrEnum):
 class TipoFalha(StrEnum):
     """Motivo pelo qual uma ferramenta não produziu conteúdo para um objeto.
 
-    A distinção existe porque só duas dessas falhas merecem nova
-    tentativa. `TIMEOUT` e `LOOP` são condições de execução — o mesmo
-    pedido pode ter sorte diferente. `VAZIO` é uma resposta determinada:
-    repetir devolve o mesmo vazio e só queima tempo, que é o recurso mais
-    escasso deste pipeline.
+    Vazio é resposta determinada e não se repete: repetir devolve o mesmo
+    vazio e só queima tempo, que é o recurso mais escasso deste pipeline
+    (Ramo 8 do grill-me da Fase 2). Nenhuma camada nossa repete coisa
+    alguma (item 4 da Fase 2: o adaptador de OCR não tem laço de retry
+    próprio); quem repete é o Surya. O cliente (`chat_completions_batch`)
+    repete erro e loop até três vezes, e nunca a resposta vazia — a só de
+    espaços ele repete quando a vê como loop (vinte quebras de linha) —,
+    sem contar os reenvios de conexão que a biblioteca `openai` faz por
+    baixo. O modo
+    página inteira do OCR ainda regenera e cai no modo bloco quando a
+    saída da página veio com erro, em loop ou vazia sem a página estar em
+    branco. O que chega aqui já é o estado depois dessas repetições.
+    `ERRO_FERRAMENTA` é o tipo genérico: inclui timeout esgotado e conexão
+    recusada, que são passageiros, e erro que se repetiria sempre — o
+    cliente do Surya devolve todos como o mesmo `error=True`, e daqui não há
+    como distingui-los. Também é o tipo da grade de tabela que o parser não
+    reconstrói (`orquestrador.reconstruir_ou_registrar_falha`, frente C da
+    reabertura, 2026-11-30), o único produtor que não é modelo.
 
     `LOOP` precisa ser detectado por nós. A validação empírica mostrou o
     motor devolvendo 2009 caracteres de `171717...` com `error=False` — o
-    contrato de erro do Surya não distingue lixo de sucesso. O próprio
-    pacote tem `detect_repeat_token` em `surya/inference/util.py`, apenas
-    não o aplica nesse caminho.
+    contrato de erro do Surya não distingue lixo de sucesso. O pacote usa
+    `detect_repeat_token` (`surya/inference/util.py`) para decidir repetir,
+    mas a resposta que continua em loop depois das repetições sai com
+    `error=False`; por isso o OCR e o VLM aplicam a mesma função ao que
+    recebem.
 
     `SERVIDOR_INDISPONIVEL` é diferente de `VAZIO`: aquela é "a ferramenta
     rodou e não achou nada", esta é "a ferramenta nem chegou a rodar"
@@ -156,18 +175,31 @@ class TipoFalha(StrEnum):
     processo que não sobe). Item 7 (orquestrador) captura isso por passada
     inteira, não por objeto — um spawn que falha para a primeira página
     tende a falhar para todas as seguintes da mesma passada.
+
+    **`TIMEOUT` existiu até 2026-11-11** (frente D da reabertura da Fase 2),
+    com a propriedade `merece_retry`, verdadeira para `TIMEOUT` e `LOOP`.
+    Entrou no item 1 da Fase 2, quando estava prevista uma camada nossa de
+    timeout de transporte, com até cinco tentativas; o item 4 decidiu não
+    escrevê-la, porque o Surya já repete, e o valor ficou sem produtor —
+    `_generate_one`, no cliente do Surya, captura qualquer exceção, inclusive
+    o timeout da biblioteca `openai`, e devolve `error=True`. O VLM grava
+    isso como `ERRO_FERRAMENTA`; o OCR também, quando o erro é de um bloco
+    do modo bloco. Com o servidor em erro persistente (timeout que se
+    repete, servidor travado), o layout do modo bloco também falha e a
+    página volta do Surya sem bloco nenhum e sem erro: `ocr_pagina` não a
+    distingue de uma página em branco, e os objetos dela viram `VAZIO` na
+    reconciliação (achado da revisão da frente D, para a frente A4). Nos
+    dois casos a causa "tempo" não chega a nós. `merece_retry` também
+    ficou sem leitor: nenhum código nosso decide repetir. Valor que nenhum
+    código emite é placeholder (mesmo precedente do DAN-0005, que removeu
+    `TEXTO_ORIENTACAO_ATIPICA`); volta, junto com o produtor, se um dia
+    houver uma camada nossa que saiba que a causa da falha foi o tempo.
     """
 
-    TIMEOUT = "timeout"
     LOOP = "loop"
     VAZIO = "vazio"
     ERRO_FERRAMENTA = "erro_ferramenta"
     SERVIDOR_INDISPONIVEL = "servidor_indisponivel"
-
-    @property
-    def merece_retry(self) -> bool:
-        """True para as falhas transitórias, que justificam nova tentativa."""
-        return self in (TipoFalha.TIMEOUT, TipoFalha.LOOP)
 
 
 @dataclass(frozen=True)
@@ -185,19 +217,39 @@ class FalhaRegistrada:
     `pagina` é redundante com a posição do objeto na estrutura por página,
     mas é guardado aqui de propósito: o relatório de lote precisa apontar
     a falha sem ter o contexto da lista que a continha.
+
+    `tentativas` é o número de gerações que o cliente do Surya pediu ao
+    modelo no pedido que produziu o resultado registrado — no OCR, o pedido
+    do bloco no modo bloco; as rodadas de página inteira que falharam antes
+    dele não entram —, sem os reenvios HTTP da biblioteca `openai` por
+    baixo de cada uma (definição e derivação em `fase2/cliente_surya.py`).
+    `None` é valor final, não pendência: o número não é observável (o
+    cliente aceitou a resposta depois de uma ou mais gerações, e não diz
+    quantas; o loop do OCR pode vir do resultado de página inteira) ou não
+    se aplica (nenhuma geração foi pedida para este objeto: servidor que
+    não subiu; objeto roteado ao OCR que nenhum bloco cobriu nem com
+    leitura nem com falha — sob um bloco com falha, o objeto leva o número
+    do bloco desde a frente A4 da reabertura, 2026-11-24). Quando é inteiro,
+    é exato e ao menos 1. Exceção, por não haver modelo: a grade de tabela
+    não reconstruível (`orquestrador.reconstruir_ou_registrar_falha`, frente
+    C, 2026-11-30) grava 1 — o parser é geometria determinística e roda uma
+    vez. Até a
+    frente E da reabertura da Fase 2 (2026-11-13) o campo era `int`, e os
+    produtores gravavam 1 ou o número de rodadas de página do OCR, que não
+    contavam gerações.
     """
 
     tipo: TipoFalha
-    tentativas: int
+    tentativas: int | None
     pagina: int
     bbox: BoundingBox
     mensagem: str
 
     def __post_init__(self) -> None:
-        if self.tentativas < 1:
+        if self.tentativas is not None and self.tentativas < 1:
             raise ValueError(
-                "FalhaRegistrada exige ao menos uma tentativa "
-                f"(recebido tentativas={self.tentativas})"
+                "FalhaRegistrada exige ao menos uma tentativa quando o número é "
+                f"conhecido (recebido tentativas={self.tentativas})"
             )
 
 
@@ -284,6 +336,52 @@ class EstruturaTabela:
                 )
 
 
+@dataclass(frozen=True)
+class PalavraNativa:
+    """Uma palavra de texto nativo: o texto, sem espaço, e a caixa exata.
+
+    A caixa é a união das caixas dos caracteres que o PyMuPDF dá para ela
+    (`get_text("rawdict")`). Existe para a reconciliação da Fase 2 repartir
+    entre as células de uma tabela o texto de uma linha que atravessa uma
+    divisória — "1.1 A contratada iniciou…" com o número numa coluna e a
+    descrição na outra, que o PyMuPDF entrega numa linha só (frente A2 da
+    reabertura da Fase 2, 2026-11-30). A palavra é a unidade que nunca
+    atravessa uma grade correta: no manual, a divisória cai entre
+    caracteres ou num espaço, nunca dentro de uma letra.
+    """
+
+    bbox: BoundingBox
+    texto: str
+
+    def __post_init__(self) -> None:
+        if not self.texto or any(caractere.isspace() for caractere in self.texto):
+            raise ValueError(f"PalavraNativa exige texto sem espaço e não vazio (recebido {self.texto!r})")
+
+
+@dataclass(frozen=True)
+class LinhaNativa:
+    """Uma linha de texto nativo como o PyMuPDF a dá (`line` do
+    `rawdict`): o texto, a caixa exata e as palavras.
+
+    A unidade da repartição por célula é a linha; só quando ela atravessa
+    uma divisória a reconciliação desce às palavras (frente A2 da
+    reabertura da Fase 2). Invariante, verificada aqui: as palavras são o
+    texto da linha separado por espaço — nada some nem aparece entre a
+    linha e as palavras.
+    """
+
+    bbox: BoundingBox
+    texto: str
+    palavras: tuple[PalavraNativa, ...]
+
+    def __post_init__(self) -> None:
+        if [palavra.texto for palavra in self.palavras] != self.texto.split():
+            raise ValueError(
+                "as palavras de uma LinhaNativa precisam reconstituir o texto dela "
+                f"(texto {self.texto!r}, palavras {[p.texto for p in self.palavras]!r})"
+            )
+
+
 @dataclass
 class ObjetoGeometrico:
     """Um objeto detectado em uma página do PDF.
@@ -312,6 +410,24 @@ class ObjetoGeometrico:
     página inteira (que já olha negrito, caixa alta, tamanho e posição ao
     mesmo tempo) passou a ser transferido ao texto nativo na reconciliação
     da Fase 2. Um campo capturado e não lido por ninguém seria dado morto.
+
+    `linhas` guarda as linhas e palavras do texto nativo, com a caixa de
+    cada uma, e só existe em texto nativo (`TEXTO_CORRIDO` da introspecção
+    da Fase 1). Quem lê é a reconciliação da Fase 2, para repartir entre as
+    células de uma tabela o texto que o PyMuPDF funde num bloco só — a
+    linha de rótulos "Item Procedimento de verificação Sim/Não/NA
+    Observação", que caía inteira numa célula, e "1.1 A contratada…",
+    número e descrição juntos (DAN-0006; frente A2 da reabertura,
+    2026-11-30). Invariante na construção, enquanto a proveniência não foi
+    decidida (saída da Fase 1): as linhas reconstituem `conteudo` palavra
+    por palavra. Depois, a reconciliação escapa e embrulha `conteudo` em
+    HTML e as linhas continuam o texto cru — por isso a verificação não
+    roda em objeto já reconciliado, e um `dataclasses.replace` nele não
+    quebra (achado da revisão da frente A2). Num bloco que ficou com parte
+    nas células, conteúdo e linhas passam a ser só o que ficou de fora.
+    Vazio é o valor de todo objeto que não é texto nativo, e de texto
+    montado à mão sem linhas — a reconciliação toma então o bloco inteiro
+    como unidade.
 
     Os campos a partir de `proveniencia` são populados pela Fase 2. Eles
     têm valor default para que a Fase 1 siga construindo objetos sem
@@ -353,6 +469,7 @@ class ObjetoGeometrico:
     origem: Origem
     contem_texto: bool | None = None
     conteudo: str | None = None
+    linhas: tuple[LinhaNativa, ...] = ()
     conflitos: list[ConflitoRegistrado] = field(default_factory=list)
 
     # --- Preenchidos pela Fase 2 (ver docstring acima) ---------------------
@@ -370,6 +487,18 @@ class ObjetoGeometrico:
                 f"(recebido tipo_preliminar={self.tipo_preliminar!r}, "
                 f"contem_texto={self.contem_texto!r})"
             )
+        if self.linhas:
+            if self.tipo_preliminar is not TipoObjeto.TEXTO_CORRIDO:
+                raise ValueError(
+                    "linhas só é aplicável a texto corrido "
+                    f"(recebido tipo_preliminar={self.tipo_preliminar!r})"
+                )
+            palavras_das_linhas = " ".join(linha.texto for linha in self.linhas).split()
+            if self.proveniencia is None and palavras_das_linhas != (self.conteudo or "").split():
+                raise ValueError(
+                    "as linhas de um texto nativo precisam reconstituir o conteúdo "
+                    f"(conteudo {self.conteudo!r}, linhas {[linha.texto for linha in self.linhas]!r})"
+                )
         if self.glifos_absorvidos < 0:
             raise ValueError(
                 "glifos_absorvidos não pode ser negativo "

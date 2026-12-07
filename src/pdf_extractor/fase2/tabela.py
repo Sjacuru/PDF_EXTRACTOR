@@ -30,6 +30,27 @@ positivos do PDF de glifo vetorial, 2 tabelas do manual com mescla) — única
 das três que acerta as 6. Ver CLAUDE.md > "Regra de cruzamento" para o
 histórico completo, incluindo o caso espelhado (lista com bordas, 1 coluna)
 que motivou o limiar ser simétrico entre as duas direções.
+
+## Sombreado não é traço (reabertura da Fase 2, 2026-11-05)
+
+As três versões acima decidiam *quais traços formam grade*; a reabertura
+corrigiu *o que é um traço*. Até então, todo retângulo com orientação
+dominante contava, pelo centro — inclusive o sombreado de célula, que o PDF
+do manual (impresso em PDF pelo doPDF a partir do Word) desenha exatamente
+como desenha a borda: retângulo preenchido, `type='f'`, sem `width`; entre
+os atributos que o PyMuPDF devolve, só a cor os distingue, e cor é
+conteúdo. O sombreado vem em dois retângulos por célula: o interior da
+célula, entre as bordas, e a caixa da linha de texto, recuada uns 3 pt na
+horizontal e com a base que nem sempre coincide com a borda de baixo. Cada
+um virava uma fronteira horizontal no meio da linha: 30 das 212 fronteiras
+das 10 tabelas do manual, com linhas-fatia de 2 a 9 pt, `rowspan` espúrio
+(o cabeçalho de meses da p.47, que a validação do item 3 atribuiu a uma
+"moldura decorativa", era isso) e títulos soltos fora da célula. A regra
+nova está em `_orientacao`; a alternativa "contar as duas arestas do
+retângulo" foi medida e reprovada (só desloca a fronteira fantasma para a
+base da caixa da linha, que não coincide com borda alguma). Medição completa
+em `docs/validacao/fase2-reabertura-pesquisa.md`, relatório 4, e
+`docs/validacao/fase2-reabertura-B-sombreado.md`.
 """
 
 from __future__ import annotations
@@ -45,7 +66,10 @@ RAZAO_MINIMA_RETA = 4.0
 # Duas posições dentro desta distância (pt) são a mesma fronteira. Mesmo
 # valor que `agrupar_por_conectividade` usa na Fase 1 — duas tolerâncias
 # diferentes para a mesma escala de ruído de desenho tendem a divergir em
-# algum caso sem que ninguém lembre por quê.
+# algum caso sem que ninguém lembre por quê. É também, pela mesma razão, a
+# espessura máxima de uma linha (`_orientacao`): as duas arestas de uma
+# linha caem na mesma fronteira; um retângulo cujas arestas cairiam em duas
+# fronteiras é região preenchida, não linha.
 TOLERANCIA_COLAPSO = 2.0
 
 # Mínimos para considerar que os traços formam grade: cruzamentos reais e
@@ -60,13 +84,59 @@ FRONTEIRAS_MINIMAS = 3  # por direção: exige ao menos 2 linhas e 2 colunas rea
 def _orientacao(caixa: BoundingBox) -> str | None:
     """Classifica um traço como 'h' (horizontal), 'v' (vertical) ou None.
 
-    None cobre tanto blocos sem orientação dominante (um retângulo cheio,
-    uma curva) quanto o ponto degenerado de dimensão zero nos dois eixos,
-    que não é reta em direção alguma.
+    None cobre três casos: bloco sem orientação dominante (um retângulo
+    cheio, uma curva, o quadradinho de canto de uma grade desenhada célula
+    a célula); o ponto degenerado de dimensão zero nos dois eixos, que não
+    é reta em direção alguma; e o retângulo orientado mais espesso que
+    `TOLERANCIA_COLAPSO`, que é área preenchida — sombreado de célula,
+    barra de fundo de título —, não linha.
+
+    O terceiro caso entrou na reabertura da Fase 2 (ver a docstring do
+    módulo). O critério é estrutural, não um limiar medido no corpus: um
+    traço é linha quando suas duas arestas cairiam na mesma fronteira, e
+    "mesma fronteira" já é definida por `TOLERANCIA_COLAPSO` em
+    `_colapsar`. Nas 10 tabelas do manual as bordas têm de 0,24 a 0,96 pt e
+    os sombreados de 8,4 a 16,8 pt; a regra não depende desse vão, e
+    qualquer documento cujo sombreado fosse mais fino que 2 pt o teria
+    contado como linha antes e depois dela (erro visível: linha-fatia).
+
+    Pontos cegos, aceitos e fixados em teste (nenhum caso no corpus: as
+    bordas do manual vão de 0,24 a 0,96 pt e as do Diário Oficial são
+    traços degenerados). Em todos eles nenhum texto se perde, só estrutura,
+    e nenhuma falha é registrada:
+
+    - Tabela só com bordas mais grossas que 2 pt deixa de ser grade. O texto
+      sai como parágrafos (em documento de glifo vetorial, como o OCR o
+      entregar — ver a frente A1 da reabertura); a estrutura se perde sem
+      aviso, a família do DAN-0004. Desenhada célula a célula, essa tabela
+      já falhava antes desta regra, em `_cobre_intervalo` (mescla espúria:
+      a lacuna entre segmentos consecutivos é o quadradinho do canto, da
+      espessura da borda perpendicular, e passava da tolerância).
+    - Moldura externa mais grossa que 2 pt sobre bordas internas finas: a
+      grade encolhe para o miolo de bordas finas, e o texto das linhas e
+      colunas externas sai como parágrafo fora da tabela.
+    - Separador mais grosso que 2 pt entre bordas finas (o traço sob o
+      cabeçalho, por exemplo): as duas linhas que ele separa saem fundidas
+      numa só, com o texto das duas dentro das mesmas células.
+
+    Antes desta regra os dois últimos casos saíam certos. A troca foi
+    aceita com a medição na mão: o sombreado quebrava cinco das dez
+    tabelas reais do corpus; a borda grossa não aparece em nenhuma.
+
+    `get_drawings()` entrega um caminho por desenho, e o orquestrador passa
+    a caixa do caminho inteiro: uma linha de um segmento só, com `width`,
+    chega degenerada e não é afetada; um retângulo traçado (célula
+    desenhada como contorno) ou um caminho com vários segmentos (grade
+    inteira num desenho só) chega como a caixa do conjunto. Isso nunca foi
+    reconhecido como borda — antes desta regra virava fronteira fantasma no
+    meio da caixa, agora é área. Limitação do contrato entre orquestrador e
+    parser, anterior a esta regra, registrada no DAN-0004.
     """
     largura = caixa.x1 - caixa.x0
     altura = caixa.y1 - caixa.y0
 
+    if min(largura, altura) > TOLERANCIA_COLAPSO:
+        return None
     if largura > 0 and largura >= altura * RAZAO_MINIMA_RETA:
         return "h"
     if altura > 0 and altura >= largura * RAZAO_MINIMA_RETA:
@@ -249,7 +319,11 @@ def reconstruir_tabela(
     fronteiras próximas (`_colapsar`) pode reduzir duas linhas quase
     coincidentes a uma só e deixar menos de uma linha ou coluna utilizável.
     Preferível a devolver uma tabela 0x0, que passaria adiante em silêncio
-    — o orquestrador (item 7) registra isso como `FalhaRegistrada`.
+    — quem registra isso como `FalhaRegistrada(ERRO_FERRAMENTA)` no objeto é
+    `orquestrador.reconstruir_ou_registrar_falha` (item 7; frente C da
+    reabertura, 2026-11-30 — até ali, ninguém registrava). Pela rota normal
+    o `None` não acontece: `forma_grade` aceita a grade pelo mesmo
+    `_calcular_grade`, com ao menos três fronteiras em cada direção.
 
     Detecta célula mesclada por varredura em ordem de leitura: para cada
     célula ainda não ocupada, expande o colspan enquanto não houver traço

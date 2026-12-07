@@ -165,3 +165,83 @@ def test_gera_resumo_md_do_cinco_paginas_para_inspecao_humana() -> None:
 
     assert caminho_saida.exists()
     assert len(paginas) == 5
+
+
+# --- linhas e palavras (frente A2 da reabertura da Fase 2) --------------------------
+
+
+def test_texto_nativo_traz_linhas_e_palavras_com_caixas(pdf_sintetico: fitz.Document) -> None:
+    """Toda linha e toda palavra com a caixa exata, e as linhas
+    reconstituem o conteúdo (verificado na construção do objeto)."""
+    for pagina in pdf_sintetico:
+        for objeto in _por_tipo(introspectar_pagina_nativa(pagina), TipoObjeto.TEXTO_CORRIDO):
+            assert objeto.linhas, objeto.conteudo
+            assert " ".join(linha.texto for linha in objeto.linhas).split() == objeto.conteudo.split()
+            for linha in objeto.linhas:
+                assert linha.palavras
+                for palavra in linha.palavras:
+                    assert linha.bbox.x0 - 0.5 <= palavra.bbox.x0 <= palavra.bbox.x1 <= linha.bbox.x1 + 0.5
+
+
+def test_palavras_de_uma_linha_de_rotulos_ficam_nas_proprias_colunas(tmp_path: Path) -> None:
+    """O caso que a frente A2 resolve: rótulos de colunas na mesma linha de
+    base saem num bloco só do PyMuPDF, mas cada palavra guarda a própria
+    posição."""
+    documento = fitz.open()
+    pagina = documento.new_page(width=400, height=200)
+    for x, rotulo in ((50, "Item"), (150, "Descrição"), (300, "Valor")):
+        pagina.insert_text((x, 100), rotulo, fontsize=10)
+    textos = _por_tipo(introspectar_pagina_nativa(pagina), TipoObjeto.TEXTO_CORRIDO)
+    documento.close()
+
+    palavras = [(round(p.bbox.x0), p.texto) for t in textos for l in t.linhas for p in l.palavras]
+    assert palavras == [(50, "Item"), (150, "Descrição"), (300, "Valor")]
+
+
+def test_linha_so_de_espaco_nao_entra(tmp_path: Path) -> None:
+    """Uma linha só de espaço punha espaço duplo no conteúdo (354 dos 623
+    textos do manual) e não tem palavra para repartir."""
+    documento = fitz.open()
+    pagina = documento.new_page(width=400, height=200)
+    pagina.insert_text((50, 100), "antes", fontsize=10)
+    pagina.insert_text((50, 112), "   ", fontsize=10)
+    pagina.insert_text((50, 124), "depois", fontsize=10)
+    textos = _por_tipo(introspectar_pagina_nativa(pagina), TipoObjeto.TEXTO_CORRIDO)
+    documento.close()
+
+    assert all("  " not in t.conteudo for t in textos)
+    assert all(linha.texto.strip() for t in textos for linha in t.linhas)
+
+
+def test_palavras_de_uma_mesma_linha_tem_caixas_proprias(tmp_path: Path) -> None:
+    """Uma linha só do PDF com várias palavras: cada uma com a própria
+    caixa, não a da linha (mutante que dava a caixa da linha a toda palavra
+    sobrevivia; revisão da frente A2)."""
+    documento = fitz.open()
+    pagina = documento.new_page(width=400, height=200)
+    pagina.insert_text((50, 100), "Item          Descrição", fontsize=10)
+    [texto] = _por_tipo(introspectar_pagina_nativa(pagina), TipoObjeto.TEXTO_CORRIDO)
+    documento.close()
+
+    [linha] = texto.linhas
+    primeira, segunda = linha.palavras
+    assert (primeira.texto, segunda.texto) == ("Item", "Descrição")
+    assert primeira.bbox.x1 < segunda.bbox.x0
+    assert primeira.bbox.x0 == pytest.approx(linha.bbox.x0, abs=1) and segunda.bbox.x1 == pytest.approx(linha.bbox.x1, abs=1)
+
+
+def test_espaco_nao_separavel_separa_palavras() -> None:
+    """O critério é o de `str.split`: o espaço não separável (U+00A0, comum
+    em documento do Word) separa — sem isso a palavra levaria um espaço e
+    a extração cairia na invariante de `PalavraNativa`. A linha é montada
+    no formato do `rawdict`, porque o PyMuPDF troca o U+00A0 por espaço
+    comum ao escrever uma página de teste."""
+    from pdf_extractor.fase1.introspeccao_nativa import _linha_nativa
+
+    caracteres = [
+        {"c": c, "bbox": (10.0 * i, 0.0, 10.0 * i + 8, 10.0)} for i, c in enumerate("R$ 100,00")
+    ]
+    linha = _linha_nativa({"bbox": (0.0, 0.0, 80.0, 10.0), "spans": [{"chars": caracteres}]})
+
+    assert [p.texto for p in linha.palavras] == ["R$", "100,00"]
+    assert linha.palavras[1].bbox.x0 == 30.0

@@ -56,6 +56,7 @@ from __future__ import annotations
 
 import re
 from dataclasses import dataclass, field
+from html import unescape
 
 from pdf_extractor.fase3.geometria import mesma_posicao_entre_paginas
 from pdf_extractor.fase3.modelos import BlocoRepetido
@@ -64,16 +65,24 @@ from pdf_extractor.modelos import ObjetoGeometrico
 _TAG_HTML = re.compile(r"<[^>]+>")
 
 
-def _tokens(conteudo: str) -> list[str]:
-    """Texto sem as tags HTML da Fase 2, dividido por espaço em branco."""
-    return _TAG_HTML.sub(" ", conteudo).split()
+def tokens_sem_tags(conteudo: str) -> list[str]:
+    """Texto sem as tags HTML da Fase 2, com as entidades resolvidas, dividido
+    por espaço em branco.
+
+    Público porque a continuidade de tabela (item 6) e a serialização (itens
+    7 e 9) usam a mesma normalização: o que vale para "este rodapé se
+    repete?" vale para "esta linha de cabeçalho se repete?" e para "este
+    conteúdo tem texto?". Entidade resolvida antes de dividir, para
+    `&nbsp;` (espaço) não contar como palavra e `&amp;` comparar como `&`.
+    """
+    return unescape(_TAG_HTML.sub(" ", conteudo)).split()
 
 
 def _e_candidato(objeto: ObjetoGeometrico) -> bool:
     """Só objeto com texto e sem falha: tabela e vetor decorativo não têm
     `conteudo`; objeto com falha fica no corpo, onde a serialização emite
     o marcador de falha na posição certa."""
-    return bool(objeto.conteudo) and not objeto.falhas and bool(_tokens(objeto.conteudo))
+    return bool(objeto.conteudo) and not objeto.falhas and bool(tokens_sem_tags(objeto.conteudo))
 
 
 def _mesmo_conteudo(
@@ -87,8 +96,8 @@ def _mesmo_conteudo(
     `str.isdecimal`, não `str.isdigit`: sobrescrito ("²") passa em
     `isdigit` e quebra `int()`; `isdecimal` aceita só o que `int` lê.
     """
-    tokens_a = _tokens(representante.conteudo)
-    tokens_b = _tokens(candidato.conteudo)
+    tokens_a = tokens_sem_tags(representante.conteudo)
+    tokens_b = tokens_sem_tags(candidato.conteudo)
     if len(tokens_a) != len(tokens_b):
         return False
     avanco_de_paginas = pagina_candidato - pagina_representante
@@ -123,9 +132,12 @@ def detectar_cabecalhos_rodapes(
     entrada não são alteradas; os objetos são os mesmos, não cópias.
 
     Candidato é todo objeto com conteúdo textual e sem falha registrada.
-    Imagem descrita por VLM entra, e só agrupa se a descrição repetir
-    idêntica — a descrição não é determinística, então um logotipo
-    repetido tende a ficar no corpo; limitação aceita, sem perda.
+    Imagem descrita por VLM entra, e agrupa pela mesma regra do texto —
+    descrição idêntica, ou variando só por contador (duas descrições
+    "Logotipo com o número N" que avançam com a página agrupam, com o
+    intervalo exposto na serialização); a descrição não é determinística,
+    então um logotipo repetido tende a ficar no corpo; limitação aceita,
+    sem perda.
     """
     grupos: list[_Grupo] = []
     for numero_pagina, objetos in enumerate(paginas):

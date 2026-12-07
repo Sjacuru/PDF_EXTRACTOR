@@ -1,0 +1,6497 @@
+{
+ "pdf": "DO_paginas_teste.pdf",
+ "dpi": 300,
+ "paginas": {
+  "0": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       81.873,
+       340.276
+      ],
+      [
+       679.7940000000001,
+       340.276
+      ],
+      [
+       679.7940000000001,
+       603.376
+      ],
+      [
+       81.873,
+       603.376
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<img/>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      81.873,
+      340.276,
+      679.7940000000001,
+      603.376
+     ]
+    },
+    {
+     "polygon": [
+      [
+       719.4899999999999,
+       291.164
+      ],
+      [
+       2414.013,
+       291.164
+      ],
+      [
+       2414.013,
+       533.216
+      ],
+      [
+       719.4899999999999,
+       533.216
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 1,
+     "html": "<h1>DIÁRIO OFICIAL</h1>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      719.4899999999999,
+      291.164,
+      2414.013,
+      533.216
+     ]
+    },
+    {
+     "polygon": [
+      [
+       719.4899999999999,
+       554.264
+      ],
+      [
+       2414.013,
+       554.264
+      ],
+      [
+       2414.013,
+       603.376
+      ],
+      [
+       719.4899999999999,
+       603.376
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 2,
+     "html": "<p>Diário Oficial do Município do Rio de Janeiro | Poder Executivo | Ano XL | Nº 142 | Sexta-feira, 9 de Outubro de 2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      719.4899999999999,
+      554.264,
+      2414.013,
+      603.376
+     ]
+    },
+    {
+     "polygon": [
+      [
+       79.392,
+       655.996
+      ],
+      [
+       2406.5699999999997,
+       655.996
+      ],
+      [
+       2406.5699999999997,
+       1813.636
+      ],
+      [
+       79.392,
+       1813.636
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 3,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      79.392,
+      655.996,
+      2406.5699999999997,
+      1813.636
+     ]
+    },
+    {
+     "polygon": [
+      [
+       2046.8249999999998,
+       670.028
+      ],
+      [
+       2406.5699999999997,
+       670.028
+      ],
+      [
+       2406.5699999999997,
+       708.6160000000001
+      ],
+      [
+       2046.8249999999998,
+       708.6160000000001
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Caption",
+     "raw_label": "Caption",
+     "reading_order": 4,
+     "html": "<p>Foto: Marcos de Paula</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      2046.8249999999998,
+      670.028,
+      2406.5699999999997,
+      708.6160000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       173.67000000000002,
+       1848.7160000000001
+      ],
+      [
+       2324.697,
+       1848.7160000000001
+      ],
+      [
+       2324.697,
+       2125.848
+      ],
+      [
+       173.67000000000002,
+       2125.848
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 5,
+     "html": "<h2>Rio vacina pessoas de até 24 anos contra meningite bacteriana</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      173.67000000000002,
+      1848.7160000000001,
+      2324.697,
+      2125.848
+     ]
+    },
+    {
+     "polygon": [
+      [
+       186.075,
+       2164.436
+      ],
+      [
+       2304.849,
+       2164.436
+      ],
+      [
+       2304.849,
+       2238.104
+      ],
+      [
+       186.075,
+       2238.104
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p>Imunizante também está liberado a profissionais de saúde de qualquer idade</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      186.075,
+      2164.436,
+      2304.849,
+      2238.104
+     ]
+    },
+    {
+     "polygon": [
+      [
+       129.012,
+       2269.676
+      ],
+      [
+       811.287,
+       2269.676
+      ],
+      [
+       811.287,
+       3037.928
+      ],
+      [
+       129.012,
+       3037.928
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p>A Secretaria Municipal de Saúde do Rio realiza até o próximo dia 31 a vacinação com a Meningocócica ACWY para pessoas de 1 a 24 anos. O imunizante, que protege contra quatro tipos da bactéria Neisseria meningitidis, causadora de meningite, também está liberada para trabalhadores de saúde, independentemente vacinados. A ação global de resgate vacinal acontece neste mês para otimizar lotes disponíveis, com recomendação do Ministério da Saúde, e visa proteger os grupos indicados contra a doença,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      129.012,
+      2269.676,
+      811.287,
+      3037.928
+     ]
+    },
+    {
+     "polygon": [
+      [
+       875.793,
+       2269.676
+      ],
+      [
+       1605.207,
+       2269.676
+      ],
+      [
+       1605.207,
+       2374.916
+      ],
+      [
+       875.793,
+       2374.916
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p>que é grave e pode deixar sequelas sérias e levar ao óbito.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      875.793,
+      2269.676,
+      1605.207,
+      2374.916
+     ]
+    },
+    {
+     "polygon": [
+      [
+       875.793,
+       2381.9320000000002
+      ],
+      [
+       1605.207,
+       2381.9320000000002
+      ],
+      [
+       1605.207,
+       3034.42
+      ],
+      [
+       875.793,
+       3034.42
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 9,
+     "html": "<p>A vacina Meningocócica ACWY foi incorporada pelo SUS em 2020, na imunização de adolescentes de 11 a 14 anos, e em 2025, para crianças de 1 a 4 anos. A ação é uma oportunidade para aqueles que passaram das faixas etárias indicadas sem se vacinar. O Programa Nacional de Imunizações conta ainda, no calendário da criança, com outras vacinas que protegem contra diferentes tipos de meningite, aplicadas entre os dois e os 12 meses de vida.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      875.793,
+      2381.9320000000002,
+      1605.207,
+      3034.42
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1657.308,
+       2269.676
+      ],
+      [
+       2371.836,
+       2269.676
+      ],
+      [
+       2371.836,
+       3034.42
+      ],
+      [
+       1657.308,
+       3034.42
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p>A Meningocócica ACWY está disponível em todas as 245 salas de imunização da cidade, incluindo as três unidades do Super Centro Carioca de Vacinação, que funcionam em horários estendidos: Botafogo (de domingo a domingo, das 8h às 22h), Zona Norte (Shopping Nova América, seguindo o funcionamento do centro comercial) e Zona Oeste (ParkShoppingCampo Grande, no horário do shopping). De 1 a 24 anos e, também, para trabalhadores de saúde, a vacina é aplicada em dose única.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1657.308,
+      2269.676,
+      2371.836,
+      3034.42
+     ]
+    },
+    {
+     "polygon": [
+      [
+       81.873,
+       3143.168
+      ],
+      [
+       1183.437,
+       3143.168
+      ],
+      [
+       1183.437,
+       3234.376
+      ],
+      [
+       81.873,
+       3234.376
+      ]
+     ],
+     "confidence": 0.9863458525926482,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 11,
+     "html": "<p>Assinado Digitalmente por EMPRESA MUNICIPAL DE ARTES GRÁFICAS S/A - 68.697.333/0001-55<br/>Data: Sexta-feira, 9 de Outubro de 2026 às 3:40:18<br/>Código de Autenticação: 1b3e145a</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      81.873,
+      3143.168,
+      1183.437,
+      3234.376
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2481.0,
+    3508.0
+   ],
+   "tamanho": [
+    2481,
+    3508
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 25.9
+  },
+  "1": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       972.552,
+       375.356
+      ],
+      [
+       1453.866,
+       375.356
+      ],
+      [
+       1453.866,
+       522.692
+      ],
+      [
+       972.552,
+       522.692
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<img/>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      972.552,
+      375.356,
+      1453.866,
+      522.692
+     ]
+    },
+    {
+     "polygon": [
+      [
+       883.236,
+       564.788
+      ],
+      [
+       1545.663,
+       564.788
+      ],
+      [
+       1545.663,
+       603.376
+      ],
+      [
+       883.236,
+       603.376
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 1,
+     "html": "<p>PREFEITURA DA CIDADE DO RIO DE JANEIRO</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      883.236,
+      564.788,
+      1545.663,
+      603.376
+     ]
+    },
+    {
+     "polygon": [
+      [
+       81.873,
+       617.408
+      ],
+      [
+       2371.836,
+       617.408
+      ],
+      [
+       2371.836,
+       2231.088
+      ],
+      [
+       81.873,
+       2231.088
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "Table",
+     "raw_label": "Table",
+     "reading_order": 2,
+     "html": "<table border=\"1\">\n<tr>\n<td>\n<p>Prefeito Eduardo Cavaliere</p>\n<p>Gabinete do Prefeito Fernando dos Santos Dionisio</p>\n<p>Coordenador Especial do Gabinete do Prefeito Fernando de Menezes Dubia</p>\n<p>Centro de Operações e Resiliência Thiago Curvello Pinto</p>\n<p>Subprefeitura da Barra da Tijuca, Recreio e Vargens Leandro Márques</p>\n<p>Subprefeitura da Tijuca Higor dos Santos Gomes</p>\n<p>Subprefeitura da Zona Norte I Fábio José dos Reis Barboza</p>\n<p>Subprefeitura da Zona Norte II Dougias de Souza Araujo</p>\n<p>Subprefeitura da Zona Norte III Andre Luiz dos Santos</p>\n<p>Subprefeitura da Zona Sul Pedro Enrique Angelito</p>\n<p>Subprefeitura das Ilhas do Governador/Fundão/Paquetá Rodrigo Toledo Rodrigues</p>\n<p>Subprefeitura do Centro e Centro Histórico Alberto Jacob Szafran</p>\n<p>Subprefeitura de Jacarepaguá Igor Augusto Lima des Souza</p>\n<p>Subprefeitura dos Grandes Complexos Marii Ferreira Lima Peçanha</p>\n<p>Subprefeitura da Zona Oeste I Robson Gomes Santos</p>\n<p>Subprefeitura da Zona Oeste II Bruno Ramos Dias Rozena</p>\n<p>Subprefeitura da Zona Oeste III Edinelson Silva de Lima</p>\n</td>\n<td>\n<p>Secretaria Municipal de Andrea Riechert Senko</p>\n<p>Receita-Rio - REC-RIO Ricardo de Azevedo Martins</p>\n<p>Secretaria Municipal de Administração - SMA Bernardo Egas Lima Fonseca</p>\n<p>Instituto do Providência e Assistência do Rio de Janeiro - PREVI-RIO Fernando Nunes Leiroz</p>\n<p>Secretaria Municipal de Integridade e Transparência - SMIT Rodrigo de Henrique Luiz Correa</p>\n<p>Secretaria Municipal de Desenvolvimento Urbano e Licenciamento - SMDU Gustavo Di Sabato Guerrante</p>\n<p>Instituto Rio Patrimônio da Humanidade - IRPH Laura Di Blasi</p>\n<p>Secretaria Municipal de Desenvolvimento Econômico - SMDE Osmar Carneiro Guimarães de Lima - Respondendo pelo expediente</p>\n<p>Companhia Carioca de Parcerias e Investimentos - CCPAR Osmar Carneiro Guimarães de Lima - Respondendo pelo expediente</p>\n<p>Secretaria Municipal de Infraestrutura - SMI Wanderson José dos Santos</p>\n<p>Fundação Instituto de Geotécnico do Município do Rio de Janeiro - GEO-RIO Michel Leonardo de Andrade Marins</p>\n<p>Fundação Instituto das Águas do Município do Rio de Janeiro - RIO-ÁGUAS João Luiz Telles de Oliveira</p>\n<p>Empresa Municipal de Urbanção de Siqueira Cristiano Conceição de Siqueira</p>\n<p>Companhia Municipal de Energia e Iluminação - RIOLUZ Rodolpho Garcia Maldonado</p>\n<p>Secretaria Municipal de Transportes - SMTR Jorge Luiz de Souza Arraes</p>\n<p>Companhia Municipal de Transportes Coletivos - MOBI-RIO Claudia Antunes Secin</p>\n<p>Companhia de Engenharia de Tráfego do Rio de Janeiro - CET-RIO Marize da Silva Queiroz Ribeiro</p>\n<p>Secretaria Municipal de Conservação e Serviços Públicos - SECONSERVA Diego Vaz Ferreira</p>\n<p>Companhia Municipal de Limpeza Urbana - COMLURB Renato Ferreira Rodrigues</p>\n<p>Secretaria Municipal de Educação - SME Hugo Ribeiro Nepomuceño</p>\n<p>Empresa Municipal de Multipomos Ltda. - MULTIRIO Angelina Gabrielle Moreira Ornelas Pereira</p>\n<p>Secretaria Municipal de Assistência Social - SMAS Augusto Lopes de Almeida Ribeiro</p>\n<p>Secretaria Municipal de Saúde - SMS Rodrigo de Sousa Prado</p>\n<p>Empresa Pública de Saúde do Rio de Janeiro S/A - RIOSAÚDE Roberto Rangel Alves da Silva</p>\n<p>Secretaria Municipal de Trabalho e Renda - SMTE Manoel Vieira Gomes Júnior</p>\n<p>Secretaria Municipal de Vosgrau Padilha SMA Lucas Felipe Wosgrau Padilha</p>\n<p>Empresa Distribuidora de Filmes S/A - RIOFILME Leonardo Jasmin Edde</p>\n</td>\n<td>\n<p>Fundação Maria Isabel Artes - CIDADE DAS ARTES Maria Isabel Werneck da Silva</p>\n<p>Empresa de Turismo do Município do Rio de Janeiro - RIOTUR Bernardo Lahmeyer Fellows</p>\n<p>Riocentro S.A. - Centro de Feiras, Exposições e Congressos do Rio de Janeiro - RIOEVENTOS Pierre Alex Domiciano Batista</p>\n<p>Secretaria Municipal da Pessoa com Deficiência - SMPD Helena Therezinha de Mattos Werneck</p>\n<p>Secretaria Municipal de Meio Ambiente e Clima - SMAC Livia Galdino de Ambiente Caruz Suzart</p>\n<p>Fundação Parques e Jardins - FPJ Ricardo Reis Pinheiro</p>\n<p>Secretaria Municipal de Esportes - SMEL Bruno Assumpção Ramos</p>\n<p>Secretaria Municipal de Habitação - SMH Cláudio Barcelos Dubita</p>\n<p>Secretaria Municipal de Ciência, Tecnologia e Inovação - SMCT Gabriel Medina de Toledo</p>\n<p>Fundação Planetário da Cidade do Rio de Janeiro - PLANETÁRIO Cynthia Maria Candida Vallim</p>\n<p>Secretaria Municipal de Vida - SEMESQV Michel Leonardo de Ferreira de Lima</p>\n<p>Secretaria Municipal de Ordem Pública - SEOP Marcus Belchior Correa Bento</p>\n<p>Secretaria Municipal de Proteção e Defesa dos Animais - SMPDA Jeniffer de Oliveira Moraes Coelho</p>\n<p>Secretaria Municipal de Turismo - SMTUR-RIO Daniela Maia</p>\n<p>Secretaria Especial de Proteção e Defesa do Consumidor - SEDECON Gabriel Siggelkow Guimarães</p>\n<p>Instituto Municipal de Proteção e Defesa do Consumidor - PROCON-CARIOCA Soraia Duarte de Oliveira Panella</p>\n<p>Secretaria Especial de Políticas para Mulheres e Cuidados - SPM-RIO Mariana Xavier da Silva</p>\n<p>Secretaria Especial da Juventude Carioca - JUV-RIO Gabriella Rodrigues da Graça</p>\n<p>Secretaria Especial de Ação Comunitária - SEAC-RIO Gustavo José Freue</p>\n<p>Secretaria Especial de Cidadania e Família - SECID Otoni Moura de Cadana Neto</p>\n<p>Secretaria Especial de Integração e Paulo Metro Cynthia Felix</p>\n<p>Secretaria Especial de Economia Solidária - SES-RIO Thiago de Souza Pereira</p>\n<p>Secretaria Especial de Inclusão - SINC-RIO João Mendes de Jesus</p>\n<p>Secretaria Especial de Direitos Humanos e Igualdade Racial - SEDHIR Marcio Santos de Araujo</p>\n<p>Controladoria Geral do Município do Rio de Janeiro - CGM Rosemary de Azevedo Carvalho Teixeira de Macedo</p>\n<p>Procuradoria Geral do Município do Rio de Janeiro - PGM Daniel Bucair Cervasio</p>\n<p>Tribunal de Contas do Município Luiz Antonio Guaraná</p>\n</td>\n</tr>\n</table>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      81.873,
+      617.408,
+      2371.836,
+      2231.088
+     ]
+    },
+    {
+     "polygon": [
+      [
+       86.83500000000001,
+       2259.152
+      ],
+      [
+       262.986,
+       2259.152
+      ],
+      [
+       262.986,
+       2301.248
+      ],
+      [
+       86.83500000000001,
+       2301.248
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 3,
+     "html": "<p>SUMÁRIO</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      86.83500000000001,
+      2259.152,
+      262.986,
+      2301.248
+     ]
+    },
+    {
+     "polygon": [
+      [
+       86.83500000000001,
+       2311.772
+      ],
+      [
+       2347.026,
+       2311.772
+      ],
+      [
+       2347.026,
+       3034.42
+      ],
+      [
+       86.83500000000001,
+       3034.42
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "Table",
+     "raw_label": "Table",
+     "reading_order": 4,
+     "html": "<table border=\"1\">\n<tr>\n<td>Leis Promulgadas.....</td>\n<td>Secretaria Municipal da Pessoa com Deficiência.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Leis Sancionadas e Vetos.....</td>\n<td>Secretaria Municipal de Meio Ambiente e Clima.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Atos do Poder Executivo.....</td>\n<td>Secretaria Municipal de Esportes.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Atos do Prefeito.....</td>\n<td>Secretaria Municipal de Habitação.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Despachos do Prefeito.....</td>\n<td>Secretaria Municipal de Ciência, Tecnologia e Inovação.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Gabinete do Prefeito.....</td>\n<td>Secretaria Municipal do Envelhecimento Saudável e Qualidade de Vida.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Resolução Conjunta.....</td>\n<td>Secretaria Municipal de Ordem Pública.....</td>\n<td>55</td>\n</tr>\n<tr>\n<td>Secretaria Municipal da Casa Civil.....</td>\n<td>Secretaria Municipal de Turismo.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Secretaria Especial de Segurança Urbana.....</td>\n<td>Secretaria Especial de Proteção e Defesa do Consumidor.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Coordenação Governamental.....</td>\n<td>Secretaria Especial de Políticas para Mulheres e Cuidados.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Fazenda.....</td>\n<td>Secretaria Especial da Juventude Carioca.....</td>\n<td>53</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Administração.....</td>\n<td>Secretaria Especial de Ação Comunitária.....</td>\n<td>56</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Desenvolvimento Urbano e Licenciamento.....</td>\n<td>Secretaria Especial de Integração Metropolitana.....</td>\n<td>56</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Desenvolvimento Econômico.....</td>\n<td>Secretaria Especial de Economia Solidária.....</td>\n<td>56</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Infraestrutura.....</td>\n<td>Secretaria Especial de Direitos Humanos e Igualdade Racial.....</td>\n<td>57</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Transportes.....</td>\n<td>Secretaria Especial de Inclusão.....</td>\n<td>57</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Conservação e Serviços Públicos.....</td>\n<td>Controladoria Geral do Município do Rio de Janeiro.....</td>\n<td>57</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Educação.....</td>\n<td>Procuradoria Geral do Município do Rio de Janeiro.....</td>\n<td>57</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Assistência Social.....</td>\n<td>Tribunal de Contas do Município.....</td>\n<td>58</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Saúde.....</td>\n<td>Avisos, Editais e Termos de Contratos.....</td>\n<td>59</td>\n</tr>\n<tr>\n<td>Secretaria Municipal de Trabalho e Renda.....</td>\n<td>Publicações a Pedido.....</td>\n<td>120</td>\n</tr>\n</table>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      86.83500000000001,
+      2311.772,
+      2347.026,
+      3034.42
+     ]
+    },
+    {
+     "polygon": [
+      [
+       707.0849999999999,
+       3073.008
+      ],
+      [
+       1719.3329999999999,
+       3073.008
+      ],
+      [
+       1719.3329999999999,
+       3118.612
+      ],
+      [
+       707.0849999999999,
+       3118.612
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 5,
+     "html": "<p>Ano XL • Nº 142 • Rio de Janeiro 2 Sexta-feira, 09 de Outubro de 2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      707.0849999999999,
+      3073.008,
+      1719.3329999999999,
+      3118.612
+     ]
+    },
+    {
+     "polygon": [
+      [
+       86.83500000000001,
+       3139.66
+      ],
+      [
+       2091.4829999999997,
+       3139.66
+      ],
+      [
+       2091.4829999999997,
+       3181.7560000000003
+      ],
+      [
+       86.83500000000001,
+       3181.7560000000003
+      ]
+     ],
+     "confidence": 0.9885006451734614,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 6,
+     "html": "<p>Assinado Digitalmente por EMPRESA MUNICIPAL DE ARTES GRÁFICAS S/A - 68.697.333/0001-55 Data: Sexta-feira, 9 de Outubro de 2026 às 3:40:18 Código de Autenticação: 1b3e145a</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      86.83500000000001,
+      3139.66,
+      2091.4829999999997,
+      3181.7560000000003
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2481.0,
+    3508.0
+   ],
+   "tamanho": [
+    2481,
+    3508
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 86.6
+  },
+  "2": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1007.2860000000001,
+       378.864
+      ],
+      [
+       1486.119,
+       378.864
+      ],
+      [
+       1486.119,
+       526.1999999999999
+      ],
+      [
+       1007.2860000000001,
+       526.1999999999999
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<img/>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1007.2860000000001,
+      378.864,
+      1486.119,
+      526.1999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       129.012,
+       606.8839999999999
+      ],
+      [
+       573.111,
+       606.8839999999999
+      ],
+      [
+       573.111,
+       655.996
+      ],
+      [
+       129.012,
+       655.996
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 1,
+     "html": "<h2>ATOS DO PREFEITO</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      129.012,
+      606.8839999999999,
+      573.111,
+      655.996
+     ]
+    },
+    {
+     "polygon": [
+      [
+       377.11199999999997,
+       715.632
+      ],
+      [
+       977.514,
+       715.632
+      ],
+      [
+       977.514,
+       750.712
+      ],
+      [
+       377.11199999999997,
+       750.712
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>DECRETO RIO Nº 58766 DE 7 DE OUTUBRO DE 2026(*)</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      377.11199999999997,
+      715.632,
+      977.514,
+      750.712
+     ]
+    },
+    {
+     "polygon": [
+      [
+       615.288,
+       771.76
+      ],
+      [
+       1242.981,
+       771.76
+      ],
+      [
+       1242.981,
+       859.46
+      ],
+      [
+       615.288,
+       859.46
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 3,
+     "html": "<p><b>Abre crédito suplementar ao Orgamento Fiscal da Prefeitura da Cidade do Rio de Janeiro, no valor de R$ 666.132,25, em favor da Secretaria Municipal de Cultura.</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      615.288,
+      771.76,
+      1242.981,
+      859.46
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       880.508
+      ],
+      [
+       1242.981,
+       880.508
+      ],
+      [
+       1242.981,
+       943.652
+      ],
+      [
+       119.08800000000001,
+       943.652
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p><b>O PREFEITO DA CIDADE DO RIO DE JANEIRO,</b> no uso de suas atribuições legais, de acordo com o que dispõe a Lei 9.276 de 13 de janeiro de 2026, tendo em vista o que consta no processo nº 001200.000371/2026-45.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      880.508,
+      1242.981,
+      943.652
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       961.1920000000001
+      ],
+      [
+       243.138,
+       961.1920000000001
+      ],
+      [
+       243.138,
+       992.7639999999999
+      ],
+      [
+       119.08800000000001,
+       992.7639999999999
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 5,
+     "html": "<p><b>DECRETA:</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      961.1920000000001,
+      243.138,
+      992.7639999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       989.2559999999999
+      ],
+      [
+       1242.981,
+       989.2559999999999
+      ],
+      [
+       1242.981,
+       1052.3999999999999
+      ],
+      [
+       119.08800000000001,
+       1052.3999999999999
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p><b>Art. 1º</b> Fica aberto o crédito suplementar, no valor de R$ 666.132,25 (seiscentos e sessenta e seis mil e cento e trinta e dois reais e vinte e cinco centavos), para reforço da(s) dotação(ões) constante(s) do Anexo I.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      989.2559999999999,
+      1242.981,
+      1052.3999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1069.94
+      ],
+      [
+       1242.981,
+       1069.94
+      ],
+      [
+       1242.981,
+       1133.084
+      ],
+      [
+       119.08800000000001,
+       1133.084
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p><b>Art. 2º</b> O crédito suplementar de que trata o artigo anterior será compensado de acordo com o inciso III, do artigo 112 da Lei nº 207, de 19 de dezembro de 1980.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1069.94,
+      1242.981,
+      1133.084
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1150.624
+      ],
+      [
+       1242.981,
+       1150.624
+      ],
+      [
+       1242.981,
+       1217.2759999999998
+      ],
+      [
+       119.08800000000001,
+       1217.2759999999998
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p><b>Art. 3º</b> Em decorrência das disposições deste Decreto, fica alterado, na forma do Anexo I, o Detalhamento da Despesa aprovado pelo Decreto nº 57.500 de 23 de janeiro de 2026.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1150.624,
+      1242.981,
+      1217.2759999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1234.816
+      ],
+      [
+       1242.981,
+       1234.816
+      ],
+      [
+       1242.981,
+       1297.96
+      ],
+      [
+       119.08800000000001,
+       1297.96
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 9,
+     "html": "<p><b>Art. 4º</b> O(s) produto(s) alterado(s), em decorrência das disposições dos artigos anteriores, está(ã) demonstrado(s) no Anexo II.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1234.816,
+      1242.981,
+      1297.96
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1319.008
+      ],
+      [
+       754.2239999999999,
+       1319.008
+      ],
+      [
+       754.2239999999999,
+       1354.088
+      ],
+      [
+       119.08800000000001,
+       1354.088
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p><b>Art. 5º</b> Este Decreto entra em vigor na data de sua publicação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1319.008,
+      754.2239999999999,
+      1354.088
+     ]
+    },
+    {
+     "polygon": [
+      [
+       312.606,
+       1347.0720000000001
+      ],
+      [
+       1042.02,
+       1347.0720000000001
+      ],
+      [
+       1042.02,
+       1382.152
+      ],
+      [
+       312.606,
+       1382.152
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>Rio de Janeiro, 7 de outubro de 2026; 462º ano da fundação da Cidade.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      312.606,
+      1347.0720000000001,
+      1042.02,
+      1382.152
+     ]
+    },
+    {
+     "polygon": [
+      [
+       521.01,
+       1378.644
+      ],
+      [
+       838.5780000000001,
+       1378.644
+      ],
+      [
+       838.5780000000001,
+       1434.772
+      ],
+      [
+       521.01,
+       1434.772
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 12,
+     "html": "<p><b>EDUARDO CAVALIERE</b><br/><b>ANDREA RICHERT SENKO</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      521.01,
+      1378.644,
+      838.5780000000001,
+      1434.772
+     ]
+    },
+    {
+     "polygon": [
+      [
+       625.212,
+       1455.82
+      ],
+      [
+       731.895,
+       1455.82
+      ],
+      [
+       731.895,
+       1487.392
+      ],
+      [
+       625.212,
+       1487.392
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 13,
+     "html": "<h3>ANEXO I</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      625.212,
+      1455.82,
+      731.895,
+      1487.392
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1487.392
+      ],
+      [
+       1242.981,
+       1487.392
+      ],
+      [
+       1242.981,
+       2104.7999999999997
+      ],
+      [
+       119.08800000000001,
+       2104.7999999999997
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Table",
+     "raw_label": "Table",
+     "reading_order": 14,
+     "html": "<table border=\"1\">\n<thead>\n<tr>\n<th colspan=\"7\"></th>\n<th colspan=\"2\">Em R$</th>\n</tr>\n<tr>\n<th colspan=\"7\"></th>\n<th colspan=\"2\">Em R$</th>\n</tr>\n<tr>\n<th colspan=\"7\"></th>\n<th colspan=\"2\">Em R$</th>\n</tr>\n<tr>\n<th>Programa de Trabalho</th>\n<th>Esfera</th>\n<th>Lei</th>\n<th>Categoria</th>\n<th>Grupo</th>\n<th>Modalidade</th>\n<th>Elemento</th>\n<th>Acréscimo</th>\n<th>Cancelamento</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>10.2401.14001.04.841.9000.5101</td>\n<td>F</td>\n<td>1.5.00.000100</td>\n<td>3</td>\n<td>3</td>\n<td>90</td>\n<td>92</td>\n<td>-</td>\n<td>666.132,25</td>\n</tr>\n<tr>\n<td><b>TOTAL 1401 - SECRETARIA MUNICIPAL DE FAZENDA</b></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>-</td>\n<td>666.132,25</td>\n</tr>\n<tr>\n<td>10.3001.30001.13.392.0631.2961</td>\n<td>F</td>\n<td>1.5.00.000100</td>\n<td>3</td>\n<td>3</td>\n<td>90</td>\n<td>99</td>\n<td>666.132,25</td>\n<td>-</td>\n</tr>\n<tr>\n<td><b>TOTAL 3001 - SECRETARIA MUNICIPAL DE CULTURA</b></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>666.132,25</td>\n<td>-</td>\n</tr>\n<tr>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td></td>\n<td>-</td>\n</tr>\n<tr>\n<td colspan=\"7\"></td>\n<td><b>TOTAL FISCAL</b></td>\n<td>666.132,25</td>\n<td>666.132,25</td>\n</tr>\n<tr>\n<td colspan=\"7\"></td>\n<td><b>TOTAL GERAL</b></td>\n<td>666.132,25</td>\n<td>666.132,25</td>\n</tr>\n<tr>\n<td colspan=\"9\"><b>Relação das Fontes de Recurso</b></td>\n</tr>\n<tr>\n<td colspan=\"9\">1.5.00.000100 - RECURSOS NAO VINCULADOS DE IMPOSTOS</td>\n</tr>\n<tr>\n<td colspan=\"9\"><b>Relações das Naturezas</b></td>\n</tr>\n<tr>\n<td colspan=\"9\">339092 - DESPESAS DE EXERCICIOS ANTERIORES</td>\n</tr>\n<tr>\n<td colspan=\"9\">339093 - OUTROS SERVICOS DE TERCEIROS - PESSOA JURIDICA</td>\n</tr>\n</tbody>\n</table>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1487.392,
+      1242.981,
+      2104.7999999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       625.212,
+       2125.848
+      ],
+      [
+       734.376,
+       2125.848
+      ],
+      [
+       734.376,
+       2160.928
+      ],
+      [
+       625.212,
+       2160.928
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 15,
+     "html": "<h3>ANEXO II</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      625.212,
+      2125.848,
+      734.376,
+      2160.928
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       2160.928
+      ],
+      [
+       1242.981,
+       2160.928
+      ],
+      [
+       1242.981,
+       2378.424
+      ],
+      [
+       119.08800000000001,
+       2378.424
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Table",
+     "raw_label": "Table",
+     "reading_order": 16,
+     "html": "<table border=\"1\">\n<thead>\n<tr>\n<th colspan=\"4\"></th>\n<th colspan=\"2\">Em R$</th>\n</tr>\n<tr>\n<th colspan=\"4\"></th>\n<th colspan=\"2\">Em R$</th>\n</tr>\n<tr>\n<th>Programa de Trabalho</th>\n<th>Produto</th>\n<th>Acréscimo</th>\n<th>Cancelamento</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>10.3001.30001.13.392.0631.2961</td>\n<td>5229</td>\n<td>666.132,25</td>\n<td>-</td>\n</tr>\n<tr>\n<td colspan=\"3\"></td>\n<td><b>TOTAL GERAL</b></td>\n<td>666.132,25</td>\n<td>0,00</td>\n</tr>\n<tr>\n<td colspan=\"3\"></td>\n<td colspan=\"3\"><b>Relação das Ações</b></td>\n</tr>\n<tr>\n<td colspan=\"3\"></td>\n<td colspan=\"3\">2961 - APOIO, FOMENTO E TERRITORIALIZAÇÃO DA PRODUÇÃO CULTURAL, ARTÍSTICA E SOCIOCULTURAL</td>\n</tr>\n</tbody>\n</table>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      2160.928,
+      1242.981,
+      2378.424
+     ]
+    },
+    {
+     "polygon": [
+      [
+       258.024,
+       2438.06
+      ],
+      [
+       384.555,
+       2438.06
+      ],
+      [
+       384.555,
+       2557.332
+      ],
+      [
+       258.024,
+       2557.332
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Picture",
+     "raw_label": "Image",
+     "reading_order": 17,
+     "html": "",
+     "skipped": true,
+     "error": false,
+     "bbox": [
+      258.024,
+      2438.06,
+      384.555,
+      2557.332
+     ]
+    },
+    {
+     "polygon": [
+      [
+       379.593,
+       2469.632
+      ],
+      [
+       746.781,
+       2469.632
+      ],
+      [
+       746.781,
+       2553.824
+      ],
+      [
+       379.593,
+       2553.824
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 18,
+     "html": "<p><b>D.O.RIO</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      379.593,
+      2469.632,
+      746.781,
+      2553.824
+     ]
+    },
+    {
+     "polygon": [
+      [
+       287.796,
+       2553.824
+      ],
+      [
+       721.971,
+       2553.824
+      ],
+      [
+       721.971,
+       2623.984
+      ],
+      [
+       287.796,
+       2623.984
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 19,
+     "html": "<p>Diário Oficial do Município do Rio de Janeiro<br/><a href=\"http://doweb.rio.rj.gov.br\">http://doweb.rio.rj.gov.br</a></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      287.796,
+      2553.824,
+      721.971,
+      2623.984
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2669.588
+      ],
+      [
+       662.427,
+       2669.588
+      ],
+      [
+       662.427,
+       2704.668
+      ],
+      [
+       151.341,
+       2704.668
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 20,
+     "html": "<p><b>PREFEITURA DA CIDADE DO RIO DE JANEIRO</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2669.588,
+      662.427,
+      2704.668
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2711.684
+      ],
+      [
+       600.4019999999999,
+       2711.684
+      ],
+      [
+       600.4019999999999,
+       2750.272
+      ],
+      [
+       151.341,
+       2750.272
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 21,
+     "html": "<p><b>Empresa Municipal do Artes Gráficas S/A</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2711.684,
+      600.4019999999999,
+      2750.272
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2757.288
+      ],
+      [
+       372.15,
+       2757.288
+      ],
+      [
+       372.15,
+       2795.876
+      ],
+      [
+       151.341,
+       2795.876
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 22,
+     "html": "<p><b>Imprensa da Cidade</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2757.288,
+      372.15,
+      2795.876
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2802.8920000000003
+      ],
+      [
+       726.933,
+       2802.8920000000003
+      ],
+      [
+       726.933,
+       2837.972
+      ],
+      [
+       151.341,
+       2837.972
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 23,
+     "html": "<p><b>Diretor Presidente:</b> Pedro de Abreu Pizoeiro Gerolimich</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2802.8920000000003,
+      726.933,
+      2837.972
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2844.9880000000003
+      ],
+      [
+       875.793,
+       2844.9880000000003
+      ],
+      [
+       875.793,
+       2883.576
+      ],
+      [
+       151.341,
+       2883.576
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 24,
+     "html": "<p><b>Diretoria Industrial:</b> Carlos Castilho do Nascimento</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2844.9880000000003,
+      875.793,
+      2883.576
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2887.084
+      ],
+      [
+       682.2750000000001,
+       2887.084
+      ],
+      [
+       682.2750000000001,
+       2925.672
+      ],
+      [
+       151.341,
+       2925.672
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 25,
+     "html": "<p><b>Diretoria Administrativa:</b> Carlos Castilho do Nascimento</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2887.084,
+      682.2750000000001,
+      2925.672
+     ]
+    },
+    {
+     "polygon": [
+      [
+       151.341,
+       2950.228
+      ],
+      [
+       878.274,
+       2950.228
+      ],
+      [
+       878.274,
+       3013.372
+      ],
+      [
+       151.341,
+       3013.372
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 26,
+     "html": "<p><b>A CAPA DO DIÁRIO OFICIAL É PRODUZIDA PELA SECRETARIA MUNICIPAL DA CASA CIVIL</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      151.341,
+      2950.228,
+      878.274,
+      3013.372
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1421.6129999999998,
+       561.28
+      ],
+      [
+       2389.203,
+       561.28
+      ],
+      [
+       2389.203,
+       634.948
+      ],
+      [
+       1421.6129999999998,
+       634.948
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Table",
+     "raw_label": "Table",
+     "reading_order": 27,
+     "html": "<table border=\"1\">\n<thead>\n<tr>\n<th>Relação dos Produtos</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>5229 - EVENTO APOIADO</td>\n</tr>\n</tbody>\n</table>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1421.6129999999998,
+      561.28,
+      2389.203,
+      634.948
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       641.9639999999999
+      ],
+      [
+       1689.5610000000001,
+       641.9639999999999
+      ],
+      [
+       1689.5610000000001,
+       673.5360000000001
+      ],
+      [
+       1280.1960000000001,
+       673.5360000000001
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 28,
+     "html": "<p>(*) Omitido no D.O. Rio de 08/10/2026.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      641.9639999999999,
+      1689.5610000000001,
+      673.5360000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1290.1200000000001,
+       729.664
+      ],
+      [
+       1930.218,
+       729.664
+      ],
+      [
+       1930.218,
+       782.284
+      ],
+      [
+       1290.1200000000001,
+       782.284
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 29,
+     "html": "<h2>SECRETARIA DA CASA CIVIL</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1290.1200000000001,
+      729.664,
+      1930.218,
+      782.284
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1290.1200000000001,
+       785.792
+      ],
+      [
+       1607.688,
+       785.792
+      ],
+      [
+       1607.688,
+       848.9359999999999
+      ],
+      [
+       1290.1200000000001,
+       848.9359999999999
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 30,
+     "html": "<p>Secretário: Leandro Matieli Gonçalves<br/>Rua Afonso Cavalcanti, 455 - 13º andar</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1290.1200000000001,
+      785.792,
+      1607.688,
+      848.9359999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1662.2700000000002,
+       901.556
+      ],
+      [
+       2017.0529999999999,
+       901.556
+      ],
+      [
+       2017.0529999999999,
+       933.128
+      ],
+      [
+       1662.2700000000002,
+       933.128
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 31,
+     "html": "<h3>SUBSECRETARIA DE GESTÃO</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1662.2700000000002,
+      901.556,
+      2017.0529999999999,
+      933.128
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       929.62
+      ],
+      [
+       2133.66,
+       929.62
+      ],
+      [
+       2133.66,
+       957.6840000000001
+      ],
+      [
+       1553.106,
+       957.6840000000001
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 32,
+     "html": "<h4>PORTARIA \"P\" Nº 2965 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      929.62,
+      2133.66,
+      957.6840000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       954.176
+      ],
+      [
+       2404.089,
+       954.176
+      ],
+      [
+       2404.089,
+       1013.8119999999999
+      ],
+      [
+       1280.1960000000001,
+       1013.8119999999999
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 33,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      954.176,
+      2404.089,
+      1013.8119999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1031.3519999999999
+      ],
+      [
+       1396.8029999999999,
+       1031.3519999999999
+      ],
+      [
+       1396.8029999999999,
+       1066.432
+      ],
+      [
+       1280.1960000000001,
+       1066.432
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 34,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1031.3519999999999,
+      1396.8029999999999,
+      1066.432
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1062.924
+      ],
+      [
+       2404.089,
+       1062.924
+      ],
+      [
+       2404.089,
+       1150.624
+      ],
+      [
+       1280.1960000000001,
+       1150.624
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 35,
+     "html": "<p>Exonerar, a pedido, <b>BADI DE FREITAS SILVA JUNIOR</b>, matrícula 60/394.569-8, com validade a partir de 1º de outubro de 2026, do Cargo em Comissão de Assistente III, símbolo DAS-06, código 102167, da Coordenadoria Técnica de Operações, da Secretaria Municipal de Educação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1062.924,
+      2404.089,
+      1150.624
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       1168.164
+      ],
+      [
+       2131.179,
+       1168.164
+      ],
+      [
+       2131.179,
+       1199.736
+      ],
+      [
+       1553.106,
+       1199.736
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 36,
+     "html": "<h4>PORTARIA \"P\" Nº 2966 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      1168.164,
+      2131.179,
+      1199.736
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1196.228
+      ],
+      [
+       2404.089,
+       1196.228
+      ],
+      [
+       2404.089,
+       1255.864
+      ],
+      [
+       1280.1960000000001,
+       1255.864
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 37,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1196.228,
+      2404.089,
+      1255.864
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1276.912
+      ],
+      [
+       1396.8029999999999,
+       1276.912
+      ],
+      [
+       1396.8029999999999,
+       1308.484
+      ],
+      [
+       1280.1960000000001,
+       1308.484
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 38,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1276.912,
+      1396.8029999999999,
+      1308.484
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1304.9759999999999
+      ],
+      [
+       2404.089,
+       1304.9759999999999
+      ],
+      [
+       2404.089,
+       1392.6760000000002
+      ],
+      [
+       1280.1960000000001,
+       1392.6760000000002
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 39,
+     "html": "<p>Exonerar, a pedido, <b>AGNES ARAUJO VIEIRA PINHEIRO</b>, matrícula 60/323.152-9, com validade a partir de 21 de setembro de 2026, do Cargo em Comissão de Assessor III, símbolo DAS-07, código 100439, da Subsecretaria Executiva, da Secretaria Municipal de Educação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1304.9759999999999,
+      2404.089,
+      1392.6760000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       1410.2160000000001
+      ],
+      [
+       2131.179,
+       1410.2160000000001
+      ],
+      [
+       2131.179,
+       1441.788
+      ],
+      [
+       1553.106,
+       1441.788
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 40,
+     "html": "<h4>PORTARIA \"P\" Nº 2967 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      1410.2160000000001,
+      2131.179,
+      1441.788
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1438.28
+      ],
+      [
+       2404.089,
+       1438.28
+      ],
+      [
+       2404.089,
+       1497.916
+      ],
+      [
+       1280.1960000000001,
+       1497.916
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 41,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1438.28,
+      2404.089,
+      1497.916
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1522.472
+      ],
+      [
+       1396.8029999999999,
+       1522.472
+      ],
+      [
+       1396.8029999999999,
+       1550.536
+      ],
+      [
+       1280.1960000000001,
+       1550.536
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 42,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1522.472,
+      1396.8029999999999,
+      1550.536
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1547.028
+      ],
+      [
+       2404.089,
+       1547.028
+      ],
+      [
+       2404.089,
+       1687.348
+      ],
+      [
+       1280.1960000000001,
+       1687.348
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 43,
+     "html": "<p>Designar <b>PHELIPE BAPTISTA DE BRITTO</b>, matrícula 60/392.243-2, Assistente I, símbolo DAS-06, para, sem prejuízo de suas funções, substituir Vitor Bard Oliveira, matrícula 60/360.697-7, Gerente III, símbolo DAS-06, código 107458, da Gerência de Arenas e Areninhas, da Coordenação de Rede Pública de Equipamentos Culturais, da Subsecretaria de Gestão, da Secretaria Municipal de Cultura, em seus impedimentos eventuais e afastamentos legais.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1547.028,
+      2404.089,
+      1687.348
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       1704.888
+      ],
+      [
+       2131.179,
+       1704.888
+      ],
+      [
+       2131.179,
+       1736.46
+      ],
+      [
+       1553.106,
+       1736.46
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 44,
+     "html": "<h4>PORTARIA \"P\" Nº 2968 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      1704.888,
+      2131.179,
+      1736.46
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1732.952
+      ],
+      [
+       2404.089,
+       1732.952
+      ],
+      [
+       2404.089,
+       1792.588
+      ],
+      [
+       1280.1960000000001,
+       1792.588
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 45,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1732.952,
+      2404.089,
+      1792.588
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1817.144
+      ],
+      [
+       1396.8029999999999,
+       1817.144
+      ],
+      [
+       1396.8029999999999,
+       1845.208
+      ],
+      [
+       1280.1960000000001,
+       1845.208
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 46,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1817.144,
+      1396.8029999999999,
+      1845.208
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1841.7
+      ],
+      [
+       2404.089,
+       1841.7
+      ],
+      [
+       2404.089,
+       1957.4640000000002
+      ],
+      [
+       1280.1960000000001,
+       1957.4640000000002
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 47,
+     "html": "<p>Designar <b>IZABELLA DOS DA CASA CIVIL</b>, matrícula 60/386.056-6, Assistente I, símbolo DAS-06, para, sem prejuízo de suas funções, substituir Anna Carolina Gonçalves Magalhães, matrícula 60/329.173-9, Coordenador II, símbolo DAS-08, código 107454, da Coordenação de Políticas Culturais, da Subsecretaria de Cultura, da Secretaria Municipal de Cultura, em seus impedimentos eventuais e afastamentos legais.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1841.7,
+      2404.089,
+      1957.4640000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       1971.496
+      ],
+      [
+       2131.179,
+       1971.496
+      ],
+      [
+       2131.179,
+       2003.0679999999998
+      ],
+      [
+       1553.106,
+       2003.0679999999998
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 48,
+     "html": "<h4>PORTARIA \"P\" Nº 2969 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      1971.496,
+      2131.179,
+      2003.0679999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       1999.5599999999997
+      ],
+      [
+       2404.089,
+       1999.5599999999997
+      ],
+      [
+       2404.089,
+       2062.7039999999997
+      ],
+      [
+       1280.1960000000001,
+       2062.7039999999997
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 49,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      1999.5599999999997,
+      2404.089,
+      2062.7039999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       2083.752
+      ],
+      [
+       1396.8029999999999,
+       2083.752
+      ],
+      [
+       1396.8029999999999,
+       2115.324
+      ],
+      [
+       1280.1960000000001,
+       2115.324
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 50,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      2083.752,
+      1396.8029999999999,
+      2115.324
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       2111.816
+      ],
+      [
+       2404.089,
+       2111.816
+      ],
+      [
+       2404.089,
+       2171.4519999999998
+      ],
+      [
+       1280.1960000000001,
+       2171.4519999999998
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 51,
+     "html": "<p>Exonerar <b>REINALDO LOPES COSTA</b>, matrícula 60/396.793-2, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 107496, da Subsecretaria de Agricultura, da Secretaria Municipal de Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      2111.816,
+      2404.089,
+      2171.4519999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1553.106,
+       2188.992
+      ],
+      [
+       2131.179,
+       2188.992
+      ],
+      [
+       2131.179,
+       2220.564
+      ],
+      [
+       1553.106,
+       2220.564
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 52,
+     "html": "<h4>PORTARIA \"P\" Nº 2970 DE 8 DE OUTUBRO DE 2026</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1553.106,
+      2188.992,
+      2131.179,
+      2220.564
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       2217.056
+      ],
+      [
+       2404.089,
+       2217.056
+      ],
+      [
+       2404.089,
+       2276.692
+      ],
+      [
+       1280.1960000000001,
+       2276.692
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 53,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      2217.056,
+      2404.089,
+      2276.692
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       2297.7400000000002
+      ],
+      [
+       1396.8029999999999,
+       2297.7400000000002
+      ],
+      [
+       1396.8029999999999,
+       2329.312
+      ],
+      [
+       1280.1960000000001,
+       2329.312
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 54,
+     "html": "<h4>RESOLVE</h4>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      2297.7400000000002,
+      1396.8029999999999,
+      2329.312
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1280.1960000000001,
+       2325.804
+      ],
+      [
+       2404.089,
+       2325.804
+      ],
+      [
+       2404.089,
+       2385.44
+      ],
+      [
+       1280.1960000000001,
+       2385.44
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 55,
+     "html": "<p>Exonerar <b>CAROLINA CHAVES DE AZEVEDO</b>, matrícula 60/386.553-2, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 107983, da Subsecretaria de Agricultura, da Secretaria Municipal de Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1280.1960000000001,
+      2325.804,
+      2404.089,
+      2385.44
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1597.7640000000001,
+       2427.5359999999996
+      ],
+      [
+       1689.5610000000001,
+       2427.5359999999996
+      ],
+      [
+       1689.5610000000001,
+       2462.616
+      ],
+      [
+       1597.7640000000001,
+       2462.616
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 56,
+     "html": "<h3>AVISO</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1597.7640000000001,
+      2427.5359999999996,
+      1689.5610000000001,
+      2462.616
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2473.14
+      ],
+      [
+       2371.836,
+       2473.14
+      ],
+      [
+       2371.836,
+       2553.824
+      ],
+      [
+       925.413,
+       2553.824
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 57,
+     "html": "<p><b>A Imprensa da Cidade comunica aos órgãos e entidades municipais que a Agência do D.O. Rio não aceitará a publicação de extrato de contrato que esteja em desacordo com a RESOLUÇÃO SEGOVI Nº 84 DE 09 DE MARÇO DE 2022.</b></p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2473.14,
+      2371.836,
+      2553.824
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2609.9519999999998
+      ],
+      [
+       1394.3220000000001,
+       2609.9519999999998
+      ],
+      [
+       1394.3220000000001,
+       2645.032
+      ],
+      [
+       925.413,
+       2645.032
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 58,
+     "html": "<p>Preço das publicações (centímetro de coluna)</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2609.9519999999998,
+      1394.3220000000001,
+      2645.032
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2648.54
+      ],
+      [
+       2371.836,
+       2648.54
+      ],
+      [
+       2371.836,
+       2701.16
+      ],
+      [
+       925.413,
+       2701.16
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 59,
+     "html": "<p>Empresas Públicas, Fundações e Sociedades de Economia Mista do Município..... R$ 8,03</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2648.54,
+      2371.836,
+      2701.16
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2697.652
+      ],
+      [
+       2371.836,
+       2697.652
+      ],
+      [
+       2371.836,
+       2743.2560000000003
+      ],
+      [
+       925.413,
+       2743.2560000000003
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 60,
+     "html": "<p>Terceiros (entidades externas ao Município)..... R$ 158,78</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2697.652,
+      2371.836,
+      2743.2560000000003
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2736.2400000000002
+      ],
+      [
+       2371.836,
+       2736.2400000000002
+      ],
+      [
+       2371.836,
+       2809.9080000000004
+      ],
+      [
+       925.413,
+       2809.9080000000004
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 61,
+     "html": "<p>Os textos para publicação devem ser apresentados em cd/pendrive, digitados em fonte Arial, corpo 12, em linhas de 13 centímetros de largura, acompanhados de uma cópia com assinatura e identificação do responsável.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2736.2400000000002,
+      2371.836,
+      2809.9080000000004
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2813.416
+      ],
+      [
+       1729.2569999999998,
+       2813.416
+      ],
+      [
+       1729.2569999999998,
+       2852.004
+      ],
+      [
+       925.413,
+       2852.004
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 62,
+     "html": "<p>As páginas do Diário Oficial são formadas por três colunas de 08 centímetros.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2813.416,
+      1729.2569999999998,
+      2852.004
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2852.004
+      ],
+      [
+       2371.836,
+       2852.004
+      ],
+      [
+       2371.836,
+       2974.784
+      ],
+      [
+       925.413,
+       2974.784
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 63,
+     "html": "<p>Informações e entrega/envio de matéria para publicação conti - comprevente de pagamento, dirigir-se à Agência D.O. Rio - Centro Administrativo São Sebastião - CASS. Rua Afonso Cavalcanti, 455 - Térreo - Cidade Nova - Tel.: 2976-2284 ou encaminhar para o e-mail agenciado@prefeitura.rio.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2852.004,
+      2371.836,
+      2974.784
+     ]
+    },
+    {
+     "polygon": [
+      [
+       925.413,
+       2978.292
+      ],
+      [
+       2347.026,
+       2978.292
+      ],
+      [
+       2347.026,
+       3016.88
+      ],
+      [
+       925.413,
+       3016.88
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 64,
+     "html": "<p>Para reclamações sobre publicações utilizar os canais de comunicação acima (respeitando o prazo de até 10 dias da data da veiculação).</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      925.413,
+      2978.292,
+      2347.026,
+      3016.88
+     ]
+    },
+    {
+     "polygon": [
+      [
+       751.7429999999999,
+       3076.516
+      ],
+      [
+       1771.434,
+       3076.516
+      ],
+      [
+       1771.434,
+       3122.12
+      ],
+      [
+       751.7429999999999,
+       3122.12
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 65,
+     "html": "<p>Ano XL • Nº 142 • Rio de Janeiro 3 Sexta-feira, 09 de Outubro de 2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      751.7429999999999,
+      3076.516,
+      1771.434,
+      3122.12
+     ]
+    },
+    {
+     "polygon": [
+      [
+       84.354,
+       3143.168
+      ],
+      [
+       2089.002,
+       3143.168
+      ],
+      [
+       2089.002,
+       3181.7560000000003
+      ],
+      [
+       84.354,
+       3181.7560000000003
+      ]
+     ],
+     "confidence": 0.9797104581414975,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 66,
+     "html": "<p>Assinado Digitalmente por EMPRESA MUNICIPAL DE ARTES GRÁFICAS S/A - 68.697.333/0001-55 Data: Sexta-feira, 9 de Outubro de 2026 às 3:40:18 Código de Autenticação: 1b3e145a</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      84.354,
+      3143.168,
+      2089.002,
+      3181.7560000000003
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2481.0,
+    3508.0
+   ],
+   "tamanho": [
+    2481,
+    3508
+   ],
+   "em_branco": false,
+   "mensagens": [],
+   "segundos": 318.1
+  },
+  "3": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       960.147,
+       375.356
+      ],
+      [
+       1443.942,
+       375.356
+      ],
+      [
+       1443.942,
+       522.692
+      ],
+      [
+       960.147,
+       522.692
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<img/>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      960.147,
+      375.356,
+      1443.942,
+      522.692
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       575.312
+      ],
+      [
+       917.97,
+       575.312
+      ],
+      [
+       917.97,
+       606.8839999999999
+      ],
+      [
+       347.34000000000003,
+       606.8839999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 1,
+     "html": "<b>PORTARIA \"P\" Nº 2971 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      575.312,
+      917.97,
+      606.8839999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       603.376
+      ],
+      [
+       1198.3229999999999,
+       603.376
+      ],
+      [
+       1198.3229999999999,
+       663.0120000000001
+      ],
+      [
+       74.42999999999999,
+       663.0120000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      603.376,
+      1198.3229999999999,
+      663.0120000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       684.0600000000001
+      ],
+      [
+       191.037,
+       684.0600000000001
+      ],
+      [
+       191.037,
+       715.632
+      ],
+      [
+       74.42999999999999,
+       715.632
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 3,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      684.0600000000001,
+      191.037,
+      715.632
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       712.124
+      ],
+      [
+       1198.3229999999999,
+       712.124
+      ],
+      [
+       1198.3229999999999,
+       775.268
+      ],
+      [
+       74.42999999999999,
+       775.268
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>Nomear <b>APHONSO HENRIQUES ROCHA VIEIRA</b>, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 107983, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      712.124,
+      1198.3229999999999,
+      775.268
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       796.316
+      ],
+      [
+       917.97,
+       796.316
+      ],
+      [
+       917.97,
+       824.38
+      ],
+      [
+       347.34000000000003,
+       824.38
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 5,
+     "html": "<b>PORTARIA \"P\" Nº 2972 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      796.316,
+      917.97,
+      824.38
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       820.8720000000001
+      ],
+      [
+       1198.3229999999999,
+       820.8720000000001
+      ],
+      [
+       1198.3229999999999,
+       884.016
+      ],
+      [
+       74.42999999999999,
+       884.016
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      820.8720000000001,
+      1198.3229999999999,
+      884.016
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       905.0640000000001
+      ],
+      [
+       191.037,
+       905.0640000000001
+      ],
+      [
+       191.037,
+       936.6360000000001
+      ],
+      [
+       74.42999999999999,
+       936.6360000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 7,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      905.0640000000001,
+      191.037,
+      936.6360000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       933.128
+      ],
+      [
+       1198.3229999999999,
+       933.128
+      ],
+      [
+       1198.3229999999999,
+       1020.828
+      ],
+      [
+       74.42999999999999,
+       1020.828
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p>Nomear <b>PAULO RODRIGUES FERNANDES PEREIRA</b>, matrícula 60/372.779-9, do Cargo em Comissão de Gerente III, símbolo DAS-06, código 107497, da Gerência de Agricultura, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      933.128,
+      1198.3229999999999,
+      1020.828
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       1041.876
+      ],
+      [
+       917.97,
+       1041.876
+      ],
+      [
+       917.97,
+       1073.448
+      ],
+      [
+       347.34000000000003,
+       1073.448
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 9,
+     "html": "<b>PORTARIA \"P\" Nº 2973 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      1041.876,
+      917.97,
+      1073.448
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1069.94
+      ],
+      [
+       1198.3229999999999,
+       1069.94
+      ],
+      [
+       1198.3229999999999,
+       1129.576
+      ],
+      [
+       74.42999999999999,
+       1129.576
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1069.94,
+      1198.3229999999999,
+      1129.576
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1150.624
+      ],
+      [
+       191.037,
+       1150.624
+      ],
+      [
+       191.037,
+       1182.1960000000001
+      ],
+      [
+       74.42999999999999,
+       1182.1960000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 11,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1150.624,
+      191.037,
+      1182.1960000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1178.688
+      ],
+      [
+       1198.3229999999999,
+       1178.688
+      ],
+      [
+       1198.3229999999999,
+       1269.896
+      ],
+      [
+       74.42999999999999,
+       1269.896
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 12,
+     "html": "<p>Exonerar <b>RAQUEL RENNÓ MASCARENHAS MARTINS</b>, matrícula 52/378.843-7, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 105465, da Gerência de Pesca, Aquicultura e Economia do Mar, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1178.688,
+      1198.3229999999999,
+      1269.896
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       1287.436
+      ],
+      [
+       917.97,
+       1287.436
+      ],
+      [
+       917.97,
+       1319.008
+      ],
+      [
+       347.34000000000003,
+       1319.008
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 13,
+     "html": "<b>PORTARIA \"P\" Nº 2974 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      1287.436,
+      917.97,
+      1319.008
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1315.5
+      ],
+      [
+       1198.3229999999999,
+       1315.5
+      ],
+      [
+       1198.3229999999999,
+       1378.644
+      ],
+      [
+       74.42999999999999,
+       1378.644
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 14,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1315.5,
+      1198.3229999999999,
+      1378.644
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1399.692
+      ],
+      [
+       191.037,
+       1399.692
+      ],
+      [
+       191.037,
+       1431.264
+      ],
+      [
+       74.42999999999999,
+       1431.264
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 15,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1399.692,
+      191.037,
+      1431.264
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1427.7559999999999
+      ],
+      [
+       1198.3229999999999,
+       1427.7559999999999
+      ],
+      [
+       1198.3229999999999,
+       1518.964
+      ],
+      [
+       74.42999999999999,
+       1518.964
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 16,
+     "html": "<p>Nomear <b>CAROLINA CHAVES DE AZEVEDO</b>, para exercer o Cargo em Comissão de Gerente III, símbolo DAS-06, código 107497, da Gerência de Agricultura, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1427.7559999999999,
+      1198.3229999999999,
+      1518.964
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       1536.504
+      ],
+      [
+       917.97,
+       1536.504
+      ],
+      [
+       917.97,
+       1568.076
+      ],
+      [
+       347.34000000000003,
+       1568.076
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 17,
+     "html": "<b>PORTARIA \"P\" Nº 2975 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      1536.504,
+      917.97,
+      1568.076
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1564.568
+      ],
+      [
+       1198.3229999999999,
+       1564.568
+      ],
+      [
+       1198.3229999999999,
+       1627.712
+      ],
+      [
+       74.42999999999999,
+       1627.712
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 18,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1564.568,
+      1198.3229999999999,
+      1627.712
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1648.76
+      ],
+      [
+       191.037,
+       1648.76
+      ],
+      [
+       191.037,
+       1680.3319999999999
+      ],
+      [
+       74.42999999999999,
+       1680.3319999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 19,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1648.76,
+      191.037,
+      1680.3319999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1676.8239999999998
+      ],
+      [
+       1198.3229999999999,
+       1676.8239999999998
+      ],
+      [
+       1198.3229999999999,
+       1739.968
+      ],
+      [
+       74.42999999999999,
+       1739.968
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 20,
+     "html": "<p>Nomear <b>CELIO DE CARVALHO RETAMERO</b>, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 107496, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1676.8239999999998,
+      1198.3229999999999,
+      1739.968
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       1761.016
+      ],
+      [
+       917.97,
+       1761.016
+      ],
+      [
+       917.97,
+       1792.588
+      ],
+      [
+       347.34000000000003,
+       1792.588
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 21,
+     "html": "<b>PORTARIA \"P\" Nº 2976 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      1761.016,
+      917.97,
+      1792.588
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1792.588
+      ],
+      [
+       1198.3229999999999,
+       1792.588
+      ],
+      [
+       1198.3229999999999,
+       1852.2240000000002
+      ],
+      [
+       74.42999999999999,
+       1852.2240000000002
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 22,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1792.588,
+      1198.3229999999999,
+      1852.2240000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1873.2720000000002
+      ],
+      [
+       191.037,
+       1873.2720000000002
+      ],
+      [
+       191.037,
+       1904.844
+      ],
+      [
+       74.42999999999999,
+       1904.844
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 23,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1873.2720000000002,
+      191.037,
+      1904.844
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       1901.3360000000002
+      ],
+      [
+       1198.3229999999999,
+       1901.3360000000002
+      ],
+      [
+       1198.3229999999999,
+       1992.5439999999999
+      ],
+      [
+       74.42999999999999,
+       1992.5439999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 24,
+     "html": "<p>Nomear <b>PAULO RODRIGUES FERNANDES PEREIRA</b>, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 105465, da Gerência de Pesca, Aquicultura e Economia do Mar, da Subsecretaria de Agricultura, da Secretaria Municipal da Casa Civil.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      1901.3360000000002,
+      1198.3229999999999,
+      1992.5439999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       2010.0839999999998
+      ],
+      [
+       917.97,
+       2010.0839999999998
+      ],
+      [
+       917.97,
+       2041.656
+      ],
+      [
+       347.34000000000003,
+       2041.656
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 25,
+     "html": "<b>PORTARIA \"P\" Nº 2977 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      2010.0839999999998,
+      917.97,
+      2041.656
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2038.148
+      ],
+      [
+       1198.3229999999999,
+       2038.148
+      ],
+      [
+       1198.3229999999999,
+       2101.292
+      ],
+      [
+       74.42999999999999,
+       2101.292
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 26,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2038.148,
+      1198.3229999999999,
+      2101.292
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2122.34
+      ],
+      [
+       191.037,
+       2122.34
+      ],
+      [
+       191.037,
+       2153.912
+      ],
+      [
+       74.42999999999999,
+       2153.912
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 27,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2122.34,
+      191.037,
+      2153.912
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2150.404
+      ],
+      [
+       1198.3229999999999,
+       2150.404
+      ],
+      [
+       1198.3229999999999,
+       2269.676
+      ],
+      [
+       74.42999999999999,
+       2269.676
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 28,
+     "html": "<p>Dispensar <b>DANIEL ROSENDO DE SOUZA</b>, matrícula 69/2.572.333-4, com validade a partir de 17 de setembro de 2026, da Função de Confiança de Assistente I, código 101852, da Subgerência de Administração e Desenvolvimento, da Gerência de Recursos Humanos, da Diretoria de Administração e Finanças, da Presidência, da Companhia Municipal de Energia e Iluminação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2150.404,
+      1198.3229999999999,
+      2269.676
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       2290.724
+      ],
+      [
+       917.97,
+       2290.724
+      ],
+      [
+       917.97,
+       2322.2960000000003
+      ],
+      [
+       347.34000000000003,
+       2322.2960000000003
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 29,
+     "html": "<b>PORTARIA \"P\" Nº 2978 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      2290.724,
+      917.97,
+      2322.2960000000003
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2318.788
+      ],
+      [
+       1198.3229999999999,
+       2318.788
+      ],
+      [
+       1198.3229999999999,
+       2381.9320000000002
+      ],
+      [
+       74.42999999999999,
+       2381.9320000000002
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 30,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2318.788,
+      1198.3229999999999,
+      2381.9320000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2402.98
+      ],
+      [
+       191.037,
+       2402.98
+      ],
+      [
+       191.037,
+       2431.044
+      ],
+      [
+       74.42999999999999,
+       2431.044
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 31,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2402.98,
+      191.037,
+      2431.044
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2427.5359999999996
+      ],
+      [
+       1198.3229999999999,
+       2427.5359999999996
+      ],
+      [
+       1198.3229999999999,
+       2522.252
+      ],
+      [
+       74.42999999999999,
+       2522.252
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 32,
+     "html": "<p>Designar <b>DANIEL ROSENDO DE SOUZA</b>, com validade a partir de 17 de setembro de 2026, para exercer o Função de Confiança de Gerente, código 004818, da Gerência de Recursos Humanos, da Diretoria de Administração e Finanças, da Presidência, da Companhia Municipal de Energia e Iluminação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2427.5359999999996,
+      1198.3229999999999,
+      2522.252
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       2539.792
+      ],
+      [
+       917.97,
+       2539.792
+      ],
+      [
+       917.97,
+       2571.364
+      ],
+      [
+       347.34000000000003,
+       2571.364
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 33,
+     "html": "<b>PORTARIA \"P\" Nº 2979 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      2539.792,
+      917.97,
+      2571.364
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2567.8559999999998
+      ],
+      [
+       1198.3229999999999,
+       2567.8559999999998
+      ],
+      [
+       1198.3229999999999,
+       2631.0
+      ],
+      [
+       74.42999999999999,
+       2631.0
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 34,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2567.8559999999998,
+      1198.3229999999999,
+      2631.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2652.0480000000002
+      ],
+      [
+       191.037,
+       2652.0480000000002
+      ],
+      [
+       191.037,
+       2683.62
+      ],
+      [
+       74.42999999999999,
+       2683.62
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 35,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2652.0480000000002,
+      191.037,
+      2683.62
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2680.112
+      ],
+      [
+       1198.3229999999999,
+       2680.112
+      ],
+      [
+       1198.3229999999999,
+       2799.384
+      ],
+      [
+       74.42999999999999,
+       2799.384
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 36,
+     "html": "<p>Designar <b>ROBERTO SABEROSA JÚNIOR</b>, com validade a partir de 1º de outubro de 2026, para exercer o Função de Confiança de Gerente, código 101864, da Subgerência de Patrimônio, da Gerência de Recursos Humanos, da Diretoria de Administração e Finanças, da Presidência, da Companhia Municipal de Energia e Iluminação.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2680.112,
+      1198.3229999999999,
+      2799.384
+     ]
+    },
+    {
+     "polygon": [
+      [
+       347.34000000000003,
+       2816.924
+      ],
+      [
+       917.97,
+       2816.924
+      ],
+      [
+       917.97,
+       2848.496
+      ],
+      [
+       347.34000000000003,
+       2848.496
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 37,
+     "html": "<b>PORTARIA \"P\" Nº 2980 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      347.34000000000003,
+      2816.924,
+      917.97,
+      2848.496
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2844.9880000000003
+      ],
+      [
+       1198.3229999999999,
+       2844.9880000000003
+      ],
+      [
+       1198.3229999999999,
+       2908.132
+      ],
+      [
+       74.42999999999999,
+       2908.132
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 38,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2844.9880000000003,
+      1198.3229999999999,
+      2908.132
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2929.18
+      ],
+      [
+       191.037,
+       2929.18
+      ],
+      [
+       191.037,
+       2960.752
+      ],
+      [
+       74.42999999999999,
+       2960.752
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 39,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2929.18,
+      191.037,
+      2960.752
+     ]
+    },
+    {
+     "polygon": [
+      [
+       74.42999999999999,
+       2957.2439999999997
+      ],
+      [
+       1198.3229999999999,
+       2957.2439999999997
+      ],
+      [
+       1198.3229999999999,
+       3048.4519999999998
+      ],
+      [
+       74.42999999999999,
+       3048.4519999999998
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 40,
+     "html": "<p>Designar <b>FRUCA APARECIDA DOS SANTOS COELHO</b>, com validade a partir de 5 de outubro de 2026, para exercer a ERIÇA DA CONFIANÇA DE ASSESSOR III, código 104657, da Diretoria de Obras Especiais de Engenharia, da Presidência, da Empresa Municipal de Urbanização - RIO-URBE.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      74.42999999999999,
+      2957.2439999999997,
+      1198.3229999999999,
+      3048.4519999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       575.312
+      ],
+      [
+       2084.04,
+       575.312
+      ],
+      [
+       2084.04,
+       606.8839999999999
+      ],
+      [
+       1505.9669999999999,
+       606.8839999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 41,
+     "html": "<b>PORTARIA \"P\" Nº 2981 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      575.312,
+      2084.04,
+      606.8839999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       603.376
+      ],
+      [
+       2366.874,
+       603.376
+      ],
+      [
+       2366.874,
+       663.0120000000001
+      ],
+      [
+       1228.095,
+       663.0120000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 42,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      603.376,
+      2366.874,
+      663.0120000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       684.0600000000001
+      ],
+      [
+       1354.6260000000002,
+       684.0600000000001
+      ],
+      [
+       1354.6260000000002,
+       715.632
+      ],
+      [
+       1228.095,
+       715.632
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 43,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      684.0600000000001,
+      1354.6260000000002,
+      715.632
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       712.124
+      ],
+      [
+       2366.874,
+       712.124
+      ],
+      [
+       2366.874,
+       803.332
+      ],
+      [
+       1228.095,
+       803.332
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 44,
+     "html": "<p>Exonerar <b>KAYLANE DA SILVA SANTOS</b>, matrícula 60/378.863-5, com validade a partir de 7 de outubro de 2026, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 085496, da Prefeitura da Cidade do Rio de Janeiro.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      712.124,
+      2366.874,
+      803.332
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       820.8720000000001
+      ],
+      [
+       2084.04,
+       820.8720000000001
+      ],
+      [
+       2084.04,
+       855.952
+      ],
+      [
+       1505.9669999999999,
+       855.952
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 45,
+     "html": "<b>PORTARIA \"P\" Nº 2982 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      820.8720000000001,
+      2084.04,
+      855.952
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       848.9359999999999
+      ],
+      [
+       2366.874,
+       848.9359999999999
+      ],
+      [
+       2366.874,
+       915.5880000000001
+      ],
+      [
+       1228.095,
+       915.5880000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 46,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      848.9359999999999,
+      2366.874,
+      915.5880000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       936.6360000000001
+      ],
+      [
+       1354.6260000000002,
+       936.6360000000001
+      ],
+      [
+       1354.6260000000002,
+       968.2080000000001
+      ],
+      [
+       1228.095,
+       968.2080000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 47,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      936.6360000000001,
+      1354.6260000000002,
+      968.2080000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       964.7
+      ],
+      [
+       2366.874,
+       964.7
+      ],
+      [
+       2366.874,
+       1052.3999999999999
+      ],
+      [
+       1228.095,
+       1052.3999999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 48,
+     "html": "<p>Dispensar <b>PAULO VICTOR OLIVEIRA DA ROCHA</b>, matrícula 69/561.440-9, com validade a partir de 5 de outubro de 2026, da Função de Confiança de Assistente I, código 104617, da Empresa Municipal de Urbanização - RIO-URBE.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      964.7,
+      2366.874,
+      1052.3999999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       1069.94
+      ],
+      [
+       2084.04,
+       1069.94
+      ],
+      [
+       2084.04,
+       1101.512
+      ],
+      [
+       1505.9669999999999,
+       1101.512
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 49,
+     "html": "<b>PORTARIA \"P\" Nº 2983 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      1069.94,
+      2084.04,
+      1101.512
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1094.496
+      ],
+      [
+       2366.874,
+       1094.496
+      ],
+      [
+       2366.874,
+       1164.656
+      ],
+      [
+       1228.095,
+       1164.656
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 50,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1094.496,
+      2366.874,
+      1164.656
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1185.7040000000002
+      ],
+      [
+       1354.6260000000002,
+       1185.7040000000002
+      ],
+      [
+       1354.6260000000002,
+       1217.2759999999998
+      ],
+      [
+       1228.095,
+       1217.2759999999998
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 51,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1185.7040000000002,
+      1354.6260000000002,
+      1217.2759999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1213.7679999999998
+      ],
+      [
+       2366.874,
+       1213.7679999999998
+      ],
+      [
+       2366.874,
+       1304.9759999999999
+      ],
+      [
+       1228.095,
+       1304.9759999999999
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 52,
+     "html": "<p>Exonerar <b>DANIELA FERREIRA GONÇALVES MARANHÃO DE OLIVEIRA</b>, matrícula 60/328.269-6, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 100353, da Assessoria de Eventos Esportivos, da Secretaria Municipal de Esportes.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1213.7679999999998,
+      2366.874,
+      1304.9759999999999
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       1326.0240000000001
+      ],
+      [
+       2084.04,
+       1326.0240000000001
+      ],
+      [
+       2084.04,
+       1357.596
+      ],
+      [
+       1505.9669999999999,
+       1357.596
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 53,
+     "html": "<b>PORTARIA \"P\" Nº 2984 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      1326.0240000000001,
+      2084.04,
+      1357.596
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1354.088
+      ],
+      [
+       2366.874,
+       1354.088
+      ],
+      [
+       2366.874,
+       1413.7240000000002
+      ],
+      [
+       1228.095,
+       1413.7240000000002
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 54,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1354.088,
+      2366.874,
+      1413.7240000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1434.772
+      ],
+      [
+       1354.6260000000002,
+       1434.772
+      ],
+      [
+       1354.6260000000002,
+       1466.344
+      ],
+      [
+       1228.095,
+       1466.344
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 55,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1434.772,
+      1354.6260000000002,
+      1466.344
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1462.836
+      ],
+      [
+       2366.874,
+       1462.836
+      ],
+      [
+       2366.874,
+       1529.488
+      ],
+      [
+       1228.095,
+       1529.488
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 56,
+     "html": "<p>Nomear <b>ROSANE ANDRADE ALVES</b>, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 100353, da Assessoria de Eventos Esportivos, da Secretaria Municipal de Esportes.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1462.836,
+      2366.874,
+      1529.488
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       1547.028
+      ],
+      [
+       2084.04,
+       1547.028
+      ],
+      [
+       2084.04,
+       1582.108
+      ],
+      [
+       1505.9669999999999,
+       1582.108
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 57,
+     "html": "<b>PORTARIA \"P\" Nº 2985 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      1547.028,
+      2084.04,
+      1582.108
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1575.092
+      ],
+      [
+       2366.874,
+       1575.092
+      ],
+      [
+       2366.874,
+       1638.236
+      ],
+      [
+       1228.095,
+       1638.236
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 58,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1575.092,
+      2366.874,
+      1638.236
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1659.2839999999999
+      ],
+      [
+       1354.6260000000002,
+       1659.2839999999999
+      ],
+      [
+       1354.6260000000002,
+       1690.856
+      ],
+      [
+       1228.095,
+       1690.856
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 59,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1659.2839999999999,
+      1354.6260000000002,
+      1690.856
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1687.348
+      ],
+      [
+       2366.874,
+       1687.348
+      ],
+      [
+       2366.874,
+       1778.556
+      ],
+      [
+       1228.095,
+       1778.556
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 60,
+     "html": "<p>Nomear <b>MARIO JÚLLIA NOGUEIRA LINS FERREIRA</b>, com validade a partir de 7 de outubro de 2026, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 085496, da Prefeitura da Cidade do Rio de Janeiro, alocada na Subsecretaria Executiva de Fazenda, da Secretaria Municipal de Fazenda.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1687.348,
+      2366.874,
+      1778.556
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       1796.096
+      ],
+      [
+       2084.04,
+       1796.096
+      ],
+      [
+       2084.04,
+       1827.6680000000001
+      ],
+      [
+       1505.9669999999999,
+       1827.6680000000001
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 61,
+     "html": "<b>PORTARIA \"P\" Nº 2986 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      1796.096,
+      2084.04,
+      1827.6680000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1824.16
+      ],
+      [
+       2366.874,
+       1824.16
+      ],
+      [
+       2366.874,
+       1887.304
+      ],
+      [
+       1228.095,
+       1887.304
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 62,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1824.16,
+      2366.874,
+      1887.304
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1908.352
+      ],
+      [
+       1354.6260000000002,
+       1908.352
+      ],
+      [
+       1354.6260000000002,
+       1939.9240000000002
+      ],
+      [
+       1228.095,
+       1939.9240000000002
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 63,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1908.352,
+      1354.6260000000002,
+      1939.9240000000002
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       1936.4160000000002
+      ],
+      [
+       2366.874,
+       1936.4160000000002
+      ],
+      [
+       2366.874,
+       1999.5599999999997
+      ],
+      [
+       1228.095,
+       1999.5599999999997
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 64,
+     "html": "<p>Designar <b>LEONARDO BERRIEL PINHEIRO</b>, para exercer a Função de Confiança de Assistente I, código 107527, da Diretoria de Governança Corporativa, da Presidência, da Empresa Municipal de Urbanização - RIO-URBE.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      1936.4160000000002,
+      2366.874,
+      1999.5599999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       2013.5919999999999
+      ],
+      [
+       2084.04,
+       2013.5919999999999
+      ],
+      [
+       2084.04,
+       2045.1639999999998
+      ],
+      [
+       1505.9669999999999,
+       2045.1639999999998
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 65,
+     "html": "<b>PORTARIA \"P\" Nº 2987 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      2013.5919999999999,
+      2084.04,
+      2045.1639999999998
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2041.656
+      ],
+      [
+       2366.874,
+       2041.656
+      ],
+      [
+       2366.874,
+       2104.7999999999997
+      ],
+      [
+       1228.095,
+       2104.7999999999997
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 66,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2041.656,
+      2366.874,
+      2104.7999999999997
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2125.848
+      ],
+      [
+       1354.6260000000002,
+       2125.848
+      ],
+      [
+       1354.6260000000002,
+       2157.42
+      ],
+      [
+       1228.095,
+       2157.42
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 67,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2125.848,
+      1354.6260000000002,
+      2157.42
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2153.912
+      ],
+      [
+       2366.874,
+       2153.912
+      ],
+      [
+       2366.874,
+       2245.12
+      ],
+      [
+       1228.095,
+       2245.12
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 68,
+     "html": "<p>Exonerar <b>EDUARDO ARAUJO SILVA DOS ANJOS</b>, matrícula 60/396.130-7, com validade a partir de 1º de outubro de 2026, do Cargo em Comissão de Assistente I, símbolo DAS-06, código 100227, da Administração Setorial, da Secretaria Especial de Integração Metropolitana.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2153.912,
+      2366.874,
+      2245.12
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1505.9669999999999,
+       2262.66
+      ],
+      [
+       2084.04,
+       2262.66
+      ],
+      [
+       2084.04,
+       2294.232
+      ],
+      [
+       1505.9669999999999,
+       2294.232
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 69,
+     "html": "<b>PORTARIA \"P\" Nº 2988 DE 8 DE OUTUBRO DE 2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1505.9669999999999,
+      2262.66,
+      2084.04,
+      2294.232
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2290.724
+      ],
+      [
+       2366.874,
+       2290.724
+      ],
+      [
+       2366.874,
+       2353.868
+      ],
+      [
+       1228.095,
+       2353.868
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 70,
+     "html": "<p><b>A SUBSECRETÁRIA DE GESTÃO, DA SECRETARIA MUNICIPAL DA CASA CIVIL,</b> no uso das atribuições que lhe são conferidas pela legislação em vigor,</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2290.724,
+      2366.874,
+      2353.868
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2374.916
+      ],
+      [
+       1354.6260000000002,
+       2374.916
+      ],
+      [
+       1354.6260000000002,
+       2406.4880000000003
+      ],
+      [
+       1228.095,
+       2406.4880000000003
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 71,
+     "html": "<b>RESOLVE</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2374.916,
+      1354.6260000000002,
+      2406.4880000000003
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2402.98
+      ],
+      [
+       2366.874,
+       2402.98
+      ],
+      [
+       2366.874,
+       2497.696
+      ],
+      [
+       1228.095,
+       2497.696
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 72,
+     "html": "<p>Nomear <b>BRUNO LORRAN DE OLIVEIRA HINGEL</b>, com validade a partir de 1º de outubro de 2026, para exercer o Cargo em Comissão de Assistente I, símbolo DAS-06, código 096263, da Coordenadoria de Empreendedo-rismo Social, da Subsecretaria de Integração Metropolitana, da Secretaria Especial de Integração Metropolitana.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2402.98,
+      2366.874,
+      2497.696
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1612.65,
+       2511.728
+      ],
+      [
+       1987.2810000000002,
+       2511.728
+      ],
+      [
+       1987.2810000000002,
+       2599.428
+      ],
+      [
+       1612.65,
+       2599.428
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 73,
+     "html": "<b>SUBSECRETARIA DE GESTÃO<br/>DESPACHO DA SUBSECRETÁRIA<br/>EXPEDIENTE DE 07/10/2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1612.65,
+      2511.728,
+      1987.2810000000002,
+      2599.428
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2595.92
+      ],
+      [
+       1860.75,
+       2595.92
+      ],
+      [
+       1860.75,
+       2631.0
+      ],
+      [
+       1228.095,
+       2631.0
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 74,
+     "html": "<p><b>Processo:</b> 000100.005699/2026-13 - <b>AUTORIZO</b> a Despesa</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2595.92,
+      1860.75,
+      2631.0
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2627.492
+      ],
+      [
+       1811.1299999999999,
+       2627.492
+      ],
+      [
+       1811.1299999999999,
+       2659.064
+      ],
+      [
+       1228.095,
+       2659.064
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 75,
+     "html": "<p><b>Objeto:</b> Ressarcimento de Servidor Cedido ao Município</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2627.492,
+      1811.1299999999999,
+      2659.064
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2655.556
+      ],
+      [
+       1957.509,
+       2655.556
+      ],
+      [
+       1957.509,
+       2690.636
+      ],
+      [
+       1228.095,
+       2690.636
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 76,
+     "html": "<p><b>Partes:</b> Secretaria Municipal da Casa Civil e Fundo Estadual de Saúde</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2655.556,
+      1957.509,
+      2690.636
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2683.62
+      ],
+      [
+       1719.3329999999999,
+       2683.62
+      ],
+      [
+       1719.3329999999999,
+       2715.192
+      ],
+      [
+       1228.095,
+       2715.192
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 77,
+     "html": "<p><b>Fundamento:</b> Não sujeito à Legislação Vigente</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2683.62,
+      1719.3329999999999,
+      2715.192
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2708.176
+      ],
+      [
+       1679.6370000000002,
+       2708.176
+      ],
+      [
+       1679.6370000000002,
+       2739.748
+      ],
+      [
+       1228.095,
+       2739.748
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 78,
+     "html": "<p><b>Razão:</b> Ressarcimento de Servidor Cedido</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2708.176,
+      1679.6370000000002,
+      2739.748
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2732.732
+      ],
+      [
+       1453.866,
+       2732.732
+      ],
+      [
+       1453.866,
+       2767.812
+      ],
+      [
+       1228.095,
+       2767.812
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 79,
+     "html": "<p><b>Valor:</b> R$ 64.412,49</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2732.732,
+      1453.866,
+      2767.812
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2760.7960000000003
+      ],
+      [
+       1654.827,
+       2760.7960000000003
+      ],
+      [
+       1654.827,
+       2795.876
+      ],
+      [
+       1228.095,
+       2795.876
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 80,
+     "html": "<p><b>Autorização:</b> Ana Paula Teixeira Pereira</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2760.7960000000003,
+      1654.827,
+      2795.876
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1612.65,
+       2813.416
+      ],
+      [
+       1957.509,
+       2813.416
+      ],
+      [
+       1957.509,
+       2848.496
+      ],
+      [
+       1612.65,
+       2848.496
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 81,
+     "html": "<b>EXPEDIENTE DE 08/10/2026</b>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1612.65,
+      2813.416,
+      1957.509,
+      2848.496
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2841.48
+      ],
+      [
+       1843.383,
+       2841.48
+      ],
+      [
+       1843.383,
+       2876.56
+      ],
+      [
+       1228.095,
+       2876.56
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 82,
+     "html": "<p><b>Processo:</b> CVL-PRO-2023/00538 - <b>AUTORIZO</b> a Despesa</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2841.48,
+      1843.383,
+      2876.56
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2869.544
+      ],
+      [
+       1734.2189999999998,
+       2869.544
+      ],
+      [
+       1734.2189999999998,
+       2904.624
+      ],
+      [
+       1228.095,
+       2904.624
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 83,
+     "html": "<p><b>Objeto:</b> Sistema Descentralizado de Pagamento</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2869.544,
+      1734.2189999999998,
+      2904.624
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2897.6079999999997
+      ],
+      [
+       2203.128,
+       2897.6079999999997
+      ],
+      [
+       2203.128,
+       2932.688
+      ],
+      [
+       1228.095,
+       2932.688
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 84,
+     "html": "<p><b>Partes:</b> Secretaria Municipal da Casa Civil e Gerência de Produção e Imagem - CVL/CGCI/GPI</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2897.6079999999997,
+      2203.128,
+      2932.688
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2925.672
+      ],
+      [
+       1719.3329999999999,
+       2925.672
+      ],
+      [
+       1719.3329999999999,
+       2960.752
+      ],
+      [
+       1228.095,
+       2960.752
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 85,
+     "html": "<p><b>Fundamento:</b> Não sujeito à Legislação Vigente</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2925.672,
+      1719.3329999999999,
+      2960.752
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2953.736
+      ],
+      [
+       1652.346,
+       2953.736
+      ],
+      [
+       1652.346,
+       2988.816
+      ],
+      [
+       1228.095,
+       2988.816
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 86,
+     "html": "<p><b>Valor:</b> R$ 50.000,00</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2953.736,
+      1652.346,
+      2988.816
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1228.095,
+       2981.7999999999997
+      ],
+      [
+       1654.827,
+       2981.7999999999997
+      ],
+      [
+       1654.827,
+       3016.88
+      ],
+      [
+       1228.095,
+       3016.88
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 87,
+     "html": "<p><b>Autorização:</b> Ana Paula Teixeira Pereira</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1228.095,
+      2981.7999999999997,
+      1654.827,
+      3016.88
+     ]
+    },
+    {
+     "polygon": [
+      [
+       704.6039999999999,
+       3073.008
+      ],
+      [
+       1719.3329999999999,
+       3073.008
+      ],
+      [
+       1719.3329999999999,
+       3118.612
+      ],
+      [
+       704.6039999999999,
+       3118.612
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 88,
+     "html": "<p>Ano XL • Nº 142 • Rio de Janeiro 4 Sexta-feira, 09 de Outubro de 2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      704.6039999999999,
+      3073.008,
+      1719.3329999999999,
+      3118.612
+     ]
+    },
+    {
+     "polygon": [
+      [
+       84.354,
+       3139.66
+      ],
+      [
+       2089.002,
+       3139.66
+      ],
+      [
+       2089.002,
+       3181.7560000000003
+      ],
+      [
+       84.354,
+       3181.7560000000003
+      ]
+     ],
+     "confidence": 0.9890360547966469,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 89,
+     "html": "<p>Assinado Digitalmente por EMPRESA MUNICIPAL DE ARTES GRÁFICAS S/A - 68.697.333/0001-55 Data: Sexta-feira, 9 de Outubro de 2026 às 3:40:18 Código de Autenticação: 1b3e145a</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      84.354,
+      3139.66,
+      2089.002,
+      3181.7560000000003
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2481.0,
+    3508.0
+   ],
+   "tamanho": [
+    2481,
+    3508
+   ],
+   "em_branco": false,
+   "mensagens": [
+    "WARNING: Inference error: Error code: 500 - {'error': {'code': 500, 'message': 'failed to process image', 'type': 'server_error'}}"
+   ],
+   "segundos": 102.8
+  },
+  "4": {
+   "blocos": [
+    {
+     "polygon": [
+      [
+       1002.3240000000001,
+       371.848
+      ],
+      [
+       1488.6,
+       371.848
+      ],
+      [
+       1488.6,
+       519.184
+      ],
+      [
+       1002.3240000000001,
+       519.184
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "PageHeader",
+     "raw_label": "Page-Header",
+     "reading_order": 0,
+     "html": "<img/>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1002.3240000000001,
+      371.848,
+      1488.6,
+      519.184
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       575.312
+      ],
+      [
+       989.9190000000001,
+       575.312
+      ],
+      [
+       989.9190000000001,
+       968.2080000000001
+      ],
+      [
+       116.607,
+       968.2080000000001
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 1,
+     "html": "<p><b>Processo:</b> 000184.001604/2026-18 - <b>AUTORIZO</b> a Despesa<br/>\n<b>Objeto:</b> Sistema Descentralizado de Pagamento<br/>\n<b>Partes:</b> Secretaria Municipal da Casa Civil e Gerência de Mídias Digitais - CVL/CGCI/GMD<br/>\n<b>Fundamento:</b> Não sujeito à Legislação Vigente<br/>\n<b>Razão:</b> Despesas de Pronto Pagamento<br/>\n<b>Valor:</b> R$ 49.349,04<br/>\n<b>Autorização:</b> Ana Paula Teixeira Pereira</p>\n<p><b>Processo:</b> 000184.012338/2026-41 - <b>AUTORIZO</b> a Despesa<br/>\n<b>Objeto:</b> Manutenção e Conservação de Bens Imóveis<br/>\n<b>Partes:</b> Secretaria Municipal da Casa Civil e Tudor Clean Serviços Ltda<br/>\n<b>Fundamento:</b> Artigo 75 Inciso I da Lei Nº 14.133 de 01/04/2021 e suas alterações (Dispensa)<br/>\n<b>Razão:</b> Dispensa<br/>\n<b>Valor:</b> R$ 79.900,00<br/>\n<b>Autorização:</b> Ana Paula Teixeira Pereira</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      575.312,
+      989.9190000000001,
+      968.2080000000001
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       1010.304
+      ],
+      [
+       1151.184,
+       1010.304
+      ],
+      [
+       1151.184,
+       1045.384
+      ],
+      [
+       116.607,
+       1045.384
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 2,
+     "html": "<p>(*) Tornar sem efeito a publicação no D.O. Rio n.º 126 de 17 de setembro de 2026. Pág. 13, 1ª coluna.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      1010.304,
+      1151.184,
+      1045.384
+     ]
+    },
+    {
+     "polygon": [
+      [
+       119.08800000000001,
+       1098.004
+      ],
+      [
+       327.492,
+       1098.004
+      ],
+      [
+       327.492,
+       1154.132
+      ],
+      [
+       119.08800000000001,
+       1154.132
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 3,
+     "html": "<h2>IPLANRIO</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      119.08800000000001,
+      1098.004,
+      327.492,
+      1154.132
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       1196.228
+      ],
+      [
+       687.2370000000001,
+       1196.228
+      ],
+      [
+       687.2370000000001,
+       1248.848
+      ],
+      [
+       116.607,
+       1248.848
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 4,
+     "html": "<p>Empresa Municipal de Informática S/A<br/>\nRua Beatriz Larragoiti Lucas, nº 121 - 7ª e 8ª andares - CEP: 20211-903</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      1196.228,
+      687.2370000000001,
+      1248.848
+     ]
+    },
+    {
+     "polygon": [
+      [
+       461.466,
+       1262.8799999999999
+      ],
+      [
+       898.122,
+       1262.8799999999999
+      ],
+      [
+       898.122,
+       1319.008
+      ],
+      [
+       461.466,
+       1319.008
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 5,
+     "html": "<h3>DESPACHO DIRETOR-PRESIDENTE<br/>EXPEDIENTE DE 08/10/2026</h3>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      461.466,
+      1262.8799999999999,
+      898.122,
+      1319.008
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       1315.5
+      ],
+      [
+       1245.462,
+       1315.5
+      ],
+      [
+       1245.462,
+       1434.772
+      ],
+      [
+       116.607,
+       1434.772
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 6,
+     "html": "<p><b>IPL-PRO-2025/00215 - AUTORIZO</b> o 1º Termo de Aditivo ao Contrato nº 010/2025, em razão da incorporação societária da EMPRESA TELMEX DO BRASIL S/A pela empresa CLARO NXT TELECOMUNICAÇÕES S/A, CNPJ nº 66.970.229/0001-67, com fulco no BRASIL S/A pela empresa CLARO NXT TELECOMUNICAÇÕES S/A n° 6.404/1976 e art. 111, II, \"b\", do Regulamento de Licitações e Contratos da IPLANRIO.</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      1315.5,
+      1245.462,
+      1434.772
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       1455.82
+      ],
+      [
+       1245.462,
+       1455.82
+      ],
+      [
+       1245.462,
+       1820.652
+      ],
+      [
+       116.607,
+       1820.652
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 7,
+     "html": "<p><b>Processo IPL-PRO-2025/00215 - AUTORIZO</b> Cancelamento de Empenhos:<br/>\n<b>Objeto:</b> 2506400 - Contrato nº 010/2025<br/>\n<b>Objeto:</b> 1º Termo de Aditivo ao Contrato nº 010/2025, em razão da incorporação societária da TELMEX DO BRASIL S/A pela CLARO NXT TELECOMUNICAÇÕES S/A<br/>\n<b>Autorização:</b> Fica autorizada a anulação total das Notas de Empenho emitidas em favor da TELMEX DO BRASIL S/A: nº 2026NE000097, cujo saldo atual é de R$ 70.186,63 (setenta mil, cento e oitenta e seis reais e sessenta e três centavos)<br/>\nnº 2026NE000098, cujo saldo atual é de R$ 3.855.289,32 (três milhões, oitocentos e cinquenta e cinco mil, duzentos e oitenta e nove reais e trinta e dois centavos)<br/>\n<b>Fundamento:</b> Art. 72 da Lei nº 13.303/2016, c/c art. 227 da Lei nº 6.404/1976 e art. 111, II, \"b\", do Regulamento de Licitações e Contratos da IPLANRIO<br/>\n<b>Autorização:</b> Thiago Trabach da Cunha<br/>\n<b>Matrícula:</b> 2.623.534-7</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      1455.82,
+      1245.462,
+      1820.652
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       1841.7
+      ],
+      [
+       1245.462,
+       1841.7
+      ],
+      [
+       1245.462,
+       2178.468
+      ],
+      [
+       116.607,
+       2178.468
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 8,
+     "html": "<p><b>Processo IPL-PRO-2025/00215 - AUTORIZO</b> o Empenhamento da Despesa<br/>\n<b>Aquisição:</b> 2506400 - Contrato nº 010/2025<br/>\n<b>Objeto:</b> 1º Termo de Aditivo ao Contrato nº 010/2025, em razão da incorporação societária da TELMEX DO BRASIL S/A pela CLARO NXT TELECOMUNICAÇÕES S/A<br/>\n<b>Autorização:</b> Fica autorizada a emissão de Notas de Empenhos em favor da CLARO NXT TELECOMUNICAÇÕES S/A, CNPJ nº 66.970.229/0001-67:<br/>\nno valor de R$ 70.186,63 (setenta mil, cento e oitenta e seis reais e sessenta e três centavos) e no valor R$ 3.855.289,32 (três milhões, oitocentos e cinquenta e cinco mil, duzentos e oitenta e nove reais e trinta e dois centavos).<br/>\n<b>Fundamento:</b> Art. 72 da Lei nº 13.303/2016, c/c art. 227 da Lei nº 6.404/1976 e art. 111, II, \"b\", do Regulamento de Licitações e Contratos da IPLANRIO<br/>\n<b>Autorização:</b> Thiago Trabach da Cunha<br/>\n<b>Matrícula:</b> 2.623.534-7</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      1841.7,
+      1245.462,
+      2178.468
+     ]
+    },
+    {
+     "polygon": [
+      [
+       129.012,
+       2238.104
+      ],
+      [
+       724.452,
+       2238.104
+      ],
+      [
+       724.452,
+       2287.216
+      ],
+      [
+       129.012,
+       2287.216
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "SectionHeader",
+     "raw_label": "Section-Header",
+     "reading_order": 9,
+     "html": "<h2>SECRETARIA DE FAZENDA</h2>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      129.012,
+      2238.104,
+      724.452,
+      2287.216
+     ]
+    },
+    {
+     "polygon": [
+      [
+       129.012,
+       2308.264
+      ],
+      [
+       635.136,
+       2308.264
+      ],
+      [
+       635.136,
+       2360.884
+      ],
+      [
+       129.012,
+       2360.884
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 10,
+     "html": "<p>Secretária: Andrea Riechert Senko<br/>\nRua Afonso Cavalcanti, 455 (anexo) - 5º andar - Tel.: 2976-3757</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      129.012,
+      2308.264,
+      635.136,
+      2360.884
+     ]
+    },
+    {
+     "polygon": [
+      [
+       349.82099999999997,
+       2406.4880000000003
+      ],
+      [
+       1009.7669999999999,
+       2406.4880000000003
+      ],
+      [
+       1009.7669999999999,
+       2550.316
+      ],
+      [
+       349.82099999999997,
+       2550.316
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 11,
+     "html": "<p>SUPERINTENDÉNCIA EXECUTIVA DO TESOURO MUNICIPAL<br/>\nGERêNCIA GERAL EXECUTIVA FINANCEIRA<br/>\nGERÊNCIA DE PROGRAMAÇÃO DE PAGAMENTO<br/>\nDESPACHO DO GERENTE<br/>\nLIQUIDAÇÕES PROGRAMADAS PARA O DIA: 09/10/2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      349.82099999999997,
+      2406.4880000000003,
+      1009.7669999999999,
+      2550.316
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       2571.364
+      ],
+      [
+       602.883,
+       2571.364
+      ],
+      [
+       602.883,
+       2680.112
+      ],
+      [
+       116.607,
+       2680.112
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 12,
+     "html": "<p>A.S.M. Emissão da NL - UG - Processo<br/>\nA.S.M. CONSTRUCOES LTDA<br/>\n25/09/2026 - 150042 - 005700.002139/2026-61<br/>\nAAFEU</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      2571.364,
+      602.883,
+      2680.112
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       2708.176
+      ],
+      [
+       602.883,
+       2708.176
+      ],
+      [
+       602.883,
+       2844.9880000000003
+      ],
+      [
+       116.607,
+       2844.9880000000003
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 13,
+     "html": "<p>AARTEM PRODUCOES LTDA<br/>\n05/10/2026 - 300001 - EIS-PRO-2024/06250<br/>\nABC FARMACEUTICO LTDA<br/>\n25/09/2026 - 180051 - 006900.014797/2026-11<br/>\nABMMERJ</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      2708.176,
+      602.883,
+      2844.9880000000003
+     ]
+    },
+    {
+     "polygon": [
+      [
+       116.607,
+       2873.0519999999997
+      ],
+      [
+       250.58100000000002,
+       2873.0519999999997
+      ],
+      [
+       250.58100000000002,
+       3030.912
+      ],
+      [
+       116.607,
+       3030.912
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 14,
+     "html": "<p>ACAM<br/>\nACASAERJ<br/>\nAFACERJ</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      116.607,
+      2873.0519999999997,
+      250.58100000000002,
+      3030.912
+     ]
+    },
+    {
+     "polygon": [
+      [
+       1275.234,
+       575.312
+      ],
+      [
+       1803.687,
+       575.312
+      ],
+      [
+       1803.687,
+       3037.928
+      ],
+      [
+       1275.234,
+       3037.928
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "Text",
+     "raw_label": "Text",
+     "reading_order": 15,
+     "html": "<p><b>AFP</b><br/>\n<b>AFRAMED PRODUTOS HOSPITALARES LTDA</b><br/>\n13/07/2026 - 180025 - 000900.057517/2026-74<br/>\n14/07/2026 - 180076 - 000900.067527/2026-95<br/>\n14/07/2026 - 180078 - 000900.064651/2026-21<br/>\n15/07/2026 - 180072 - 000900.065977/2026-76<br/>\n<b>AGENCIA 3 COMUNICAÇÃO INTEGRADA LTDA.</b><br/>\n18/09/2026 - 110001 - 01/00113/2026<br/>\n<b>AIR LIQUIDE BRASIL LTDA</b><br/>\n09/07/2026 - 180085 - 000900.065302/2026-27<br/>\n10/07/2026 - 180025 - 000900.064676/2026-25<br/>\n10/07/2026 - 180067 - 000900.065843/2026-55<br/>\n14/07/2026 - 180085 - 000900.062035/2026-36<br/>\n15/07/2026 - 180070 - 000900.064420/2026-18<br/>\n15/07/2026 - 180070 - 000900.064810/2026-98<br/>\n15/07/2026 - 180070 - 000900.064829/2026-90<br/>\n15/07/2026 - 180070 - 000900.064849/2026-13<br/>\n15/07/2026 - 180070 - 000900.064880/2026-46<br/>\n15/07/2026 - 180085 - 000900.057615/2026-10<br/>\n15/07/2026 - 180085 - 000900.057648/2026-51<br/>\n15/07/2026 - 180086 - 000900.060843/2026-58<br/>\n15/07/2026 - 180070 - 000900.064897/2026-71<br/>\n16/07/2026 - 180070 - 000900.064962/2026-91<br/>\n16/07/2026 - 180070 - 000900.065464/2026-65<br/>\n16/07/2026 - 180070 - 000900.065475/2026-45<br/>\n16/07/2026 - 180070 - 000900.065502/2026-80<br/>\n16/07/2026 - 180070 - 000900.065517/2026-48<br/>\n16/07/2026 - 180070 - 000900.065556/2026-45<br/>\n16/07/2026 - 180070 - 000900.065580/2026-84<br/>\n16/07/2026 - 180070 - 000900.065591/2026-31<br/>\n16/07/2026 - 180070 - 000900.065537/2026-45<br/>\n16/07/2026 - 180070 - 000900.065634/2026-36<br/>\n16/07/2026 - 180070 - 000900.065646/2026-36<br/>\n16/07/2026 - 180070 - 000900.065656/2026-71<br/>\n16/07/2026 - 180070 - 000900.066001/2026-23<br/>\n16/07/2026 - 180076 - 000900.062017/2026-16<br/>\n16/07/2026 - 180076 - 000900.062743/2026-77<br/>\n16/07/2026 - 180085 - 000900.056361/2026-12<br/>\n16/07/2026 - 180086 - 000900.057027/2026-37<br/>\n22/07/2026 - 180069 - 000900.055296/2026-08<br/>\n22/07/2026 - 180069 - 000900.059322/2026-69<br/>\n22/07/2026 - 180072 - 000900.070215/2026-91<br/>\n22/07/2026 - 180072 - 000900.070260/2026-46<br/>\n25/09/2026 - 180051 - 000900.014923/2026-29<br/>\n<b>ALFAMA INDUSTRIA E COMERCIO DE DESCARTAVEIS LTDA</b><br/>\n25/09/2026 - 180051 - 006900.014823/2026-01<br/>\n<b>ALINE F NASCIMENTO COMERCIO HOSPITALAR</b><br/>\n14/07/2026 - 180061 - 000900.062367/2026-11<br/>\n16/07/2026 - 180070 - 000900.063413/2026-07<br/>\n16/07/2026 - 180070 - 000900.064324/2026-89<br/>\n17/07/2026 - 180061 - 000900.062401/2026-57<br/>\n17/07/2026 - 180061 - 000900.062413/2026-81<br/>\n17/07/2026 - 180061 - 000900.062489/2026-11<br/>\n20/07/2026 - 180061 - 000900.062391/2026-50<br/>\n20/07/2026 - 180061 - 000900.064625/2026-01<br/>\n20/07/2026 - 180061 - 000900.064834/2026-34<br/>\n20/07/2026 - 180061 - 000900.064701/2026-14<br/>\n20/07/2026 - 180061 - 000900.065023/2026-63<br/>\n21/07/2026 - 180061 - 000900.064640/2026-41<br/>\n21/07/2026 - 180061 - 000900.064678/2026-14<br/>\n21/07/2026 - 180061 - 000900.064701/2026-71<br/>\n21/07/2026 - 180061 - 000900.064702/2026-38<br/>\n21/07/2026 - 180061 - 000900.064774/2026-62<br/>\n21/07/2026 - 180061 - 000900.064786/2026-97<br/>\n21/07/2026 - 180061 - 000900.064875/2026-33<br/>\n21/07/2026 - 180061 - 000900.064879/2026-11<br/>\n21/07/2026 - 180061 - 000900.064889/2026-70<br/>\n21/07/2026 - 180061 - 000900.064894/2026-60<br/>\n21/07/2026 - 180061 - 000900.064905/2026-10<br/>\n21/07/2026 - 180061 - 000900.064965/2026-24<br/>\n21/07/2026 - 180061 - 000900.064973/2026-71<br/>\n21/07/2026 - 180061 - 000900.064994/2026-51<br/>\n<b>ALTERNATIVA DISTRIBUIDORA HOSPITALAR LTDA</b><br/>\n14/07/2026 - 180064 - 000900.065966/2026-96<br/>\n15/07/2026 - 180078 - 000900.054566/2026-55<br/>\n<b>AMBIOMED - SEGURANCA, E MEDICINA MEDICINA LTDA</b><br/>\n06/10/2026 - 110052 - 000900.0078202 - 0001<br/>\n<b>ANDRADE BARROS LOGISTICA E SERVICOS LTDA</b><br/>\n25/09/2026 - 190001 - 004900.000349/2026-04</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      1275.234,
+      575.312,
+      1803.687,
+      3037.928
+     ]
+    },
+    {
+     "polygon": [
+      [
+       751.7429999999999,
+       3076.516
+      ],
+      [
+       1766.472,
+       3076.516
+      ],
+      [
+       1766.472,
+       3118.612
+      ],
+      [
+       751.7429999999999,
+       3118.612
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 16,
+     "html": "<p>Ano XL • Nº 142 • Rio de Janeiro 5 Sexta-feira, 09 de Outubro de 2026</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      751.7429999999999,
+      3076.516,
+      1766.472,
+      3118.612
+     ]
+    },
+    {
+     "polygon": [
+      [
+       81.873,
+       3139.66
+      ],
+      [
+       2091.4829999999997,
+       3139.66
+      ],
+      [
+       2091.4829999999997,
+       3178.248
+      ],
+      [
+       81.873,
+       3178.248
+      ]
+     ],
+     "confidence": 0.9801380089801229,
+     "label": "PageFooter",
+     "raw_label": "Page-Footer",
+     "reading_order": 17,
+     "html": "<p>Assinado Digitalmente por EMPRESA MUNICIPAL DE ARTES GRÁFICAS S/A - 68.697.333/0001-55 Data: Sexta-feira, 9 de Outubro de 2026 às 3:40:18 Código de Autenticação: 1b3e145a</p>",
+     "skipped": false,
+     "error": false,
+     "bbox": [
+      81.873,
+      3139.66,
+      2091.4829999999997,
+      3178.248
+     ]
+    }
+   ],
+   "image_bbox": [
+    0.0,
+    0.0,
+    2481.0,
+    3508.0
+   ],
+   "tamanho": [
+    2481,
+    3508
+   ],
+   "em_branco": false,
+   "mensagens": [
+    "WARNING: Inference error: Error code: 500 - {'error': {'code': 500, 'message': 'failed to process image', 'type': 'server_error'}}"
+   ],
+   "segundos": 334.2
+  }
+ }
+}

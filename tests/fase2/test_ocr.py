@@ -21,10 +21,12 @@ from surya.recognition.schema import BlockOCRResult, PageOCRResult
 from surya.settings import settings
 
 import pdf_extractor.fase2.ocr as ocr_module
-from pdf_extractor.modelos import BoundingBox, TipoFalha
+from pdf_extractor.fase2.cliente_surya import geracoes_por_pedido
+from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, TipoFalha
 from pdf_extractor.fase2.ocr import (
     RODADAS_DE_REGENERACAO,
     BlocoOCR,
+    ResultadoOCRPagina,
     _capar_rodadas_de_regeneracao,
     _pixels_para_pontos,
     configurar_ambiente_ocr,
@@ -271,9 +273,12 @@ def test_bloco_com_erro_vira_falha_erro_ferramenta() -> None:
 
     assert saida.blocos[0].conteudo is None
     [falha] = saida.falhas
+    assert saida.blocos[0].falha is falha  # a reconciliação a passa aos objetos sob o bloco (frente A4)
     assert falha.tipo is TipoFalha.ERRO_FERRAMENTA
     assert falha.pagina == 7
-    assert falha.tentativas == RODADAS_DE_REGENERACAO
+    # Erro só nasce no modo bloco, no teto das repetições do cliente: as 4
+    # gerações do pedido do bloco, não as rodadas de página (frente E).
+    assert falha.tentativas == geracoes_por_pedido() == 4
 
 
 def test_bloco_em_loop_vira_falha_loop_e_conteudo_nao_e_propagado() -> None:
@@ -287,8 +292,220 @@ def test_bloco_em_loop_vira_falha_loop_e_conteudo_nao_e_propagado() -> None:
 
     assert saida.blocos[0].conteudo is None, "lixo em loop não pode virar conteúdo válido"
     [falha] = saida.falhas
+    assert saida.blocos[0].falha is falha
     assert falha.tipo is TipoFalha.LOOP
     assert falha.pagina == 3
+    # Pode vir do resultado de página inteira, cujas gerações não são
+    # observáveis; a mensagem não afirma regeneração nem fallback (frente E).
+    assert falha.tentativas is None
+    assert falha.mensagem == "HTML do bloco 'Text' em loop de repetição"
+
+
+# --- detector de loop sobre o texto sem tags (frente A4 da reabertura) -----------
+
+
+def _tabela_com_linhas(linhas: list[list[str]]) -> str:
+    """Tabela como o OCR real a escreve: uma tag por linha (HTML real do
+    cronograma da p.47 do manual, `docs/validacao/ocr_real/manual.json`)."""
+    corpo = "".join("<tr>\n" + "".join(f"<td>{c}</td>\n" for c in linha) + "</tr>\n" for linha in linhas)
+    return f"<table border=\"1\">\n<tbody>\n{corpo}</tbody>\n</table>"
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        pytest.param("<p>" + "17" * 300 + "</p>", id="loop-fechado-por-tag"),
+        pytest.param("<ul>\n" + "<li>Fiscal do contrato</li>\n" * 40 + "</ul>", id="item-de-lista-repetido"),
+        pytest.param(_tabela_com_linhas([["a", "b"]] + [["1", "2"]] * 30), id="linha-de-tabela-repetida"),
+    ],
+)
+def test_loop_fechado_por_tag_vira_loop_pelo_texto_sem_tags(html: str) -> None:
+    """O fim do HTML é a tag de fechamento, e o detector do Surya só olha o
+    fim: até a frente A4 esses blocos passavam como texto de OCR válido."""
+    predictor = FalsoRecognitionPredictor(
+        PageOCRResult(blocks=[bloco([10, 20, 110, 220], html=html)], image_bbox=[0, 0, 2550, 3300])
+    )
+
+    saida = ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=2, recognition_predictor=predictor)
+
+    assert saida.blocos[0].conteudo is None
+    [falha] = saida.falhas
+    assert saida.blocos[0].falha is falha
+    assert falha.tipo is TipoFalha.LOOP
+    assert falha.tentativas is None
+    assert falha.mensagem == "texto do bloco 'Text', sem as tags, em loop de repetição"
+
+
+def test_tags_vazias_repetidas_so_o_html_pega() -> None:
+    """Sem as tags não sobra nada; por isso o detector sobre o HTML continua."""
+    predictor = FalsoRecognitionPredictor(
+        PageOCRResult(
+            blocks=[bloco([10, 20, 110, 220], label="Table", html="<table><tr>" + "<td></td>" * 60)],
+            image_bbox=[0, 0, 2550, 3300],
+        )
+    )
+
+    saida = ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=2, recognition_predictor=predictor)
+
+    [falha] = saida.falhas
+    assert falha.mensagem == "HTML do bloco 'Table' em loop de repetição"
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        pytest.param("<p>Assinatura: " + "_" * 20 + "</p>", id="linha-de-assinatura"),
+        pytest.param("<p>1. APRESENTAÇÃO " + "." * 60 + "</p>", id="pontilhado-no-fim"),
+        pytest.param("<p>1. APRESENTAÇÃO " + "." * 60 + " 4</p>", id="pontilhado-e-numero"),
+        pytest.param(
+            _tabela_com_linhas([["(Nome do responsável)", f"{n}.(descrever tarefas)"] + ["X"] * 12 for n in range(1, 11)]),
+            id="cronograma-com-X-nos-doze-meses",
+        ),
+        pytest.param(_tabela_com_linhas([["Mês"] + ["X"] * 16]), id="dezesseis-X-numa-linha"),
+        # As entidades são resolvidas antes do teste: `&nbsp;` é espaço e sai
+        # na junção; sem resolver, vinte "&nbsp;" no fim seriam loop
+        # (mutante sobrevivente da revisão da frente A4).
+        pytest.param("<p>Assinatura do fiscal" + "&nbsp;" * 20 + "</p>", id="espacos-por-entidade"),
+    ],
+)
+def test_conteudo_com_repeticao_no_fim_nao_e_loop(html: str) -> None:
+    """Falsos positivos medidos com a variante literal (texto sem tags) e
+    eliminados pela junção sem espaço e pela guarda do fim (decisão do
+    usuário, 2026-11-16; `docs/validacao/fase2-reabertura-A4-propagacao.md`):
+    o conteúdo segue, sem falha."""
+    predictor = FalsoRecognitionPredictor(
+        PageOCRResult(blocks=[bloco([10, 20, 110, 220], html=html)], image_bbox=[0, 0, 2550, 3300])
+    )
+
+    saida = ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=2, recognition_predictor=predictor)
+
+    assert saida.blocos[0].conteudo == html
+    assert saida.falhas == ()
+
+
+@pytest.mark.parametrize(
+    "html",
+    [
+        pytest.param(_tabela_com_linhas([["Mês"] + ["X"] * 24]), id="vinte-e-quatro-X-numa-linha"),
+        pytest.param(
+            _tabela_com_linhas([["(Nome do responsável)", "(descrever tarefas)"] + [""] * 12] * 10),
+            id="linhas-iguais-no-fim",
+        ),
+        pytest.param(_tabela_com_linhas([["Total"] + ["0,00"] * 8]), id="total-e-oito-zeros"),
+    ],
+)
+def test_falsos_positivos_declarados_do_detector(html: str) -> None:
+    """Limitação declarada, não comportamento desejado: dezessete ou mais
+    letras ou dígitos iguais no fim do bloco, e linhas idênticas no fim de
+    uma tabela, que só pela repetição não se distinguem de uma linha em
+    loop. Nenhum caso no corpus real (715 blocos, 2026-11-16)."""
+    predictor = FalsoRecognitionPredictor(
+        PageOCRResult(blocks=[bloco([10, 20, 110, 220], html=html)], image_bbox=[0, 0, 2550, 3300])
+    )
+
+    saida = ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=2, recognition_predictor=predictor)
+
+    [falha] = saida.falhas
+    assert falha.tipo is TipoFalha.LOOP
+
+
+# --- página sem bloco (frente A4 da reabertura) --------------------------------
+
+
+def _pagina_com_conteudo() -> Image.Image:
+    """Página branca com um retângulo preto: não está em branco pelo
+    critério do Surya (`is_blank_region`)."""
+    imagem = Image.new("RGB", (100, 100), "white")
+    imagem.paste((0, 0, 0), (10, 10, 40, 40))
+    return imagem
+
+
+def test_pagina_sem_bloco_que_nao_esta_em_branco_vira_falha_da_pagina() -> None:
+    """O que o Surya devolve com o servidor em erro persistente: zero blocos
+    e nenhum erro (achado da revisão da frente D)."""
+    predictor = FalsoRecognitionPredictor(PageOCRResult(blocks=[], image_bbox=[0, 0, 100, 100]))
+
+    saida = ocr_pagina(_pagina_com_conteudo(), numero_pagina=5, recognition_predictor=predictor, dpi=72)
+
+    assert saida.blocos == ()
+    falha = saida.falha_da_pagina
+    assert saida.falhas == (falha,)
+    assert falha.tipo is TipoFalha.ERRO_FERRAMENTA
+    assert falha.tentativas is None
+    assert falha.pagina == 5
+    assert falha.bbox == BoundingBox(0, 0, 100, 100)
+    assert falha.mensagem == "o OCR devolveu a página sem nenhum bloco, e ela não está em branco"
+
+
+@pytest.mark.parametrize("cor", ["white", "black"], ids=["branca", "cor-uniforme"])
+def test_pagina_em_branco_sem_bloco_nao_e_falha(cor: str) -> None:
+    predictor = FalsoRecognitionPredictor(PageOCRResult(blocks=[], image_bbox=[0, 0, 100, 100]))
+
+    saida = ocr_pagina(Image.new("RGB", (100, 100), cor), numero_pagina=5, recognition_predictor=predictor, dpi=72)
+
+    assert saida.falha_da_pagina is None
+    assert saida.falhas == ()
+
+
+def test_pagina_com_bloco_nao_tem_falha_de_pagina() -> None:
+    predictor = FalsoRecognitionPredictor(
+        PageOCRResult(blocks=[bloco([10, 10, 40, 40])], image_bbox=[0, 0, 100, 100])
+    )
+
+    saida = ocr_pagina(_pagina_com_conteudo(), numero_pagina=5, recognition_predictor=predictor, dpi=72)
+
+    assert saida.falha_da_pagina is None
+
+
+@pytest.mark.parametrize(
+    ("conteudo", "skipped"), [("<p>a</p>", False), (None, True)], ids=["com-conteudo", "pulado"]
+)
+def test_bloco_com_falha_nao_tem_conteudo_nem_e_pulado(conteudo, skipped) -> None:
+    """Com conteúdo, a reconciliação usaria o bloco na primeira passada e a
+    falha iria só para a lista (achado da revisão da frente A4)."""
+    falha = FalhaRegistrada(TipoFalha.ERRO_FERRAMENTA, 4, 0, BoundingBox(0, 0, 1, 1), "erro")
+    with pytest.raises(ValueError, match="bloco com falha não tem conteúdo nem é pulado"):
+        BlocoOCR(BoundingBox(0, 0, 1, 1), "Text", conteudo, skipped, falha=falha)
+
+
+def test_falha_de_pagina_so_existe_em_pagina_sem_bloco() -> None:
+    falha = FalhaRegistrada(TipoFalha.ERRO_FERRAMENTA, None, 0, BoundingBox(0, 0, 1, 1), "página")
+    with pytest.raises(ValueError, match="falha de página só existe em página sem bloco"):
+        ResultadoOCRPagina(
+            blocos=(BlocoOCR(BoundingBox(0, 0, 1, 1), "Text", "<p>a</p>", False),), falha_da_pagina=falha
+        )
+
+
+def test_falhas_da_pagina_sao_as_dos_blocos_e_a_da_pagina() -> None:
+    erro = FalhaRegistrada(TipoFalha.ERRO_FERRAMENTA, 4, 0, BoundingBox(0, 0, 1, 1), "erro")
+    loop = FalhaRegistrada(TipoFalha.LOOP, None, 0, BoundingBox(2, 2, 3, 3), "loop")
+    blocos = (
+        BlocoOCR(BoundingBox(0, 0, 1, 1), "Text", None, False, falha=erro),
+        BlocoOCR(BoundingBox(1, 1, 2, 2), "Text", "<p>a</p>", False),
+        BlocoOCR(BoundingBox(2, 2, 3, 3), "Text", None, False, falha=loop),
+    )
+
+    assert ResultadoOCRPagina(blocos=blocos).falhas == (erro, loop)
+    pagina = FalhaRegistrada(TipoFalha.ERRO_FERRAMENTA, None, 0, BoundingBox(0, 0, 9, 9), "página")
+    assert ResultadoOCRPagina(blocos=(), falha_da_pagina=pagina).falhas == (pagina,)
+
+
+def test_configurar_ambiente_verifica_o_cliente_do_surya(monkeypatch) -> None:
+    """A contagem de tentativas depende do cliente do Surya; uma versão que
+    mudou é recusada na configuração, antes de qualquer efeito — nem o
+    `settings` nem `_REGEN_ROUNDS` mudam."""
+
+    def cliente_mudou() -> None:
+        raise RuntimeError("cliente do Surya mudou")
+
+    rodadas_antes = _surya_recognition_module._REGEN_ROUNDS
+    regen_antes = settings.SURYA_FULLPAGE_REGEN
+    monkeypatch.setattr(ocr_module, "verificar_cliente_surya", cliente_mudou)
+    with pytest.raises(RuntimeError, match="cliente do Surya mudou"):
+        configurar_ambiente_ocr()
+    assert ocr_module._ambiente_configurado is False
+    assert _surya_recognition_module._REGEN_ROUNDS is rodadas_antes
+    assert settings.SURYA_FULLPAGE_REGEN == regen_antes
 
 
 def test_bbox_do_bloco_e_convertida_para_pontos() -> None:

@@ -48,10 +48,12 @@ def _falha_servidor_indisponivel(
 ) -> FalhaRegistrada:
     """Marca `objeto` como não processado por indisponibilidade de servidor
     (ver `TipoFalha.SERVIDOR_INDISPONIVEL`) — muta `objeto` em vista, mesmo
-    padrão já usado no ramo `NENHUMA` de `reconciliacao.py`."""
+    padrão já usado no ramo `NENHUMA` de `reconciliacao.py`. O servidor não
+    subiu, então nenhuma geração foi pedida: `tentativas=None` (frente E,
+    2026-11-13; até ali gravava 1)."""
     falha = FalhaRegistrada(
         tipo=TipoFalha.SERVIDOR_INDISPONIVEL,
-        tentativas=1,
+        tentativas=None,
         pagina=numero_pagina,
         bbox=objeto.bbox,
         mensagem=f"servidor de {proveniencia.value} inacessível",
@@ -61,18 +63,83 @@ def _falha_servidor_indisponivel(
     return falha
 
 
+MENSAGEM_GRADE_NAO_RECONSTRUIVEL = "grade de tabela não reconstruível a partir dos traços vetoriais"
+
+
+def reconstruir_ou_registrar_falha(roteado: ObjetoRoteado, numero_pagina: int) -> FalhaRegistrada | None:
+    """Reconstrói a grade de um objeto roteado a tabela; quando ela não sai,
+    registra a falha no próprio objeto em vez de deixá-lo sem estrutura e
+    sem aviso (frente C da reabertura da Fase 2, 2026-11-30).
+
+    Com grade: grava `estrutura_tabela` no objeto e devolve `None` — a
+    proveniência fica para a reconciliação, que preenche as células.
+    Sem grade (`reconstruir_tabela` devolve `None`: menos de duas fronteiras
+    numa direção — nenhum traço, ou fronteiras colapsadas numa só): grava
+    no objeto a proveniência `PARSER_TABELA`, que é a ferramenta que de
+    fato rodou, e uma `FalhaRegistrada(ERRO_FERRAMENTA)` com a bbox do
+    objeto, e a devolve. A falha entra na lista do documento pela
+    reconciliação, que lista toda falha que os objetos devolvidos trazem.
+    `tentativas=1`: o parser é geometria determinística e roda uma vez
+    (anatomia da frente E). Muta o objeto em vista, mesmo padrão de
+    `_falha_servidor_indisponivel`; chamada duas vezes no mesmo objeto,
+    troca a falha — nenhum chamador faz isso.
+
+    Num documento com texto nativo, o texto da região não vai para célula
+    nenhuma (não há célula) e sai como parágrafo depois do marcador: só a
+    estrutura se perdeu, e o marcador diz "conteúdo não extraído" ao lado
+    de texto que está lá. Aceito porque o caso só ocorre hoje com mapa
+    montado à mão (achado da revisão da frente C).
+
+    Por que existe: antes, o objeto chegava à Fase 3 sem estrutura, sem
+    conteúdo e sem falha — não é nó de leitura (`fase3.ordem_leitura.
+    e_no_de_leitura`) e sumia do Markdown em silêncio, ao contrário do que
+    as docstrings de `tabela.py` e `reconciliacao.py` afirmavam (DAN-0006,
+    achado vizinho 2; decisão do usuário em 2026-10-30). Pela rota normal o
+    caso não acontece: `forma_grade` e `reconstruir_tabela` usam o mesmo
+    `_calcular_grade` sobre os mesmos traços, e grade aceita tem ao menos
+    três fronteiras em cada direção, isto é, ao menos 2×2 — nenhuma das 38
+    tabelas do corpus sai sem estrutura, medidas com a Fase 1 sem modelo e
+    com a de produção (2026-11-30), e a revisão adversarial não achou, em
+    150 mil conjuntos de traços aleatórios e 60 mil grades perturbadas,
+    grade aceita que não se reconstruísse. Alcançável
+    pela rota `TipoObjeto.TABELA_NATIVA`, que a classificação manda ao
+    parser sem checar grade e que a Fase 1 nunca emite, mas que
+    `classificar_e_extrair` aceita num mapa montado à mão; e por qualquer
+    mudança futura que separe as duas contas (DAN-0004, tabela sem bordas).
+
+    Pública porque os scripts de validação que montam a Fase 2 sem o
+    orquestrador também a usam: a reconciliação recusa tabela sem estrutura
+    e sem falha (`ValueError`), e chamar `reconstruir_tabela` direto voltaria
+    a abrir o buraco.
+    """
+    if roteado.roteamento is not Roteamento.PARSER_TABELA:
+        raise ValueError(f"objeto não roteado a tabela (roteamento {roteado.roteamento.name})")
+    objeto = roteado.objeto
+    objeto.estrutura_tabela = reconstruir_tabela(roteado.retas, objeto.bbox)
+    if objeto.estrutura_tabela is not None:
+        return None
+    falha = FalhaRegistrada(
+        tipo=TipoFalha.ERRO_FERRAMENTA,
+        tentativas=1,
+        pagina=numero_pagina,
+        bbox=objeto.bbox,
+        mensagem=MENSAGEM_GRADE_NAO_RECONSTRUIVEL,
+    )
+    objeto.proveniencia = Proveniencia.PARSER_TABELA
+    objeto.falhas = [falha]
+    return falha
+
+
 def _classificar_e_reconstruir_tabelas(
     paginas: list[list[ObjetoGeometrico]], documento: fitz.Document
 ) -> list[list[ObjetoRoteado]]:
     roteados_por_pagina = []
-    for objetos, pagina in zip(paginas, documento):
+    for numero_pagina, (objetos, pagina) in enumerate(zip(paginas, documento)):
         caixas_vetoriais = [BoundingBox(*d["rect"]) for d in pagina.get_drawings()]
         roteados = classificar_pagina(objetos, caixas_vetoriais)
         for roteado in roteados:
             if roteado.roteamento is Roteamento.PARSER_TABELA:
-                roteado.objeto.estrutura_tabela = reconstruir_tabela(
-                    roteado.retas, roteado.objeto.bbox
-                )
+                reconstruir_ou_registrar_falha(roteado, numero_pagina)
         roteados_por_pagina.append(roteados)
     return roteados_por_pagina
 
@@ -129,7 +196,7 @@ def _executar_ocr(
             falha = _falha_servidor_indisponivel(roteado.objeto, Proveniencia.OCR, numero_pagina)
             todas_falhas.append(falha)
 
-        resultados_ocr.append(ResultadoOCRPagina(blocos=(), falhas=()))
+        resultados_ocr.append(ResultadoOCRPagina(blocos=()))
         roteados_filtrados.append(restantes)
         objetos_indisponiveis_por_pagina.append([r.objeto for r in pendentes])
 

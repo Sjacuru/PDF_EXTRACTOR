@@ -186,6 +186,7 @@ def test_objeto_com_descricao_valida_recebe_conteudo_html() -> None:
     assert obj.proveniencia is Proveniencia.VLM
     assert objetos_finais == [obj]
     assert falhas == []
+    assert obj.falhas == []
 
 
 def test_lista_vazia_nao_chama_backend() -> None:
@@ -221,6 +222,8 @@ def test_erro_do_backend_vira_falha_erro_ferramenta() -> None:
     [falha] = falhas
     assert falha.tipo is TipoFalha.ERRO_FERRAMENTA
     assert falha.pagina == 5
+    assert falha.tentativas == 4  # o cliente só devolve erro no teto: 1 + max_retries
+    assert obj.falhas == [falha]  # a Fase 3 emite o marcador a partir do objeto, não da lista
 
 
 def test_resposta_em_loop_vira_falha_loop_sem_propagar_conteudo() -> None:
@@ -232,6 +235,22 @@ def test_resposta_em_loop_vira_falha_loop_sem_propagar_conteudo() -> None:
     assert obj.conteudo is None
     [falha] = falhas
     assert falha.tipo is TipoFalha.LOOP
+    assert falha.tentativas == 4  # loop também para o cliente: saiu no teto
+    assert obj.falhas == [falha]
+
+
+def test_loop_que_o_cliente_nao_ve_fica_sem_numero_de_tentativas() -> None:
+    """O detector do VLM testa a resposta sem os espaços das pontas; o do
+    cliente, a resposta crua. Vinte "a" e uma quebra de linha são loop só
+    para o VLM — o cliente não repetiu, e gravar 4 seria falso (frente E)."""
+    obj = objeto_imagem()
+    backend = FalsoBackend([saida("a" * 20 + "\n")])
+
+    _, falhas = descrever_pagina(Image.new("RGB", (100, 100)), [obj], backend, numero_pagina=1)
+
+    [falha] = falhas
+    assert falha.tipo is TipoFalha.LOOP
+    assert falha.tentativas is None
 
 
 def test_resposta_vazia_vira_falha_vazio() -> None:
@@ -243,6 +262,50 @@ def test_resposta_vazia_vira_falha_vazio() -> None:
     assert obj.conteudo is None
     [falha] = falhas
     assert falha.tipo is TipoFalha.VAZIO
+    assert falha.tentativas is None  # três espaços não são loop para o cliente, que não os repetiu
+    assert obj.falhas == [falha]
+
+
+def test_resposta_so_de_quebras_de_linha_e_vazia_com_numero_exato() -> None:
+    """Vazia para nós (nada depois do strip), loop para o cliente, que a
+    repetiu até o teto: o número é exato (achado da revisão da frente E)."""
+    obj = objeto_imagem()
+    backend = FalsoBackend([saida("\n" * 20)])
+
+    _, falhas = descrever_pagina(Image.new("RGB", (100, 100)), [obj], backend, numero_pagina=1)
+
+    [falha] = falhas
+    assert falha.tipo is TipoFalha.VAZIO
+    assert falha.tentativas == 4
+
+
+@pytest.mark.parametrize("resposta", ["<br>", "&nbsp;", "<p> </p>", "<b></b>\n"])
+def test_resposta_so_de_tag_ou_entidade_e_vazia(resposta: str) -> None:
+    """Decisão do usuário (2026-11-04): o que não tem palavra fora de tag e de
+    entidade é resposta vazia, não conteúdo — senão chegaria à Fase 3 como
+    descrição que não produz Markdown."""
+    obj = objeto_imagem()
+    backend = FalsoBackend([saida(resposta)])
+
+    _, falhas = descrever_pagina(Image.new("RGB", (100, 100)), [obj], backend, numero_pagina=1)
+
+    assert obj.conteudo is None
+    [falha] = falhas
+    assert falha.tipo is TipoFalha.VAZIO
+    assert obj.falhas == [falha]
+
+
+def test_texto_do_vlm_e_gravado_como_texto_nao_como_html() -> None:
+    """A resposta do modelo é texto: `<`, `>` e `&` viram entidades, para um
+    "a<b" não ser lido como tag e perder palavras na serialização (mesma
+    família do DAN-0006). Decisão do usuário, 2026-11-04."""
+    obj = objeto_imagem()
+    backend = FalsoBackend([saida("Gráfico com a<b e c>d, P&B")])
+
+    descrever_pagina(Image.new("RGB", (100, 100)), [obj], backend, numero_pagina=1)
+
+    assert obj.conteudo == "<p>Gráfico com a&lt;b e c&gt;d, P&amp;B</p>"
+    assert obj.falhas == []
 
 
 def test_multiplas_imagens_distantes_mantem_correspondencia_por_ordem() -> None:
@@ -269,6 +332,23 @@ def test_batch_usa_prompt_e_max_tokens_configurados() -> None:
     [item] = batch
     assert item.prompt == PROMPT_DESCRICAO
     assert item.max_tokens == MAX_TOKENS_DESCRICAO
+
+
+def test_configurar_ambiente_verifica_o_cliente_do_surya(monkeypatch) -> None:
+    """A contagem de tentativas depende do cliente do Surya; uma versão que
+    mudou é recusada na configuração, antes de qualquer efeito — nenhum
+    servidor de pé é derrubado."""
+
+    def cliente_mudou() -> None:
+        raise RuntimeError("cliente do Surya mudou")
+
+    derrubados = []
+    monkeypatch.setattr(descricao_module, "verificar_cliente_surya", cliente_mudou)
+    monkeypatch.setattr(descricao_module, "_parar_servidor_llamacpp_existente", lambda: derrubados.append(True))
+    with pytest.raises(RuntimeError, match="cliente do Surya mudou"):
+        configurar_ambiente_descricao()
+    assert descricao_module._ambiente_configurado is False
+    assert derrubados == []
 
 
 def test_descrever_pagina_configura_o_ambiente_automaticamente() -> None:

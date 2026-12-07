@@ -11,7 +11,9 @@ import pytest
 from pdf_extractor.modelos import (
     BoundingBox,
     ConflitoRegistrado,
+    LinhaNativa,
     ObjetoGeometrico,
+    PalavraNativa,
     Origem,
     TipoObjeto,
 )
@@ -91,3 +93,49 @@ def test_conflito_pode_ser_anexado_apos_criacao_do_objeto() -> None:
     objeto.conflitos.append(conflito)
 
     assert objeto.conflitos == [conflito]
+
+
+# --- linhas e palavras do texto nativo (frente A2 da reabertura da Fase 2) ---------------
+
+
+def _linha(*textos: str) -> LinhaNativa:
+    palavras = tuple(PalavraNativa(BoundingBox(10 * i, 0, 10 * i + 8, 10), texto) for i, texto in enumerate(textos))
+    return LinhaNativa(BoundingBox(0, 0, 10 * len(textos), 10), " ".join(textos), palavras)
+
+
+@pytest.mark.parametrize("texto", ["", "duas palavras", " "])
+def test_palavra_nativa_recusa_vazio_e_espaco(texto: str) -> None:
+    with pytest.raises(ValueError, match="PalavraNativa"):
+        PalavraNativa(BoundingBox(0, 0, 1, 1), texto)
+
+
+def test_linha_nativa_exige_palavras_que_reconstituem_o_texto() -> None:
+    assert _linha("Item", "1").texto == "Item 1"
+    with pytest.raises(ValueError, match="reconstituir o texto"):
+        LinhaNativa(BoundingBox(0, 0, 10, 10), "Item 1", (PalavraNativa(BoundingBox(0, 0, 5, 10), "Item"),))
+
+
+def test_linhas_de_texto_nativo_reconstituem_o_conteudo() -> None:
+    objeto = ObjetoGeometrico(
+        bbox=BoundingBox(0, 0, 30, 20), tipo_preliminar=TipoObjeto.TEXTO_CORRIDO, origem=Origem.NATIVO,
+        conteudo="Item 1 Observação", linhas=(_linha("Item", "1"), _linha("Observação")),
+    )
+    assert len(objeto.linhas) == 2
+    with pytest.raises(ValueError, match="reconstituir o conteúdo"):
+        ObjetoGeometrico(
+            bbox=BoundingBox(0, 0, 30, 20), tipo_preliminar=TipoObjeto.TEXTO_CORRIDO, origem=Origem.NATIVO,
+            conteudo="Item 1", linhas=(_linha("Item", "1"), _linha("Observação")),
+        )
+
+
+def test_linhas_so_em_texto_corrido() -> None:
+    with pytest.raises(ValueError, match="linhas só é aplicável a texto corrido"):
+        ObjetoGeometrico(
+            bbox=BoundingBox(0, 0, 30, 20), tipo_preliminar=TipoObjeto.VETOR_GRAFICO, origem=Origem.NATIVO,
+            linhas=(_linha("x"),),
+        )
+
+
+def test_linhas_vazias_por_padrao() -> None:
+    objeto = ObjetoGeometrico(bbox=BoundingBox(0, 0, 1, 1), tipo_preliminar=TipoObjeto.TEXTO_CORRIDO, origem=Origem.VISUAL)
+    assert objeto.linhas == ()

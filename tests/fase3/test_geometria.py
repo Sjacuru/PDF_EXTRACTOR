@@ -11,6 +11,7 @@ from pdf_extractor.fase3.geometria import (
     PISO_RUIDO_EXTRACAO,
     mesma_coordenada,
     mesma_posicao_entre_paginas,
+    sobrepoe_na_horizontal,
 )
 from pdf_extractor.modelos import BoundingBox
 
@@ -52,3 +53,19 @@ def test_deslocamento_horizontal_sem_ancora_comum_nao_e_a_mesma_posicao() -> Non
     """Mesma largura, deslocada 5pt: nem x0, nem x1, nem centro batem."""
     a = BoundingBox(50.0, 20.0, 300.0, 32.0)
     assert not mesma_posicao_entre_paginas(a, BoundingBox(55.0, 20.0, 305.0, 32.0))
+
+
+def test_sobrepoe_na_horizontal_exige_sobreposicao_alem_do_piso() -> None:
+    a = BoundingBox(0.0, 0.0, 100.0, 10.0)
+    assert sobrepoe_na_horizontal(a, BoundingBox(50.0, 20.0, 150.0, 30.0))
+    assert sobrepoe_na_horizontal(a, BoundingBox(100.0 - 2 * PISO_RUIDO_EXTRACAO, 20.0, 150.0, 30.0))
+    # Encostar, ou entrar só o piso de ruído, não é sobrepor.
+    assert not sobrepoe_na_horizontal(a, BoundingBox(100.0, 20.0, 150.0, 30.0))
+    assert not sobrepoe_na_horizontal(a, BoundingBox(100.0 - PISO_RUIDO_EXTRACAO, 20.0, 150.0, 30.0))
+    assert not sobrepoe_na_horizontal(a, BoundingBox(120.0, 0.0, 150.0, 10.0))
+
+
+def test_sobrepoe_na_horizontal_e_simetrica_e_ignora_a_vertical() -> None:
+    a = BoundingBox(0.0, 0.0, 100.0, 10.0)
+    b = BoundingBox(50.0, 500.0, 150.0, 510.0)
+    assert sobrepoe_na_horizontal(a, b) and sobrepoe_na_horizontal(b, a)

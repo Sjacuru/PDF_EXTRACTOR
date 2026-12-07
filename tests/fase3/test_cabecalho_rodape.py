@@ -244,3 +244,13 @@ def test_corpo_preserva_os_demais_objetos_na_ordem_e_nao_altera_a_entrada() -> N
     assert paginas_corpo == [[corpo_a1, corpo_a2], [corpo_b]]
     assert paginas_corpo[0][0] is corpo_a1
     assert paginas == copia_da_entrada
+
+
+def test_tokens_sem_tags_resolve_entidades() -> None:
+    """`&nbsp;` não é palavra e `&amp;` compara como `&` — a mesma normalização
+    serve ao item 6 (cabeçalho repetido) e aos itens 7 e 9 (há texto?)."""
+    from pdf_extractor.fase3.cabecalho_rodape import tokens_sem_tags
+
+    assert tokens_sem_tags("<p>&nbsp;</p>") == []
+    assert tokens_sem_tags("<p>P&amp;D <b>e</b> C&amp;A</p>") == ["P&D", "e", "C&A"]
+    assert detectar_cabecalhos_rodapes([[texto("&nbsp;", TOPO)], [texto("&nbsp;", TOPO)]])[0] == []

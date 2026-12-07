@@ -12,17 +12,78 @@ from __future__ import annotations
 import fitz
 
 from pdf_extractor.fase1.geometria import agrupar_por_conectividade, uniao_bbox
-from pdf_extractor.modelos import BoundingBox, ObjetoGeometrico, Origem, TipoObjeto
+from pdf_extractor.modelos import (
+    BoundingBox,
+    LinhaNativa,
+    ObjetoGeometrico,
+    Origem,
+    PalavraNativa,
+    TipoObjeto,
+)
+
+
+def _palavra_nativa(caracteres: list[dict]) -> PalavraNativa:
+    return PalavraNativa(
+        bbox=BoundingBox(
+            min(caractere["bbox"][0] for caractere in caracteres),
+            min(caractere["bbox"][1] for caractere in caracteres),
+            max(caractere["bbox"][2] for caractere in caracteres),
+            max(caractere["bbox"][3] for caractere in caracteres),
+        ),
+        texto="".join(caractere["c"] for caractere in caracteres),
+    )
+
+
+def _linha_nativa(linha: dict) -> LinhaNativa | None:
+    """A linha do `rawdict` com texto, ou `None` se ela é só de espaço.
+
+    Palavra é a sequência de caracteres entre espaços (o mesmo critério de
+    `str.split`), com a caixa da união das caixas dos caracteres — sem
+    segunda chamada ao PyMuPDF nem casamento por geometria."""
+    caracteres = [caractere for span in linha["spans"] for caractere in span["chars"]]
+    texto = "".join(caractere["c"] for caractere in caracteres)
+    if not texto.strip():
+        return None
+    palavras: list[PalavraNativa] = []
+    atual: list[dict] = []
+    for caractere in caracteres:
+        if caractere["c"].isspace():
+            if atual:
+                palavras.append(_palavra_nativa(atual))
+                atual = []
+        else:
+            atual.append(caractere)
+    if atual:
+        palavras.append(_palavra_nativa(atual))
+    return LinhaNativa(bbox=BoundingBox(*linha["bbox"]), texto=texto, palavras=tuple(palavras))
 
 
 def _extrair_blocos_de_texto(pagina: fitz.Page) -> list[ObjetoGeometrico]:
-    """Extrai blocos de texto nativo da página.
+    """Extrai blocos de texto nativo da página, com as linhas e as palavras.
 
-    Usa `page.get_text("dict")` (PyMuPDF) e mantém só blocos type==0
-    (texto; type==1 é imagem, tratada separadamente). Spans dentro de uma
-    mesma linha são concatenados diretamente (o espaçamento real já está
-    no texto de cada span); linhas diferentes são unidas com espaço, para
-    não colar a última palavra de uma linha com a primeira da próxima.
+    Usa `page.get_text("rawdict")` (PyMuPDF) e mantém só blocos type==0
+    (texto; type==1 é imagem, tratada separadamente). O texto de cada linha
+    é a concatenação dos caracteres dos seus spans (o espaçamento real já
+    está neles); linhas diferentes são unidas com espaço, para não colar a
+    última palavra de uma linha com a primeira da próxima. Linha só de
+    espaço fica de fora — o PyMuPDF dá uma por célula vazia atravessada
+    (645 no manual) e ela não tem palavra a repartir; muda o conteúdo de 12
+    dos 623 textos do manual. O espaço duplo que 354 deles têm vem do
+    espaço no fim de uma linha somado ao espaço de junção, e fica.
+
+    Cada objeto leva também `linhas`: a caixa e o texto de cada linha, e
+    as palavras dela com a caixa de cada uma (união das caixas dos
+    caracteres). A reconciliação da Fase 2 usa isso para repartir entre as
+    células de uma tabela o texto que o PyMuPDF funde num bloco só (frente
+    A2 da reabertura da Fase 2, 2026-11-30). `rawdict`, e não o `dict`
+    com uma segunda chamada `get_text("words")` casada às linhas por
+    geometria, como a anatomia previa: as palavras saem dos caracteres da
+    própria linha, sem casamento a errar — medido igual nas duas formas em
+    todo o corpus (3.027 linhas, 14.924 palavras, o mesmo texto e as mesmas
+    caixas de linha e de bloco que o `dict` dá), e a chamada sai mais
+    rápida (0,9 s contra 1,1 s de `dict` mais `words` no manual inteiro).
+    Palavra é separada por `str.isspace`, o critério de `str.split`: o
+    espaço não separável (U+00A0) separa, como no `split`.
 
     O dicionário traz também tamanho e nome da fonte de cada span, e eles
     são deliberadamente ignorados: hierarquia de título em texto nativo
@@ -37,14 +98,16 @@ def _extrair_blocos_de_texto(pagina: fitz.Page) -> list[ObjetoGeometrico]:
     de detectar ou desfazer essa fusão.
     """
     objetos = []
-    for bloco in pagina.get_text("dict")["blocks"]:
+    for bloco in pagina.get_text("rawdict")["blocks"]:
         if bloco["type"] != 0:
             continue
 
-        linhas_texto = [
-            "".join(span["text"] for span in linha["spans"]) for linha in bloco["lines"]
-        ]
-        texto = " ".join(linha for linha in linhas_texto if linha).strip()
+        linhas = tuple(
+            linha_nativa
+            for linha in bloco["lines"]
+            if (linha_nativa := _linha_nativa(linha)) is not None
+        )
+        texto = " ".join(linha.texto for linha in linhas).strip()
         if not texto:
             continue
 
@@ -54,6 +117,7 @@ def _extrair_blocos_de_texto(pagina: fitz.Page) -> list[ObjetoGeometrico]:
                 tipo_preliminar=TipoObjeto.TEXTO_CORRIDO,
                 origem=Origem.NATIVO,
                 conteudo=texto,
+                linhas=linhas,
             )
         )
     return objetos

@@ -9,7 +9,21 @@ duas limitações aceitas, que erram de forma visível.
 
 import pytest
 
-from pdf_extractor.fase2.alinhamento_texto import _chave, _palavras, bloco_le_o_texto, sobra_do_ocr
+from pdf_extractor.fase2.alinhamento_texto import (
+    _chave,
+    _palavras,
+    bloco_le_o_texto,
+    explica_alguma_palavra,
+    sobra_do_ocr,
+    tem_palavra,
+)
+
+# Bloco real do OCR de página inteira do PDF de 5 páginas, p.4
+# (`docs/validacao/fase2-pipeline-completo-5paginas.md`).
+CITACAO_REAL = (
+    "Os fiscais deverão ser cientificados formalmente, da indicação e das respectivas atribuições antes da "
+    "formalização do ato de designação. (§ 4º, art.17 do Decreto Rio nº 51.629/2022)."
+)
 
 
 @pytest.mark.parametrize(
@@ -78,6 +92,118 @@ def test_sobra_do_ocr(nativos: list[str], ocr: str, sobra: str) -> None:
     assert sobra_do_ocr(nativos, ocr) == sobra
 
 
+@pytest.mark.parametrize(
+    ("nativos", "ocr", "sobra"),
+    [
+        # Regra 1: entre duas palavras novas, sempre.
+        pytest.param(["Texto nativo."], "Texto nativo. Tom & Jerry", "Tom & Jerry", id="1: entre duas palavras novas"),
+        pytest.param(["Conta:"], "Conta: 2 + 2 = 4", "2 + 2 = 4", id="1: vários símbolos entre palavras novas"),
+        pytest.param(
+            ["Texto nativo."],
+            "Texto nativo. Capítulo um * * * Capítulo dois",
+            "Capítulo um * * * Capítulo dois",
+            id="1: sequência de símbolos entre palavras novas",
+        ),
+        pytest.param(
+            ["Texto nativo."],
+            "Texto nativo. III - fiscalizar sua execução. ”",
+            "III - fiscalizar sua execução. ”",
+            id="1 e 2: hífen no meio e aspas no fim do bloco real do OCR",
+        ),
+        # Regra 2: na fronteira com o nativo e na ponta do bloco, pelo lado a
+        # que o sinal se prende.
+        pytest.param(
+            [CITACAO_REAL[: CITACAO_REAL.index(" (§")]],
+            CITACAO_REAL,
+            "(§ 4º, art.17 do Decreto Rio nº 51.629/2022).",
+            id="2: citação do bloco real do OCR depois da frase nativa",
+        ),
+        pytest.param(
+            ["Texto nativo."],
+            "Texto nativo. § 1º O contrato será rescindido.",
+            "§ 1º O contrato será rescindido.",
+            id="2: parágrafo que abre o texto novo depois do nativo",
+        ),
+        pytest.param(["Texto nativo."], "§ 2º Nova cláusula. Texto nativo.", "§ 2º Nova cláusula.", id="2: parágrafo que abre o bloco"),
+        pytest.param(["Texto nativo."], "Taxa de 50 % Texto nativo.", "Taxa de 50 %", id="2: porcentagem antes do nativo"),
+        pytest.param(["Texto nativo"], "Citação nova ” Texto nativo", "Citação nova ”", id="2: fechamento antes do nativo"),
+        pytest.param(["Texto nativo"], "Texto nativo “ Citação nova", "“ Citação nova", id="2: abertura depois do nativo"),
+        pytest.param(["Citação nativa."], "Citação nativa. ” Texto novo", "Texto novo", id="2: fechamento do nativo fica com ele"),
+        pytest.param(
+            ["Texto nativo."],
+            "verificar a regularidade [...] Texto nativo.",
+            "verificar a regularidade [...]",
+            id="2: elisão que abre e fecha, antes do nativo",
+        ),
+        pytest.param(
+            ["trabalhistas"],
+            "trabalhistas [...] com vista a assegurar",
+            "[...] com vista a assegurar",
+            id="2: elisão que abre e fecha, depois do nativo",
+        ),
+        pytest.param(
+            ["Art. 7º"],
+            "Art. 7º [...]: requisitos",
+            "[...]: requisitos",
+            id="2: colchete que abre a sobra (a serialização escapa a definição de link)",
+        ),
+        pytest.param(["Texto nativo anterior."], "Texto nativo anterior. Art. 7º [...]:", "Art. 7º [...]:", id="2: elisão com dois-pontos no fim do bloco"),
+        pytest.param(["Texto nativo"], "Citação nova ”. Texto nativo", "Citação nova ”.", id="2: fechamento com ponto antes do nativo"),
+        pytest.param(["Texto nativo"], "Texto nativo (nova cláusula ),", "(nova cláusula ),", id="2: parêntese com vírgula no fim do bloco"),
+        pytest.param(["Texto nativo"], "Citação nova [...]. Texto nativo", "Citação nova [...].", id="2: elisão com ponto antes do nativo"),
+        pytest.param(["Texto nativo."], "Texto nativo. ¶ 3 Novo parágrafo.", "¶ 3 Novo parágrafo.", id="2: sinal de parágrafo"),
+        pytest.param(["Texto nativo."], "Taxa de 3 ‰ Texto nativo.", "Taxa de 3 ‰", id="2: por mil"),
+        pytest.param(["Texto nativo"], "Texto nativo ... Frase nova", "Frase nova", id="3: reticências sozinhas não têm lado"),
+        # Regra 3: o resto fica fora na fronteira com o nativo.
+        pytest.param(
+            ["Economicidade"],
+            "Economicidade - é a característica de algo.",
+            "é a característica de algo.",
+            id="3: hífen depois do nativo não abre a sobra",
+        ),
+        pytest.param(["Plenário"], "Acórdão 2204/2010 - Plenário", "Acórdão 2204/2010", id="3: hífen antes do nativo"),
+        pytest.param(["Item nativo"], "Legenda nova • Item nativo", "Legenda nova", id="3: marcador do item nativo fica fora"),
+        pytest.param(["Texto nativo."], "• Item novo Texto nativo.", "Item novo", id="3: marcador na ponta do bloco fica fora"),
+        pytest.param(["nativo"], "novo1 • nativo • novo2", "novo1 novo2", id="3: marcadores em volta do nativo"),
+        pytest.param(["Item um", "Item dois"], "• Item um • Item dois", "", id="3: marcadores entre itens nativos"),
+        pytest.param(["Texto nativo."], "Texto nativo. ~~~~~ Legenda nova", "Legenda nova", id="3: til não abre a sobra"),
+        pytest.param(["Texto nativo."], "Texto nativo. > Citação nova", "Citação nova", id="3: sinal de maior não abre a sobra"),
+        pytest.param(["Texto nativo."], "Texto nativo. # Novo título", "Novo título", id="3: cerquilha não abre a sobra"),
+        pytest.param(["Tom & Jerry"], "Tom & Jerry", "", id="entre duas palavras explicadas fica fora"),
+        pytest.param(["Texto"], "• • •", "", id="bloco só de símbolos não deixa sobra"),
+        pytest.param(["Texto nativo"], "Texto nativo • • •", "", id="símbolos depois do nativo não deixam sobra"),
+        pytest.param(["Nº 5"], "° Nº 5", "", id="sinal de grau sozinho é símbolo, não palavra"),
+        pytest.param(
+            ["Termo"],
+            "Termo – definição nova",
+            "definição nova",
+            id="limitação silenciosa: travessão entre nativo e texto novo",
+        ),
+        pytest.param(
+            ["Texto nativo"],
+            'Texto nativo " Citação nova',
+            "Citação nova",
+            id="limitação silenciosa: aspas retas não dizem de que lado estão",
+        ),
+        pytest.param(
+            ["Tom Jerry"],
+            "Tom & Jerry",
+            "",
+            id="limitação silenciosa: símbolo que o nativo não tem entre palavras nativas",
+        ),
+    ],
+)
+def test_simbolo_isolado_na_sobra(nativos: list[str], ocr: str, sobra: str) -> None:
+    """As três regras do símbolo isolado (docstring do módulo; achado da
+    revisão da frente A3 da reabertura da Fase 2, regras aprovadas pelo
+    usuário em 2026-11-10). Até 2026-11-09 todo token sem caractere
+    alfanumérico era descartado, e "Tom & Jerry" de texto novo saía "Tom
+    Jerry"; a regra 1 sozinha perderia os casos da 2; "ao menos uma vizinha
+    nova" começava a sobra por "- ", "~~~~~" e ">" e trazia o marcador do
+    item nativo."""
+    assert sobra_do_ocr(nativos, ocr) == sobra
+
+
 def test_palavras_remove_html_e_entidades() -> None:
     assert _palavras("<p>Gest&atilde;o <b>e</b> fiscaliza&ccedil;&atilde;o</p>") == ["Gestão", "e", "fiscalização"]
 
@@ -124,7 +250,48 @@ def test_chave_tira_pontuacao_das_pontas_e_casefold(palavra: str, chave: str) ->
         pytest.param("<h2>Título da seção</h2>", "Título da seção Texto do parágrafo fundido.", False, id="bloco explica só parte do nativo"),
         pytest.param("<p>Texto do parágrafo inteiro, lido pelo OCR.</p>", "parágrafo", True, id="nativo menor que o bloco"),
         pytest.param("<p>Qualquer texto</p>", "•", False, id="nativo sem palavra não é lido"),
+        pytest.param("<p>Qualquer texto</p>", "°", False, id="sinal de grau sozinho é símbolo, não palavra"),
+        pytest.param("<p>Tom e Jerry</p>", "Tom & Jerry", True, id="símbolo do nativo não decide"),
+        pytest.param("<p>Tom e Jerry</p>", "Tom & Jerry & Spike", False, id="palavra nativa não lida decide"),
     ],
 )
 def test_bloco_le_o_texto(bloco: str, nativo: str, le: bool) -> None:
     assert bloco_le_o_texto(bloco, nativo) is le
+
+
+# --- frente A1 da reabertura da Fase 2 ------------------------------------------
+
+
+@pytest.mark.parametrize(
+    ("conteudo", "tem"),
+    [
+        pytest.param("<table><tr><td>Relação dos Produtos</td></tr></table>", True, id="tabela com texto"),
+        pytest.param("<table><tr><td></td><td>-</td></tr><tr><td>...</td><td>&nbsp;</td></tr></table>", False, id="tabela só de traço, reticência e espaço"),
+        pytest.param("<table><tr><td>5229</td></tr></table>", True, id="número é palavra"),
+        pytest.param("<p>&amp; § %</p>", False, id="só símbolos"),
+        pytest.param("", False, id="vazio"),
+    ],
+)
+def test_tem_palavra(conteudo: str, tem: bool) -> None:
+    assert tem_palavra(conteudo) is tem
+
+
+@pytest.mark.parametrize(
+    ("nativos", "ocr", "explica"),
+    [
+        pytest.param(["parágrafo vizinho sem relação"], "<h2>Título só do OCR</h2>", False, id="nativo vizinho que o bloco não lê"),
+        pytest.param(["Programa Valor"], "<table><tr><td>Programa</td><td>Valor</td></tr><tr><td>10.3001</td></tr></table>", True, id="lê parte"),
+        pytest.param(["Programa Valor"], "<table><tr><td>Programa</td><td>Valor</td></tr></table>", True, id="lê tudo"),
+        pytest.param(["- & §"], "<p>Texto novo - &amp; §</p>", False, id="símbolo em comum não conta"),
+        pytest.param([], "<p>Texto</p>", False, id="sem nativo"),
+        pytest.param(["Fiscalizacao"], "<p>Fiscalização do contrato</p>", True, id="palavra com erro de OCR ainda é explicada"),
+        pytest.param(
+            ["parágrafo vizinho"], "<table><tr><td>Programa</td></tr></table>", True,
+            id="limitação: par espúrio pela maioria dos caracteres",
+        ),
+    ],
+)
+def test_explica_alguma_palavra(nativos: list[str], ocr: str, explica: bool) -> None:
+    """Contado por palavra: os símbolos isolados entram ou não na sobra pelas
+    regras de vizinhança, e um símbolo em comum com o nativo não decide."""
+    assert explica_alguma_palavra(nativos, ocr) is explica

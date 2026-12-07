@@ -77,7 +77,7 @@ class BlocoRepetido:
             )
 
 
-@dataclass(frozen=True)
+@dataclass(frozen=True, eq=False)
 class ContinuidadeTabela:
     """Ligação entre dois trechos de uma mesma tabela em páginas consecutivas.
 
@@ -96,9 +96,17 @@ class ContinuidadeTabela:
     permitiria verificar na construção que os dois lados são tabelas.
 
     Uma tabela que atravessa três ou mais páginas é uma cadeia destas
-    ligações, par a par. Os invariantes são verificados na construção
+    ligações, par a par. Igualdade por identidade (`eq=False`), não por
+    campos: `ObjetoGeometrico` é mutável e igual campo a campo entre duas
+    tabelas iguais de páginas diferentes, então uma ligação só é a mesma
+    quando é o mesmo registro — e assim ela pode ir num `set` ou ser chave
+    de `dict`. Os invariantes são verificados na construção
     porque a serialização concatena linhas supondo que eles valem — em
-    especial o mesmo número de colunas, condição obrigatória da detecção.
+    especial o mesmo número de colunas, condição obrigatória da detecção, e
+    o corte do cabeçalho fora de qualquer célula mesclada da continuação
+    (o detector já recua o corte até a âncora; aqui a garantia vale também
+    para ligação montada à mão, senão a serialização descartaria metade de
+    uma célula e o `rowspan` restante deslocaria as linhas seguintes).
     """
 
     anterior: ObjetoGeometrico
@@ -106,6 +114,8 @@ class ContinuidadeTabela:
     linhas_cabecalho_repetidas: int
 
     def __post_init__(self) -> None:
+        if self.anterior is self.continuacao:
+            raise ValueError("ContinuidadeTabela exige dois trechos distintos (um trecho não continua a si mesmo)")
         tabela_anterior = self.anterior.estrutura_tabela
         tabela_continuacao = self.continuacao.estrutura_tabela
         if tabela_anterior is None or tabela_continuacao is None:
@@ -126,3 +136,10 @@ class ContinuidadeTabela:
                 f"(recebido {self.linhas_cabecalho_repetidas}, "
                 f"continuação tem {tabela_continuacao.n_linhas} linha(s))"
             )
+        for celula in tabela_continuacao.celulas:
+            if celula.linha < self.linhas_cabecalho_repetidas < celula.linha + celula.rowspan:
+                raise ValueError(
+                    "linhas_cabecalho_repetidas corta uma célula mesclada da continuação "
+                    f"(corte na linha {self.linhas_cabecalho_repetidas}, célula ocupa as linhas "
+                    f"{celula.linha} a {celula.linha + celula.rowspan - 1})"
+                )
