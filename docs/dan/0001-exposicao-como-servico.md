@@ -33,3 +33,15 @@
 
 - Módulo piloto de PDF funcionando adequadamente na máquina GPU (validado no perfil canônico) → abrir nova sessão grill-me dedicada à exposição como serviço.
 - Mudança na disponibilidade das máquinas (ex: máquina GPU passar a ficar ligada/acessível continuamente).
+
+## Histórico
+
+> Movido do `CLAUDE.md` em 2026-12-11, texto literal.
+
+### Diagnóstico de flipagem/rede na máquina canônica (2026-09-12) — decisão de adiar
+
+Investigação levantada a pedido do usuário sobre se checagem de rede interna/externa e troca automática de modelo remoto ("flipagem") já estavam implementadas no pipeline. Confirmado por leitura direta do código (`grep` em `src/`, não por memória): **nenhuma das duas existe em `src/pdf_extractor/`** — tudo que existe é tooling operacional em `scripts/maquina_canonica/`, acionado manualmente via SSH, nunca importado pelo pacote.
+
+**Achado que resolve a tensão, caso o assunto seja reaberto no futuro:** um daemon/wrapper na máquina canônica não contorna o DAN-0001 — só troca o protocolo (HTTP em vez de SSH), continua sendo comunicação entre máquinas como parte da execução normal se quem chama estiver em máquina diferente da canônica. **O caminho que dissolve a tensão de verdade é o pipeline rodar inteiro na própria máquina canônica** (exatamente o que o DAN-0001 já especifica) — nesse caso, "trocar qual ferramenta está ativa" vira gerência de processo local, mesma categoria do que `descricao.py`/`ocr.py` já fazem para o caminho CPU local, sem precisar de rede, SSH ou `paramiko` como dependência de runtime.
+
+**Decisão do usuário (2026-09-12):** não implementar nenhuma automação de flipagem/rede agora — terminar todas as fases de desenvolvimento primeiro, decidir onde o código roda em produção depois. `scripts/maquina_canonica/` continua existindo só como tooling de administração da máquina, não como parte do pipeline.
