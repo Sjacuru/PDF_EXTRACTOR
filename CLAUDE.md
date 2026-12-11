@@ -73,6 +73,7 @@ Mapa detalhado: `docs/mapa-do-repositorio.md`. A descrição de cada módulo tem
 | Decisão que passa nas três condições de ADR | ADR (`docs/adr/`) |
 | Termo de domínio | `CONTEXT.md` |
 | O que cada script mede | `scripts/README.md` |
+| Plano de execução e modelo de cada micro-passo | `docs/plano-de-execucao.md` |
 | Operação da máquina canônica | `scripts/maquina_canonica/README.md` |
 | Estado e próximo passo | este arquivo, sem narrativa |
 
@@ -82,6 +83,7 @@ Este arquivo não passa de 200 linhas. Ao fechar um item ou uma frente: o histó
 
 ## Regras de trabalho
 
+- Cada micro-passo começa pelo `docs/plano-de-execucao.md`: usar o modelo indicado ali (Fable para decisão estratégica, Opus para execução longa, Sonnet e Haiku conforme a tarefa) e seguir o controle de contexto; ao fechar o micro-passo, atualizar o estado ali.
 - Um item por vez, com aprovação: o desenho de cada arquivo é aprovado antes do código, e cada mudança termina com uma saída visível de ponta a ponta (Diretrizes, abaixo).
 - Placeholder, `TODO` e código incompleto são proibidos; também valor de enum que nenhum código emite (precedente: DAN-0005).
 - Revisão adversarial por um agente independente antes de fechar cada item ou frente; o que muda o desenho vai à decisão do usuário.

@@ -7,7 +7,7 @@ Histórico de desenho e implementação por fase: grill-me, anatomia, implementa
 | Fase 1 — Mapeamento Geométrico e Layout | [fase1.md](fase1.md) | concluída (8/8 itens) |
 | Fase 2 — Classificação e Seleção Dinâmica de Ferramentas | [fase2.md](fase2.md) | concluída (7/7 itens); reabertura antes do item 11 da Fase 3 concluída (8 frentes) |
 | Fase 3 — Reconstrução Espacial e Serialização Semântica | [fase3.md](fase3.md) | concluída (itens 0–11; 2026-12-10) |
-| Camada transversal de orquestração | — | pendente (próximo módulo) |
+| Camada transversal de orquestração | [orquestracao.md](orquestracao.md) | em andamento: levantamento feito (2026-12-11); grill-me a seguir |
 
 Os documentos de fase são grandes (o da Fase 2 e o da Fase 3 passam de 100 KB): procure o título citado com grep e leia só o trecho.
 
