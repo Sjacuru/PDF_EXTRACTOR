@@ -96,6 +96,18 @@ def _parar_servidor_llamacpp_existente() -> None:
     OCR do item 4). Best-effort: sentinela ausente, malformada, ou processo
     já morto são todos "nada a fazer" — nunca um erro que bloqueie a passada
     de descrição. Ver docstring do módulo para o porquê disto ser necessário.
+
+    O processo só é morto se a porta registrada na sentinela responde; senão
+    só a sentinela é apagada (revisão do item 11 da Fase 3, 2026-12-10). Com
+    `SURYA_INFERENCE_KEEP_ALIVE` a sentinela sobrevive ao processo que a
+    escreveu e até a um reinício da máquina, e o PID registrado pode ter
+    sido reaproveitado por outro processo — o Windows recicla PIDs, e
+    `os.kill` vira `TerminateProcess`. Porta que não responde é servidor que
+    já não existe; o próprio Surya testa a saúde antes de confiar numa
+    sentinela (`attach_or_spawn`). Sentinela sem porta também não mata
+    nada: o Surya sempre a grava. Fica de fora um servidor vivo e travado
+    que não aceita conexão: não é morto, e o Surya sobe outro numa porta
+    livre — um processo a mais, nunca um processo errado morto.
     """
     if not _SENTINELA_LLAMACPP.exists():
         return
@@ -105,21 +117,61 @@ def _parar_servidor_llamacpp_existente() -> None:
         porta = dados.get("port")
     except Exception:
         return
-    if pid:
+    if pid and porta and not _porta_esta_livre(settings.SURYA_INFERENCE_HOST, porta):
         try:
             os.kill(pid, 15)  # SIGTERM; no Windows o CPython mapeia para TerminateProcess
         except OSError:
             pass
         else:
-            if porta:
-                for _ in range(20):
-                    if _porta_esta_livre(settings.SURYA_INFERENCE_HOST, porta):
-                        break
-                    time.sleep(0.5)
+            for _ in range(20):
+                if _porta_esta_livre(settings.SURYA_INFERENCE_HOST, porta):
+                    break
+                time.sleep(0.5)
     try:
         _SENTINELA_LLAMACPP.unlink()
     except OSError:
         pass
+
+
+def parar_servidor_llamacpp_de_outro_modelo(modelo: str) -> None:
+    """Derruba o servidor `llamacpp` de pé cuja sentinela registra um modelo
+    diferente de `modelo`; o do mesmo modelo fica, para ser reaproveitado.
+
+    O lado do OCR do que `configurar_ambiente_descricao` faz no lado da
+    descrição (decisão do usuário, 2026-12-10, achado da revisão das
+    decisões do item 11 da Fase 3). As duas configurações ligam
+    `SURYA_INFERENCE_KEEP_ALIVE`, e o Surya então não registra a parada do
+    servidor na saída do processo (`attach_or_spawn`, em
+    `surya/inference/backends/spawn.py`): o servidor do VLM que a passada de
+    descrição de um documento subiu continua de pé depois do processo. No
+    processo seguinte, o OCR achava esse servidor pela sentinela, via que ele
+    serve outro modelo e recusava (`SpawnError`: "Stop it before
+    continuing") — todo objeto do OCR saía `SERVIDOR_INDISPONIVEL`, e "um
+    documento por processo" não funcionava. Parar só quando o modelo
+    registrado difere mantém o reaproveitamento do servidor de OCR que um
+    processo anterior, sem imagem a descrever, deixou de pé.
+
+    Best-effort, como `_parar_servidor_llamacpp_existente`: sentinela
+    ausente, malformada, ou sem o modelo registrado é "nada a fazer" — no
+    último caso o Surya ainda pergunta o modelo ao servidor e, se for outro,
+    recusa, e os objetos saem marcados; nunca um resultado errado em
+    silêncio. Com servidor externo (`SURYA_INFERENCE_URL`), o Surya não usa
+    a sentinela local, e nada é tocado — um servidor local de outro modelo
+    não atrapalha o OCR. O processo só é morto se a porta da sentinela
+    responde (ver `_parar_servidor_llamacpp_existente`). Validado com
+    sentinela, processo e servidor falsos; a validação com o servidor real
+    fica pendente.
+    """
+    if settings.SURYA_INFERENCE_URL:
+        return
+    if not _SENTINELA_LLAMACPP.exists():
+        return
+    try:
+        registrado = json.loads(_SENTINELA_LLAMACPP.read_text()).get("model")
+    except Exception:
+        return
+    if registrado and registrado != modelo:
+        _parar_servidor_llamacpp_existente()
 
 
 def configurar_ambiente_descricao() -> None:
@@ -132,8 +184,12 @@ def configurar_ambiente_descricao() -> None:
     `fase2.ocr.configurar_ambiente_ocr` — inclusive a mesma ressalva: isto
     assume que, dentro de um processo, a passada de descrição roda por
     inteiro (todas as imagens que precisam dela) antes de qualquer nova
-    passada de OCR ser necessária de novo. Orquestrar isso entre documentos
-    de um lote é responsabilidade do item 7, não deste módulo.
+    passada de OCR ser necessária de novo. O item 7 (orquestrador) não
+    orquestrou a volta entre documentos: depois desta troca, o OCR se
+    recusa a rodar no mesmo processo (`configurar_ambiente_ocr` levanta
+    `RuntimeError` com o `settings` apontado para `MODEL_CHECKPOINT_DESCRICAO`;
+    decisão do usuário, 2026-12-08), e voltar ao OCR é pendência da camada
+    de lote.
     """
     global _ambiente_configurado
     if _ambiente_configurado:

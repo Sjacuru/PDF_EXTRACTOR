@@ -12,7 +12,9 @@ isolamento abaixo).
 
 from __future__ import annotations
 
+import json
 import os
+import socket
 
 import pytest
 import surya.recognition as _surya_recognition_module
@@ -20,6 +22,7 @@ from PIL import Image
 from surya.recognition.schema import BlockOCRResult, PageOCRResult
 from surya.settings import settings
 
+import pdf_extractor.fase2.descricao as descricao_module
 import pdf_extractor.fase2.ocr as ocr_module
 from pdf_extractor.fase2.cliente_surya import geracoes_por_pedido
 from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, TipoFalha
@@ -68,11 +71,17 @@ def bloco(
 
 
 @pytest.fixture(autouse=True)
-def isolar_ambiente_surya():
+def isolar_ambiente_surya(tmp_path, monkeypatch):
     """Salva e restaura tudo que `configurar_ambiente_ocr` mexe: é estado
     global do pacote (singleton `settings` + constante de módulo
     `_REGEN_ROUNDS`), então um teste que o altera vazaria para os seguintes
-    sem isto — inclusive para testes de outros arquivos na mesma sessão."""
+    sem isto — inclusive para testes de outros arquivos na mesma sessão.
+
+    Também desvia a sentinela do llama.cpp para um arquivo temporário: a
+    configuração do OCR para o servidor de pé com outro modelo
+    (`descricao.parar_servidor_llamacpp_de_outro_modelo`, 2026-12-10), e sem
+    o desvio um teste leria a sentinela de verdade desta máquina."""
+    monkeypatch.setattr(descricao_module, "_SENTINELA_LLAMACPP", tmp_path / "llamacpp_server.json")
     campos = [
         "LLAMA_CPP_NGL",
         "LLAMA_CPP_NO_MMPROJ_OFFLOAD",
@@ -545,6 +554,171 @@ def test_ocr_pagina_configura_o_ambiente_automaticamente() -> None:
     ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=1, recognition_predictor=predictor)
 
     assert ocr_module._ambiente_configurado is True
+
+
+@pytest.mark.parametrize("ja_configurado", [False, True])
+def test_ocr_recusa_rodar_com_o_ambiente_da_descricao(monkeypatch, ja_configurado: bool) -> None:
+    """Depois da passada de descrição, o `settings` aponta para o modelo do
+    VLM (`configurar_ambiente_descricao`): o OCR recusa antes de chamar o
+    preditor e antes de qualquer efeito, também com o ambiente de OCR já
+    configurado, porque `ocr_pagina` reconfigura por página (decisão do
+    usuário, 2026-12-08, achado da revisão do item 11 da Fase 3)."""
+    from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO
+
+    monkeypatch.setattr(settings, "SURYA_MODEL_CHECKPOINT", MODEL_CHECKPOINT_DESCRICAO)
+    ocr_module._ambiente_configurado = ja_configurado
+    # Retrato de tudo que `configurar_ambiente_ocr` toca: uma guarda posta
+    # depois de algum efeito, só no caminho não configurado, sobrevivia a
+    # um teste que olhava dois campos (revisão das decisões de 2026-12-08).
+    campos = [
+        "LLAMA_CPP_NGL",
+        "LLAMA_CPP_NO_MMPROJ_OFFLOAD",
+        "LLAMA_CPP_EXTRA_ARGS",
+        "SURYA_INFERENCE_PARALLEL",
+        "SURYA_INFERENCE_BACKEND",
+        "SURYA_INFERENCE_KEEP_ALIVE",
+        "SURYA_FULLPAGE_REGEN",
+    ]
+    antes = {campo: getattr(settings, campo) for campo in campos}
+    rodadas_antes = _surya_recognition_module._REGEN_ROUNDS
+    predictor = FalsoRecognitionPredictor(PageOCRResult(blocks=[], image_bbox=[0, 0, 10, 10]))
+
+    with pytest.raises(RuntimeError, match="um documento por processo"):
+        ocr_pagina(Image.new("RGB", (10, 10)), numero_pagina=0, recognition_predictor=predictor)
+
+    assert predictor.chamadas == []
+    assert ocr_module._ambiente_configurado is ja_configurado
+    assert {campo: getattr(settings, campo) for campo in campos} == antes
+    assert _surya_recognition_module._REGEN_ROUNDS is rodadas_antes
+
+
+def _registrar_paradas(monkeypatch, servidor: socket.socket | None = None) -> list[int]:
+    """Troca `os.kill` por um registro: nenhum processo de verdade morre. Se
+    `servidor` vem, o "kill" o fecha, como o processo morto liberaria a porta."""
+    mortos: list[int] = []
+
+    def matar(pid: int, sinal: int) -> None:
+        mortos.append(pid)
+        if servidor is not None:
+            servidor.close()
+
+    monkeypatch.setattr(descricao_module.os, "kill", matar)
+    return mortos
+
+
+def _sentinela(conteudo: str) -> None:
+    descricao_module._SENTINELA_LLAMACPP.write_text(conteudo)
+
+
+@pytest.fixture
+def servidor_de_pe():
+    """Uma porta local que aceita conexão, no papel do servidor de pé."""
+    servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    servidor.bind(("127.0.0.1", 0))
+    servidor.listen()
+    yield servidor
+    servidor.close()
+
+
+def _porta_livre() -> int:
+    with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+        s.bind(("127.0.0.1", 0))
+        return s.getsockname()[1]
+
+
+def test_configuracao_para_o_servidor_de_outro_modelo(monkeypatch, servidor_de_pe) -> None:
+    """O processo novo depois de um documento com imagem descrita: o
+    servidor do VLM, de pé pelo `KEEP_ALIVE`, é parado, e a sentinela some,
+    para o Surya subir o de OCR em vez de recusar anexar (decisão do
+    usuário, 2026-12-10)."""
+    from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO
+
+    mortos = _registrar_paradas(monkeypatch, servidor_de_pe)
+    porta = servidor_de_pe.getsockname()[1]
+    _sentinela(json.dumps({"pid": 4242, "port": porta, "model": MODEL_CHECKPOINT_DESCRICAO}))
+
+    configurar_ambiente_ocr()
+
+    assert mortos == [4242]
+    assert not descricao_module._SENTINELA_LLAMACPP.exists()
+
+
+def test_sentinela_de_servidor_que_ja_nao_existe_e_apagada_sem_matar(monkeypatch) -> None:
+    """A sentinela sobrevive ao servidor (um reinício, uma queda) e o PID
+    dela pode ser de outro processo hoje — o Windows recicla PIDs. Porta que
+    não responde: só a sentinela é apagada, nada é morto (revisão do item 11
+    da Fase 3, 2026-12-10)."""
+    from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO
+
+    mortos = _registrar_paradas(monkeypatch)
+    _sentinela(json.dumps({"pid": 4242, "port": _porta_livre(), "model": MODEL_CHECKPOINT_DESCRICAO}))
+
+    configurar_ambiente_ocr()
+
+    assert mortos == []
+    assert not descricao_module._SENTINELA_LLAMACPP.exists()
+
+
+def test_com_servidor_externo_nada_e_tocado(monkeypatch, servidor_de_pe) -> None:
+    """Com `SURYA_INFERENCE_URL`, o Surya não usa a sentinela local: um
+    servidor local de outro modelo não atrapalha o OCR e fica."""
+    mortos = _registrar_paradas(monkeypatch, servidor_de_pe)
+    monkeypatch.setattr(settings, "SURYA_INFERENCE_URL", "http://192.0.2.1:8082/v1")
+    porta = servidor_de_pe.getsockname()[1]
+    _sentinela(json.dumps({"pid": 4242, "port": porta, "model": "outro-modelo"}))
+
+    configurar_ambiente_ocr()
+
+    assert mortos == []
+    assert descricao_module._SENTINELA_LLAMACPP.exists()
+
+
+def test_configuracao_mantem_o_servidor_do_mesmo_modelo(monkeypatch) -> None:
+    """O servidor de OCR que um processo anterior deixou de pé é
+    reaproveitado: nada é parado."""
+    mortos = _registrar_paradas(monkeypatch)
+    _sentinela(json.dumps({"pid": 4242, "model": settings.SURYA_MODEL_CHECKPOINT}))
+
+    configurar_ambiente_ocr()
+
+    assert mortos == []
+    assert descricao_module._SENTINELA_LLAMACPP.exists()
+
+
+@pytest.mark.parametrize(
+    "conteudo",
+    [
+        pytest.param("{ nao é json", id="malformada"),
+        pytest.param("[1, 2]", id="nao-e-objeto"),
+        pytest.param(json.dumps({"pid": 4242, "port": 12345}), id="sem-modelo"),
+    ],
+)
+def test_sentinela_sem_modelo_legivel_nao_para_nada(monkeypatch, conteudo: str) -> None:
+    """Best-effort: sem o modelo registrado, nada a fazer — o Surya ainda
+    pergunta o modelo ao servidor e recusa se for outro (marcador, não
+    resultado errado)."""
+    mortos = _registrar_paradas(monkeypatch)
+    _sentinela(conteudo)
+
+    configurar_ambiente_ocr()
+
+    assert mortos == []
+    assert descricao_module._SENTINELA_LLAMACPP.exists()
+
+
+def test_recusa_vem_antes_de_parar_servidor(monkeypatch) -> None:
+    """No mesmo processo, depois da descrição, a recusa vem antes de tudo: o
+    servidor do VLM, que este processo ainda usa, não é parado."""
+    from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO
+
+    mortos = _registrar_paradas(monkeypatch)
+    monkeypatch.setattr(settings, "SURYA_MODEL_CHECKPOINT", MODEL_CHECKPOINT_DESCRICAO)
+    _sentinela(json.dumps({"pid": 4242, "model": "outro-modelo"}))
+
+    with pytest.raises(RuntimeError, match="um documento por processo"):
+        configurar_ambiente_ocr()
+
+    assert mortos == []
 
 
 def test_blocoocr_e_imutavel() -> None:

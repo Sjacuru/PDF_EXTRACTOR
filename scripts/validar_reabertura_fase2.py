@@ -215,7 +215,7 @@ from pdf_extractor.modelos import (  # noqa: E402
     TipoObjeto,
 )
 from scripts.coletar_ocr_real import PDFS as PDFS_DA_COLETA  # noqa: E402
-from scripts.coletar_ocr_real import PreditorGravado, carregar_coleta  # noqa: E402
+from scripts.coletar_ocr_real import PreditorGravado, carregar_coleta, sem_servidor_local  # noqa: E402
 from scripts.validar_serializacao import _corpo_ordenado, _mostrar_tabela, serializar_pagina  # noqa: E402
 from pdf_extractor.fase3.serializacao import html_para_markdown, marcador_de_falha, serializar_falha  # noqa: E402
 from tests.fixtures.gerar_pdf_tabela_continuada import (  # noqa: E402
@@ -1546,6 +1546,7 @@ PARTES = {
 
 
 def main() -> None:
+    sem_servidor_local()
     pedidas = [p.upper() for p in sys.argv[1:]] or list(PARTES)
     for parte in pedidas:
         PARTES[parte]()

@@ -87,6 +87,22 @@ class PreditorGravado:
         return [self._pagina]
 
 
+def sem_servidor_local() -> None:
+    """Para as validações que rodam a Fase 2 sem servidor (o OCR gravado
+    aqui, ou um cliente roteirizado): aponta a sentinela do llama.cpp que a
+    Fase 2 lê para um arquivo que não existe. A configuração do OCR para o
+    servidor `llamacpp` de pé com outro modelo
+    (`fase2.descricao.parar_servidor_llamacpp_de_outro_modelo`, item 11 da
+    Fase 3, 2026-12-10), e uma validação sem servidor não deve parar um
+    servidor de verdade desta máquina. O resto da configuração roda como em
+    produção."""
+    import tempfile
+
+    import pdf_extractor.fase2.descricao as descricao
+
+    descricao._SENTINELA_LLAMACPP = Path(tempfile.gettempdir()) / "pdf_extractor_validacao_sem_servidor" / "llamacpp_server.json"
+
+
 class _GuardaMensagens(logging.Handler):
     def __init__(self) -> None:
         super().__init__(level=logging.DEBUG)

@@ -34,6 +34,7 @@ from surya.recognition import RecognitionPredictor
 from surya.settings import settings
 
 from pdf_extractor.fase2.cliente_surya import geracoes_por_pedido, verificar_cliente_surya
+from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO, parar_servidor_llamacpp_de_outro_modelo
 from pdf_extractor.modelos import BoundingBox, FalhaRegistrada, TipoFalha
 
 # DPI de OCR. A Fase 1 rasteriza a 150 DPI para *detectar* onde há texto;
@@ -92,6 +93,28 @@ def _capar_rodadas_de_regeneracao(total_de_rodadas: int) -> None:
     ]
 
 
+def verificar_ambiente_do_ocr() -> None:
+    """Levanta `RuntimeError` se o `settings` do Surya aponta para o modelo
+    de descrição de imagem — a passada de descrição já rodou neste processo,
+    e o OCR sairia errado (ver "Um documento por processo" em
+    `configurar_ambiente_ocr`). Sem efeito nenhum.
+
+    Pública porque os orquestradores a chamam antes do trabalho caro
+    (achado da revisão das decisões de 2026-12-08): `configurar_ambiente_ocr`
+    só roda na passada de OCR, depois da Fase 1 inteira — minutos por
+    documento — e depois de a classificação gravar a estrutura das tabelas
+    nos objetos de entrada. `extrair_para_markdown` a chama antes da Fase 1;
+    `classificar_e_extrair`, antes de tocar nos objetos.
+    """
+    if settings.SURYA_MODEL_CHECKPOINT == MODEL_CHECKPOINT_DESCRICAO:
+        raise RuntimeError(
+            "a passada de descrição da Fase 2 já rodou neste processo: o ambiente do Surya aponta para "
+            f"o modelo de descrição ({MODEL_CHECKPOINT_DESCRICAO}) e o servidor de OCR foi parado. A Fase 2 "
+            "processa um documento por processo depois da descrição de imagem: rode o próximo documento "
+            "num processo novo (voltar ao OCR no mesmo processo é pendência da camada de lote)."
+        )
+
+
 def configurar_ambiente_ocr() -> None:
     """Aplica ao `settings` do Surya os ajustes que a validação exigiu.
 
@@ -113,8 +136,37 @@ def configurar_ambiente_ocr() -> None:
     canônica quer isto mesmo". Por isso usa uma variável de ambiente própria
     do projeto (`PDF_EXTRACTOR_LLAMA_NGL`, default "0" — seguro para GPU
     integrada via Vulkan ou para CPU pura), não a leitura nativa do Surya.
+
+    **Um documento por processo depois da passada de descrição** (decisão do
+    usuário, 2026-12-08, achado da revisão do item 11 da Fase 3). A passada
+    de descrição (`descricao.configurar_ambiente_descricao`) aponta o
+    `settings` para o modelo do VLM e para o servidor que ele sobe, depois
+    de parar o servidor de OCR; esta configuração é idempotente e não a
+    desfaz. Um segundo documento no mesmo processo mandaria os pedidos de
+    OCR ao servidor parado — tudo viraria marcador de falha —, ou, com um
+    `RecognitionPredictor` novo, ao modelo do VLM, sem falha nenhuma: texto
+    errado em silêncio. Por isso, com o `settings` apontado para o modelo de
+    descrição, isto levanta `RuntimeError` (`verificar_ambiente_do_ocr`)
+    antes de qualquer efeito, a cada chamada (inclusive com o ambiente já
+    configurado, porque `ocr_pagina` a chama por página); os orquestradores
+    fazem a mesma verificação antes, no começo. O teste é sobre o estado que estraga o OCR, não sobre
+    a contagem de chamadas: um primeiro documento sem imagem a descrever não
+    troca nada, e o segundo roda certo. Voltar do VLM ao OCR no mesmo
+    processo (refazer este ambiente, parar o servidor de descrição, largar a
+    conexão guardada) é pendência da camada de lote, e precisa de validação
+    com o servidor real.
+
+    **O processo novo** (decisão do usuário, 2026-12-10, achado da revisão
+    das decisões de 2026-12-08): o servidor do VLM que o documento anterior
+    subiu continua de pé depois do processo (`SURYA_INFERENCE_KEEP_ALIVE`),
+    e o Surya recusaria anexar o OCR a ele. A primeira configuração do
+    processo derruba o servidor `llamacpp` cuja sentinela registra outro
+    modelo (`descricao.parar_servidor_llamacpp_de_outro_modelo`), como a
+    configuração da descrição já fazia do lado dela; o de OCR que um
+    processo anterior deixou de pé fica, e é reaproveitado.
     """
     global _ambiente_configurado
+    verificar_ambiente_do_ocr()
     if _ambiente_configurado:
         return
 
@@ -122,6 +174,10 @@ def configurar_ambiente_ocr() -> None:
     # depende do cliente do Surya, e uma versão que mudou é recusada aqui, não
     # depois de mexer no ambiente (`fase2/cliente_surya.py`).
     verificar_cliente_surya()
+
+    # O servidor do VLM que um processo anterior deixou de pé: com outro
+    # modelo, o Surya recusaria anexar o OCR a ele.
+    parar_servidor_llamacpp_de_outro_modelo(settings.SURYA_MODEL_CHECKPOINT)
 
     settings.LLAMA_CPP_NGL = int(os.environ.get("PDF_EXTRACTOR_LLAMA_NGL", "0"))
 

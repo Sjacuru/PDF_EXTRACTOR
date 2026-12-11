@@ -195,15 +195,18 @@ def modo_local() -> None:
 
 
 def modo_do() -> None:
-    from coletar_ocr_real import PreditorGravado, carregar_coleta
+    from coletar_ocr_real import PreditorGravado, carregar_coleta, sem_servidor_local
+
+    sem_servidor_local()
 
     from pdf_extractor.fase1.orquestrador import mapear_geometria
     from pdf_extractor.fase2.ocr import DPI_OCR, ocr_pagina
     from pdf_extractor.fase2.reconciliacao import reconciliar_pagina
 
-    # Fase 1 com `linhas` (frente A2) e reconciliação da frente A1 (bloco `Table` como conteúdo):
-    # um pickle anterior traria a saída da Fase 2 de antes, sem as tabelas do OCR.
-    cache = CACHE / "do_fase2_ocr_gravado_a1.pkl"
+    # Fase 1 com `linhas` (frente A2), reconciliação da frente A1 (bloco `Table` como conteúdo) e
+    # bloco sem palavra tratado como vazio (item 11 da Fase 3, 2026-12-08: o `<img/>` do cabeçalho):
+    # um pickle anterior traria a saída da Fase 2 de antes.
+    cache = CACHE / "do_fase2_ocr_gravado_item11.pkl"
     if cache.exists():
         resultados = pickle.loads(cache.read_bytes())
     else:

@@ -238,9 +238,13 @@ Tabela cortada entre páginas: a ligação do item 6 (`ContinuidadeTabela`)
 diz quantas linhas iniciais da continuação repetem o cabeçalho. O trecho
 que é cabeça da cadeia emite a tabela inteira — as suas linhas e, de cada
 continuação, as linhas a partir de `linhas_cabecalho_repetidas` —, na sua
-posição na ordem de leitura; o trecho de continuação não emite nada
-(`e_continuacao` diz ao orquestrador para pulá-lo, e `serializar_tabela`
-o recusa). A escolha pipe/HTML vale para a tabela combinada: mescla em
+posição na ordem de leitura; o trecho de continuação não emite a tabela
+(`serializar_tabela` o recusa): no lugar dele sai a marca de continuação,
+`*(continuação da tabela da página N: as linhas desta página saem lá)*`
+(`marca_de_continuacao`, com a página da cabeça por `cabeca_da_cadeia`;
+item 11, decisão do usuário em 2026-12-08) — sem ela, a página que só
+tinha a continuação saía só com a abertura, e parecia vazia, com as linhas
+dela sob outra página. A escolha pipe/HTML vale para a tabela combinada: mescla em
 qualquer linha **mantida** leva tudo a HTML (mescla só nas linhas de
 cabeçalho descartadas não conta). Cadeias são mapeadas por identidade
 (`id`), nunca por igualdade de campos — duas tabelas iguais em páginas
@@ -1151,9 +1155,50 @@ def _linhas_html(estrutura: EstruturaTabela, a_partir_de: int = 0) -> list[str]:
 
 
 def e_continuacao(objeto: ObjetoGeometrico, continuidades: Sequence[ContinuidadeTabela]) -> bool:
-    """Trecho de tabela que continua uma tabela da página anterior: já sai
-    com ela, e o orquestrador não o emite na própria posição."""
+    """Trecho de tabela que continua uma tabela da página anterior: as
+    linhas dele já saem com ela, e na própria posição o orquestrador emite
+    a marca de continuação (`marca_de_continuacao`)."""
     return any(ligacao.continuacao is objeto for ligacao in continuidades)
+
+
+def cabeca_da_cadeia(objeto: ObjetoGeometrico, continuidades: Sequence[ContinuidadeTabela]) -> ObjetoGeometrico:
+    """O trecho que abre a cadeia de que `objeto` faz parte — o que emite a
+    tabela inteira —, seguindo as ligações para trás, por identidade; o
+    próprio `objeto` se nada chega a ele.
+
+    Recusa, como `_cadeia`, duas ligações chegando ao mesmo trecho, e
+    também o ciclo, que andando para trás não é impossível: uma ligação
+    montada à mão pode fechar a volta sem duas chegarem a um trecho. O
+    detector não produz nenhum dos dois. A entrada é materializada e sem
+    repetição, como em `serializar_tabela`: um gerador seria esgotado na
+    primeira volta e a cabeça sairia errada em silêncio, e uma ligação
+    repetida contaria como duas chegando (achado da revisão das decisões de
+    2026-12-08).
+    """
+    continuidades = tuple({id(ligacao): ligacao for ligacao in continuidades}.values())
+    atual = objeto
+    vistos = {id(atual)}
+    while True:
+        chegando = [ligacao for ligacao in continuidades if ligacao.continuacao is atual]
+        if not chegando:
+            return atual
+        if len(chegando) > 1:
+            raise ValueError("duas ligações de continuidade chegam ao mesmo trecho de tabela")
+        atual = chegando[0].anterior
+        if id(atual) in vistos:
+            raise ValueError("ligações de continuidade de tabela em ciclo")
+        vistos.add(id(atual))
+
+
+def marca_de_continuacao(pagina_da_cabeca: int) -> str:
+    """A marca que a página de um trecho de continuação emite no lugar dele:
+    as linhas desse trecho saem com a tabela que começa na página
+    `pagina_da_cabeca` (contada de 0, como no código; a marca a mostra
+    contada de 1). Texto aprovado pelo usuário em 2026-12-08 (item 11):
+    sem ela, a página só de continuação saía só com a abertura — no manual,
+    a p.44 trazia só "Preenchido por:", com as 18 linhas dela sob a p.43.
+    Mesmo estilo das outras marcas, em parágrafo próprio."""
+    return f"*(continuação da tabela da página {pagina_da_cabeca + 1}: as linhas desta página saem lá)*"
 
 
 def _cadeia(

@@ -33,7 +33,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import fitz
 from PIL import Image
 
-from coletar_ocr_real import PDFS, PreditorGravado, carregar_coleta
+from coletar_ocr_real import PDFS, PreditorGravado, carregar_coleta, sem_servidor_local
 from pdf_extractor.fase1.geometria import uniao_bbox
 from pdf_extractor.fase1.orquestrador import mapear_geometria
 from pdf_extractor.fase2 import reconciliacao as rec
@@ -132,6 +132,7 @@ def glifos(nome: str) -> None:
 
 
 if __name__ == "__main__":
+    sem_servidor_local()
     for nome in ("manual", "do", "cinco"):
         bruto = json.loads((RAIZ / "docs/validacao/ocr_real" / f"{nome}.json").read_text(encoding="utf-8"))
         chave = next(iter(bruto["paginas"]))

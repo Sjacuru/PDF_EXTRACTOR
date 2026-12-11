@@ -63,6 +63,12 @@ _Avoid_: contagem de páginas, rodapé, referência
 **Marcador de Falha**: trecho em itálico entre colchetes que ocupa, no Markdown, a posição de um Objeto Geométrico cujo conteúdo não pôde ser extraído e diz o tipo da falha.
 _Avoid_: erro, aviso, placeholder, lacuna
 
+**Abertura de Página**: trecho em itálico, entre parênteses, que começa cada página no Markdown e diz o número dela — a Nota de Página, quando a página é inteiramente de OCR.
+_Avoid_: cabeçalho de página, separador de página, quebra de página
+
+**Marca de Continuação**: trecho em itálico, entre parênteses, que ocupa no Markdown a posição de um Trecho de Tabela que não abre sua cadeia de Continuidade de Tabela, e diz a página onde as linhas dele saem.
+_Avoid_: tabela continuada, referência cruzada, link
+
 **Golden-file**: arquivo de saída aprovado manualmente por um humano e versionado, contra o qual execuções futuras são comparadas automaticamente.
 _Avoid_: fixture, snapshot, baseline
 
@@ -78,13 +84,14 @@ _Avoid_: fixture, snapshot, baseline
 - Um **Bloco Repetido** reúne dois ou mais **Objeto Geométrico**, no máximo um por página
 - Uma **Continuidade de Tabela** liga exatamente dois **Objeto Geométrico**, um em cada página de um par consecutivo
 - Entre os dois **Trecho de Tabela** de uma **Continuidade de Tabela** não há **Texto de Corpo** nem objeto com falha registrada; imagem descrita por VLM e vetor decorativo podem haver
-- Uma cadeia de **Continuidade de Tabela** é serializada como uma única tabela, emitida na posição do primeiro **Trecho de Tabela** na ordem de leitura; os trechos seguintes não são emitidos onde estão
+- Uma cadeia de **Continuidade de Tabela** é serializada como uma única tabela, emitida na posição do primeiro **Trecho de Tabela** na ordem de leitura; no lugar de cada trecho seguinte sai uma **Marca de Continuação**, com a página do primeiro
+- Toda página do Markdown começa por exatamente uma **Abertura de Página**
 - Um bloco do OCR com texto nativo por baixo produz zero ou uma **Sobra do OCR**; sem texto nativo por baixo, ou com texto nativo do qual não explica palavra nenhuma, o bloco inteiro é conteúdo
 - Um bloco de texto nativo que toca uma tabela tem as linhas, ou as palavras de uma linha que atravessa uma divisória, repartidas entre as células; o que não cai em célula é o seu **Remanescente**, e o bloco sem Remanescente não é emitido como objeto
 - Um **Objeto Geométrico** de texto com Proveniência OCR recebe uma **Marca de Proveniência**, salvo quando sua página recebe uma **Nota de Página**; texto de Proveniência nativa não recebe marca
 - Um **Bloco Repetido** é emitido uma vez no Markdown, seguido de exatamente uma **Marca de Páginas**
 - Toda imagem com descrição recebe uma **Marca de Proveniência**, mesmo numa página com **Nota de Página**; imagem com texto chega à serialização como texto de Proveniência OCR, não como imagem
-- Um **Objeto Geométrico** com falha registrada é emitido como um **Marcador de Falha** por falha, na sua posição na ordem de leitura; Marcadores de Falha iguais e consecutivos podem ser colapsados num só, com a contagem
+- Um **Objeto Geométrico** com falha registrada é emitido como um **Marcador de Falha** por falha, na sua posição na ordem de leitura; Marcadores de Falha iguais e consecutivos na mesma página são colapsados num só, com a contagem
 
 ## Exemplo de diálogo
 

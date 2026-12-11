@@ -17,8 +17,10 @@ import pytest
 from pdf_extractor.fase3.modelos import ContinuidadeTabela
 from pdf_extractor.fase3.serializacao import (
     MARCA_OCR,
+    cabeca_da_cadeia,
     contexto_da_pagina,
     e_continuacao,
+    marca_de_continuacao,
     serializar_tabela,
     serializar_texto,
 )
@@ -251,6 +253,35 @@ def test_continuacao_nao_e_emitida_sozinha() -> None:
     assert e_continuacao(anterior, ligacoes) is False
     with pytest.raises(ValueError, match="continuação"):
         serializar_tabela(continuacao, ligacoes)
+
+
+def test_cabeca_da_cadeia_segue_as_ligacoes_para_tras() -> None:
+    """Item 11: a marca de continuação diz a página da cabeça, a que emite
+    a tabela inteira — numa cadeia de três, a do primeiro trecho."""
+    primeira, meio, ultima = tabela([ROTULOS]), tabela(dados(1, 2), y0=40.0), tabela(dados(3, 4), y0=60.0)
+    ligacoes = [ContinuidadeTabela(meio, ultima, 0), ContinuidadeTabela(primeira, meio, 0)]  # ordem embaralhada
+    assert cabeca_da_cadeia(ultima, ligacoes) is primeira
+    assert cabeca_da_cadeia(meio, ligacoes) is primeira
+    assert cabeca_da_cadeia(primeira, ligacoes) is primeira
+    assert cabeca_da_cadeia(primeira, []) is primeira
+    # gerador e ligação repetida: o mesmo contrato de `serializar_tabela`
+    assert cabeca_da_cadeia(ultima, (ligacao for ligacao in ligacoes)) is primeira
+    assert cabeca_da_cadeia(ultima, ligacoes + ligacoes) is primeira
+
+
+def test_cabeca_da_cadeia_recusa_ligacoes_malformadas() -> None:
+    """Para trás, o ciclo não é pego pelas outras verificações: entre dois
+    trechos, cada um tem uma ligação chegando só."""
+    a, b, c = tabela([ROTULOS]), tabela([ROTULOS], y0=40.0), tabela([ROTULOS], y0=60.0)
+    with pytest.raises(ValueError, match="chegam ao mesmo trecho"):
+        cabeca_da_cadeia(c, [ContinuidadeTabela(a, c, 0), ContinuidadeTabela(b, c, 0)])
+    with pytest.raises(ValueError, match="ciclo"):
+        cabeca_da_cadeia(a, [ContinuidadeTabela(a, b, 0), ContinuidadeTabela(b, a, 0)])
+
+
+def test_marca_de_continuacao_conta_a_pagina_de_um() -> None:
+    """Texto aprovado pelo usuário em 2026-12-08."""
+    assert marca_de_continuacao(42) == "*(continuação da tabela da página 43: as linhas desta página saem lá)*"
 
 
 def test_formulario_em_branco_cortado() -> None:

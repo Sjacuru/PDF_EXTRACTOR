@@ -177,15 +177,28 @@ def test_absorvido_sem_bloco_correspondente_vira_falha_vazio() -> None:
         ),
         pytest.param(
             [bloco(BoundingBox(0, 0, 100, 30), conteudo=None)],
-            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou vazio ('Text')",
+            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou sem texto ('Text')",
             id="vazio-sem-falha",
         ),
         pytest.param(
             # `Table` que voltou vazio não foi descartado por nós: voltou vazio
             # (mutante sobrevivente da revisão da frente A4).
             [bloco(BoundingBox(0, 0, 100, 30), conteudo=None, rotulo="Table")],
-            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou vazio ('Table')",
+            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou sem texto ('Table')",
             id="table-vazio",
+        ),
+        pytest.param(
+            # O cabeçalho do Diário Oficial no OCR real: só `<img/>`, nenhuma
+            # palavra (decisão do usuário, 2026-12-08). Antes virava um objeto
+            # de OCR que a Fase 3 escrevia `![]()`.
+            [bloco(BoundingBox(0, 0, 100, 30), conteudo="<img/>", rotulo="PageHeader")],
+            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou sem texto ('PageHeader')",
+            id="so-img",
+        ),
+        pytest.param(
+            [bloco(BoundingBox(0, 0, 100, 30), conteudo="<p>* * *</p>")],
+            "roteado para OCR (ABSORVIDO_OCR), mas coberto só por bloco do OCR que voltou sem texto ('Text')",
+            id="so-pontuacao",
         ),
         pytest.param(
             [
@@ -709,6 +722,41 @@ def test_bloco_que_nao_explica_palavra_do_nativo_sai_inteiro(rotulo, html) -> No
     assert lido.bbox == BoundingBox(0, 0, 200, 95)
     assert vizinho.objeto.rotulo_semantico is None
     assert vizinho.objeto in finais
+
+
+def test_bloco_sem_palavra_sobre_nativo_nao_vira_objeto() -> None:
+    """Bloco só `<img/>` encostado num parágrafo nativo (decisão do usuário,
+    2026-12-08): antes, por não explicar palavra nenhuma do nativo, saía
+    inteiro — um objeto de OCR com `<img/>`, que a Fase 3 escrevia `![]()`.
+    Agora não é utilizável: o nativo fica, sem rótulo, e nada mais sai."""
+    vizinho = nativo(BoundingBox(0, 90, 200, 110), "texto vizinho")
+    ocr = resultado_ocr([bloco(BoundingBox(0, 0, 200, 95), conteudo="<img/>", rotulo="PageHeader")])
+
+    finais, falhas = reconciliar_pagina(1, [vizinho], ocr)
+
+    assert finais == [vizinho.objeto]
+    assert vizinho.objeto.rotulo_semantico is None
+    assert falhas == []
+
+
+def test_absorvido_sob_bloco_sem_palavra_fica_com_o_bloco_seguinte_que_o_toca() -> None:
+    """O bloco sem palavra não reivindica nada: o primeiro bloco utilizável
+    na ordem do OCR que toca o objeto fica com ele, como se o `<img/>` não
+    existisse."""
+    imagem = glifo(BoundingBox(10, 10, 90, 40))
+    ocr = resultado_ocr(
+        [
+            bloco(BoundingBox(0, 0, 100, 50), conteudo="<img/>", rotulo="PageHeader"),
+            bloco(BoundingBox(0, 35, 100, 60), conteudo="<p>Data da edição</p>"),
+        ]
+    )
+
+    finais, falhas = reconciliar_pagina(1, [imagem], ocr)
+
+    [lido] = finais
+    assert lido.conteudo == "<p>Data da edição</p>"
+    assert lido.glifos_absorvidos == 1
+    assert falhas == []
 
 
 def test_table_sem_grade_que_le_parte_do_nativo_deixa_a_sobra_achatada() -> None:

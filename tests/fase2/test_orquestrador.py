@@ -49,7 +49,13 @@ from pdf_extractor.fase2.orquestrador import (
     classificar_e_extrair,
     reconstruir_ou_registrar_falha,
 )
-from tests.fase2.apoio import renderizar_resumo_fase2_md
+from tests.fase2.apoio import (  # noqa: F401 — isolar_ambiente_fase2 é fixture autouse
+    FalsoBackendDescricao,
+    FalsoRecognitionPredictor,
+    isolar_ambiente_fase2,
+    ocr_perfeito_por_pagina,
+    renderizar_resumo_fase2_md,
+)
 
 CAMINHO_PDF_SINTETICO = (
     Path(__file__).resolve().parents[2] / "docs" / "Testes_PDF" / "sintetico_fase1.pdf"
@@ -57,85 +63,7 @@ CAMINHO_PDF_SINTETICO = (
 CAMINHO_GOLDEN_SINTETICO = Path(__file__).resolve().parent / "golden" / "sintetico_fase2.md"
 
 
-# --- isolamento de ambiente (combina test_ocr.py + test_descricao.py) -------
-
-
-@pytest.fixture(autouse=True)
-def isolar_ambiente_fase2(tmp_path, monkeypatch):
-    monkeypatch.setattr(descricao_module, "_SENTINELA_LLAMACPP", tmp_path / "llamacpp_server.json")
-
-    campos = [
-        "LLAMA_CPP_NGL",
-        "LLAMA_CPP_NO_MMPROJ_OFFLOAD",
-        "LLAMA_CPP_EXTRA_ARGS",
-        "SURYA_INFERENCE_PARALLEL",
-        "SURYA_INFERENCE_BACKEND",
-        "SURYA_INFERENCE_KEEP_ALIVE",
-        "SURYA_FULLPAGE_REGEN",
-        "SURYA_MODEL_CHECKPOINT",
-        "SURYA_GGUF_REPO",
-        "SURYA_GGUF_MODEL_FILE",
-        "SURYA_GGUF_MMPROJ_FILE",
-    ]
-    valores_originais = {campo: getattr(settings, campo) for campo in campos}
-    rodadas_originais = _surya_recognition_module._REGEN_ROUNDS
-    ocr_configurado_original = ocr_module._ambiente_configurado
-    descricao_configurado_original = descricao_module._ambiente_configurado
-    ngl_env_original = os.environ.get("PDF_EXTRACTOR_LLAMA_NGL")
-
-    ocr_module._ambiente_configurado = False
-    descricao_module._ambiente_configurado = False
-    os.environ.pop("PDF_EXTRACTOR_LLAMA_NGL", None)
-
-    yield
-
-    for campo, valor in valores_originais.items():
-        setattr(settings, campo, valor)
-    _surya_recognition_module._REGEN_ROUNDS = rodadas_originais
-    ocr_module._ambiente_configurado = ocr_configurado_original
-    descricao_module._ambiente_configurado = descricao_configurado_original
-    if ngl_env_original is None:
-        os.environ.pop("PDF_EXTRACTOR_LLAMA_NGL", None)
-    else:
-        os.environ["PDF_EXTRACTOR_LLAMA_NGL"] = ngl_env_original
-
-
 # --- fakes -------------------------------------------------------------------
-
-
-def ocr_perfeito_por_pagina(paginas: list[list[ObjetoGeometrico]]) -> dict[int, str]:
-    """HTML que um OCR perfeito devolveria para cada página do sintético: o
-    texto nativo da página, num bloco só, mais — na página 1 — o texto que
-    `gerar_pdf_sintetico` desenha nos pixels da imagem com texto, que só o
-    OCR consegue ler."""
-    html_por_pagina = {}
-    for numero, objetos in enumerate(paginas):
-        textos = [o.conteudo for o in objetos if o.tipo_preliminar is TipoObjeto.TEXTO_CORRIDO and o.conteudo]
-        if numero == 0:
-            textos.append("TEXTO DENTRO DA IMAGEM")
-        html_por_pagina[numero] = "<p>" + " ".join(textos) + "</p>"
-    return html_por_pagina
-
-
-class FalsoRecognitionPredictor:
-    """Devolve um único bloco "Text" cobrindo a página inteira (bbox grande
-    o bastante para qualquer tamanho de página do corpus de teste) — assim
-    qualquer objeto `ABSORVIDO_OCR` real da página é coberto, sem precisar
-    prever bboxes de segmentação que só um modelo real produziria. O texto
-    do bloco vem de `html_por_pagina`; sem ele, um texto fixo por página."""
-
-    def __init__(self, html_por_pagina: dict[int, str] | None = None) -> None:
-        self._html_por_pagina = html_por_pagina or {}
-        self.chamadas = 0
-
-    def __call__(self, images, full_page=None):
-        pagina_atual = self.chamadas
-        self.chamadas += 1
-        html = self._html_por_pagina.get(pagina_atual, f"<p>OCR simulado da pagina {pagina_atual}</p>")
-        bloco = BlockOCRResult(
-            polygon=[0, 0, 3000, 3400], label="Text", reading_order=0, html=html, skipped=False, error=False
-        )
-        return [PageOCRResult(blocks=[bloco], image_bbox=[0, 0, 3000, 3400])]
 
 
 class RecognitionPredictorQuebrado:
@@ -155,16 +83,6 @@ class FalsoRecognitionPredictorVazio:
 
     def __call__(self, images, full_page=None):
         return [PageOCRResult(blocks=[], image_bbox=[0, 0, 100, 100])]
-
-
-class FalsoBackendDescricao:
-    def __init__(self, texto: str = "uma descrição qualquer") -> None:
-        self._texto = texto
-        self.batches_recebidos: list[list] = []
-
-    def generate(self, batch):
-        self.batches_recebidos.append(batch)
-        return [BatchOutputItem(raw=self._texto, token_count=5, error=False) for _ in batch]
 
 
 class BackendDescricaoQuebrado:
@@ -190,7 +108,7 @@ def objeto_texto_visual(bbox: BoundingBox) -> ObjetoGeometrico:
 def test_fase2_completa_do_sintetico_bate_com_golden_file(det_predictor: DetectionPredictor) -> None:
     paginas = mapear_geometria(CAMINHO_PDF_SINTETICO, det_predictor)
 
-    recognition_predictor = FalsoRecognitionPredictor(ocr_perfeito_por_pagina(paginas))
+    recognition_predictor = FalsoRecognitionPredictor(ocr_perfeito_por_pagina(paginas, {0: "TEXTO DENTRO DA IMAGEM"}))
     backend = FalsoBackendDescricao("uma imagem qualquer, sem texto legível")
 
     paginas_finais, falhas = classificar_e_extrair(
@@ -296,6 +214,83 @@ def test_vlm_indisponivel_marca_objetos_sem_derrubar_documento(tmp_path) -> None
         assert falha.tipo is TipoFalha.SERVIDOR_INDISPONIVEL
         assert falha.tentativas is None  # o servidor não subiu: nenhuma geração (frente E)
     assert sum(f.tipo is TipoFalha.SERVIDOR_INDISPONIVEL for f in falhas) == 2
+
+
+# --- um documento por processo (decisão do usuário, 2026-12-08) --------------------
+
+
+class _OCRQueConta(FalsoRecognitionPredictorVazio):
+    def __init__(self) -> None:
+        self.chamadas = 0
+
+    def __call__(self, images, full_page=None):
+        self.chamadas += 1
+        return super().__call__(images, full_page)
+
+
+def _pdf_de_uma_pagina(caminho: Path) -> Path:
+    import fitz
+
+    documento = fitz.open()
+    documento.new_page(width=200, height=200)
+    documento.save(caminho)
+    documento.close()
+    return caminho
+
+
+def test_segundo_documento_depois_da_descricao_e_recusado(tmp_path) -> None:
+    """Achado da revisão do item 11 da Fase 3: a passada de descrição para o
+    servidor de OCR e troca o ambiente para o VLM, e a configuração do OCR,
+    idempotente, não a desfazia — o segundo documento do processo mandava o
+    OCR ao servidor parado ou ao VLM. Agora o OCR do segundo recusa alto,
+    antes de chamar o preditor."""
+    caminho_pdf = _pdf_de_uma_pagina(tmp_path / "uma_pagina.pdf")
+    ocr = _OCRQueConta()
+
+    primeira, _ = classificar_e_extrair(
+        [[objeto_imagem(BoundingBox(10, 10, 100, 100))]], caminho_pdf, ocr, FalsoBackendDescricao()
+    )
+    [descrita] = primeira[0]
+    assert descrita.proveniencia is Proveniencia.VLM
+    assert ocr.chamadas == 1
+
+    with pytest.raises(RuntimeError, match="um documento por processo"):
+        classificar_e_extrair([[objeto_imagem(BoundingBox(10, 10, 100, 100))]], caminho_pdf, ocr, FalsoBackendDescricao())
+    assert ocr.chamadas == 1
+
+
+def test_recusa_vem_antes_de_tocar_nos_objetos(tmp_path, monkeypatch) -> None:
+    """A recusa vem no começo de `classificar_e_extrair`, antes de a
+    classificação gravar a estrutura das tabelas nos objetos de entrada
+    (achado da revisão das decisões de 2026-12-08: só vinha na passada de
+    OCR)."""
+    from pdf_extractor.fase2.descricao import MODEL_CHECKPOINT_DESCRICAO
+
+    caminho_pdf = _pdf_de_uma_pagina(tmp_path / "uma_pagina.pdf")
+    monkeypatch.setattr(settings, "SURYA_MODEL_CHECKPOINT", MODEL_CHECKPOINT_DESCRICAO)
+    paginas = [[ObjetoGeometrico(bbox=BoundingBox(10, 10, 100, 100), tipo_preliminar=TipoObjeto.TABELA_NATIVA, origem=Origem.NATIVO)]]
+
+    with pytest.raises(RuntimeError, match="um documento por processo"):
+        classificar_e_extrair(paginas, caminho_pdf, _OCRQueConta(), FalsoBackendDescricao())
+
+    [[tabela]] = paginas
+    assert tabela.proveniencia is None
+    assert tabela.falhas == []
+
+
+def test_segundo_documento_sem_descricao_no_primeiro_roda(tmp_path) -> None:
+    """Sem imagem a descrever, a passada de descrição não troca nada, e o
+    segundo documento roda com o mesmo preditor de OCR: a guarda olha o
+    estado que estraga o OCR, não a contagem de documentos."""
+    caminho_pdf = _pdf_de_uma_pagina(tmp_path / "uma_pagina.pdf")
+    ocr = _OCRQueConta()
+
+    for _ in range(2):
+        classificar_e_extrair(
+            [[objeto_texto_visual(BoundingBox(10, 10, 100, 30))]], caminho_pdf, ocr, FalsoBackendDescricao()
+        )
+
+    assert ocr.chamadas == 2
 
 
 # --- grade não reconstruível (frente C da reabertura, 2026-11-30) ------------------

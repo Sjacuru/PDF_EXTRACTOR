@@ -171,6 +171,40 @@ def test_sentinela_com_pid_inexistente_e_limpa_sem_erro() -> None:
     assert not descricao_module._SENTINELA_LLAMACPP.exists()
 
 
+def test_so_mata_o_pid_quando_a_porta_da_sentinela_responde(monkeypatch) -> None:
+    """Revisão do item 11 da Fase 3 (2026-12-10): a sentinela sobrevive ao
+    servidor, e o PID dela pode ser de outro processo hoje. Porta que não
+    responde: só a sentinela é apagada; porta que responde: o PID é morto."""
+    import socket
+
+    mortos: list[int] = []
+    servidor = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+    servidor.bind(("127.0.0.1", 0))
+    servidor.listen()
+    porta_de_pe = servidor.getsockname()[1]
+
+    def matar(pid: int, sinal: int) -> None:
+        mortos.append(pid)
+        servidor.close()  # o processo morto libera a porta
+
+    monkeypatch.setattr(descricao_module.os, "kill", matar)
+    try:
+        with socket.socket(socket.AF_INET, socket.SOCK_STREAM) as s:
+            s.bind(("127.0.0.1", 0))
+            porta_livre = s.getsockname()[1]
+        descricao_module._SENTINELA_LLAMACPP.write_text(json.dumps({"pid": 111, "port": porta_livre}))
+        descricao_module._parar_servidor_llamacpp_existente()
+        assert mortos == []
+        assert not descricao_module._SENTINELA_LLAMACPP.exists()
+
+        descricao_module._SENTINELA_LLAMACPP.write_text(json.dumps({"pid": 222, "port": porta_de_pe}))
+        descricao_module._parar_servidor_llamacpp_existente()
+        assert mortos == [222]
+        assert not descricao_module._SENTINELA_LLAMACPP.exists()
+    finally:
+        servidor.close()
+
+
 # --- descrever_pagina: tradução de resultado ----------------------------------
 
 

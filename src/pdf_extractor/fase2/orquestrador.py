@@ -11,6 +11,13 @@ pura, sem modelo), depois uma passada de OCR cobrindo todas as páginas,
 depois reconciliação, depois uma passada de descrição cobrindo todas as
 páginas. Cada passada carrega seu modelo uma vez só e o reaproveita —
 mesmo padrão de `mapear_geometria` com `det_predictor`.
+
+Um documento por processo quando a passada de descrição roda: ela para o
+servidor de OCR e troca o ambiente do Surya para o modelo do VLM, e o OCR de
+um documento seguinte no mesmo processo é recusado com `RuntimeError`
+(`ocr.configurar_ambiente_ocr`; decisão do usuário, 2026-12-08, achado da
+revisão do item 11 da Fase 3). Voltar ao OCR no mesmo processo é pendência
+da camada de lote.
 """
 
 from __future__ import annotations
@@ -33,7 +40,13 @@ from pdf_extractor.modelos import (
     TipoFalha,
     TipoObjeto,
 )
-from pdf_extractor.fase2.ocr import DPI_OCR, ResultadoOCRPagina, configurar_ambiente_ocr, ocr_pagina
+from pdf_extractor.fase2.ocr import (
+    DPI_OCR,
+    ResultadoOCRPagina,
+    configurar_ambiente_ocr,
+    ocr_pagina,
+    verificar_ambiente_do_ocr,
+)
 from pdf_extractor.fase2.reconciliacao import reconciliar_pagina
 from pdf_extractor.fase2.tabela import reconstruir_tabela
 
@@ -165,8 +178,10 @@ def _executar_ocr(
 
     `recognition_predictor` pode ser passado já carregado (mesmo padrão de
     `fase1.orquestrador.mapear_geometria` com `det_predictor`) — útil para
-    reaproveitar entre documentos de um lote e para testes com um objeto
-    falso. Se omitido, um `RecognitionPredictor` real é criado aqui.
+    testes com um objeto falso. Se omitido, um `RecognitionPredictor` real é
+    criado aqui. Reaproveitá-lo num segundo documento do mesmo processo só
+    funciona se o primeiro não passou pela descrição de imagem; se passou,
+    `configurar_ambiente_ocr` recusa (ver a docstring do módulo).
     """
     configurar_ambiente_ocr()
     if recognition_predictor is None:
@@ -271,9 +286,10 @@ def classificar_e_extrair(
     informação que não sobrevive no mapa da Fase 1.
 
     `recognition_predictor` e `backend` podem ser passados já carregados
-    (mesmo padrão de `det_predictor` em `mapear_geometria`) — para
-    reaproveitar entre documentos de um lote, ou para testes com objetos
-    falsos. Se omitidos, são criados aqui.
+    (mesmo padrão de `det_predictor` em `mapear_geometria`) — para testes
+    com objetos falsos. Se omitidos, são criados aqui. Um documento por
+    processo quando a passada de descrição roda: o OCR de um segundo
+    documento é recusado com `RuntimeError` (ver a docstring do módulo).
 
     Devolve `(paginas_finais, falhas)`: `paginas_finais` no mesmo formato
     de entrada, com todo objeto terminando com `proveniencia` decidida
@@ -282,6 +298,10 @@ def classificar_e_extrair(
     auditoria por lote sem precisar vasculhar cada objeto de novo (mesmo
     padrão já usado por `reconciliar_pagina`).
     """
+    # Antes de tocar nos objetos: a classificação grava a estrutura das
+    # tabelas neles, e o OCR recusaria só depois (revisão das decisões de
+    # 2026-12-08).
+    verificar_ambiente_do_ocr()
     documento = fitz.open(caminho_pdf)
     try:
         roteados_por_pagina = _classificar_e_reconstruir_tabelas(paginas, documento)

@@ -40,7 +40,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 import fitz
 from PIL import Image
 
-from coletar_ocr_real import PDFS, PreditorGravado, carregar_coleta
+from coletar_ocr_real import PDFS, PreditorGravado, carregar_coleta, sem_servidor_local
 from pdf_extractor.fase1.geometria import uniao_bbox
 from pdf_extractor.fase2.alinhamento_texto import _e_palavra, bloco_le_o_texto, sobra_do_ocr
 from pdf_extractor.fase2.classificacao import Roteamento, classificar_pagina
@@ -271,6 +271,7 @@ def discordancia_ocr(ordem, blocos):
 
 
 # --- entradas: OCR uma vez por página ---------------------------------------------------------
+sem_servidor_local()
 CACHE.mkdir(parents=True, exist_ok=True)
 ocr_cache = CACHE / "a1_ocr_paginas.pkl"
 if ocr_cache.exists():

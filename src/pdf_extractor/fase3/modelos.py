@@ -20,9 +20,14 @@ class ResultadoExtracao:
     Tipo nomeado, e não um par solto como `classificar_e_extrair` devolve
     internamente, porque esta é a porta de saída do Módulo Piloto inteiro.
 
-    `falhas` repete o que já aparece marcado dentro do `markdown` (toda
-    falha é visível no texto), mas em forma estruturada: quem processa
+    `falhas` é a lista do documento, em forma estruturada: quem processa
     vários documentos precisa montar um relatório sem reler o Markdown.
+    Toda falha anexada a um objeto que a Fase 3 emite aparece também como
+    marcador no `markdown`, na posição do objeto; a falha que não chegou a
+    objeto nenhum (bloco do OCR com falha só sobre texto nativo, falha de
+    página sem nada roteado ao OCR — frente A4 da reabertura da Fase 2)
+    existe só aqui. A primeira versão desta docstring dizia que toda falha
+    era visível no texto, o que deixou de valer com a frente A4.
     Não tem default, para nenhuma chamada descartá-las por omissão, e é
     tupla, como todo resultado congelado do projeto (`ResultadoOCRPagina`).
     """

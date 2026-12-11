@@ -218,10 +218,41 @@ def _normalizar_para_html(texto: str) -> str:
 
 
 def _bloco_utilizavel(bloco: BlocoOCR, descartados: set[int] | frozenset[int] = frozenset()) -> bool:
-    """Bloco que pode fornecer conteúdo ou rótulo: não pulado, com texto, e
-    não descartado nesta página (`descartados`, ids dos blocos de tabela que
-    `_destino_dos_blocos_table` descartou)."""
-    return not bloco.skipped and bool(bloco.conteudo) and id(bloco) not in descartados
+    """Bloco que pode fornecer conteúdo ou rótulo: não pulado, com ao menos
+    uma palavra (`alinhamento_texto.tem_palavra`), e não descartado nesta
+    página (`descartados`, ids dos blocos de tabela que
+    `_destino_dos_blocos_table` descartou).
+
+    Bloco sem palavra é tratado como o que voltou vazio (decisão do usuário,
+    2026-12-08, achado da revisão do item 11 da Fase 3): os objetos sob ele
+    ficam com quem mais os ler, ou viram `VAZIO`. O caso real é o bloco cujo
+    HTML é só `<img/>` — o cabeçalho do Diário Oficial nas cinco páginas e
+    uma faixa da capa do manual, os seis únicos sem palavra entre os 715
+    blocos com conteúdo do OCR gravado: o OCR viu uma figura e não leu texto
+    nela. Antes ele reivindicava as imagens com texto e os vetores sob ele e
+    virava um objeto de OCR que a Fase 3 escrevia `![]()` — a imagem sumia,
+    e o que sobrava não dizia nada. Mandar essas imagens ao VLM resolveria
+    também os objetos sob blocos pulados (`Picture`, `Diagram`), e ficou
+    registrado como pendência. O critério é o do bloco de tabela que
+    substitui uma grade (`_destino_dos_blocos_table`); o da resposta vazia
+    do VLM (`descricao._tem_texto_util`) é mais frouxo — aceita um símbolo
+    solto, como "—", "§" ou "✓".
+
+    Consequências declaradas, sem caso no corpus (achado da revisão das
+    decisões de 2026-12-08): deixa de ser conteúdo, e os objetos sob ele
+    saem como marcador, também o bloco só de pontuação ("* * *", "—"), só
+    de caixa de seleção (`<input checked type="checkbox"/>`, que a Fase 3
+    escreveria `- [x]`), só de régua (`<hr/>`, que sairia `---`), só de
+    fórmula sem letra nem dígito (`<math>+</math>`) e a imagem com texto
+    alternativo (`<img alt="Logo"/>`: o alt se perde). Um bloco com `<img>`
+    e palavras continua conteúdo, e a Fase 3 escreve o `<img>` como
+    `![]()`; nenhum dos 715 blocos do OCR gravado tem os dois."""
+    return (
+        not bloco.skipped
+        and bool(bloco.conteudo)
+        and tem_palavra(bloco.conteudo)
+        and id(bloco) not in descartados
+    )
 
 
 def _texto_visto_e_o_nativo(objeto: ObjetoGeometrico, nativos: list[ObjetoGeometrico]) -> bool:
@@ -584,7 +615,8 @@ def _consolidar_absorvidos(
        vai só para a lista.
     3. O resto é `VAZIO`, com a mensagem pelo que cobre o objeto
        (`_mensagem_de_vazio`): nenhum bloco, bloco pulado pelo OCR, bloco
-       de tabela descartado na reconciliação ou bloco que voltou vazio. Até
+       de tabela descartado na reconciliação ou bloco que voltou sem texto
+       (vazio, ou sem palavra, como o `<img/>`; ver `_bloco_utilizavel`). Até
        a frente A4 todos diziam "nenhum bloco cobriu", e no corpus real só
        15 das 66 falhas eram isso (30 sob `Picture`/`Diagram`, 21 sob
        `Table`). Com a frente A1, os 4 sob o quadro de uma coluna da p.41
@@ -882,7 +914,9 @@ def _mensagem_de_vazio(
     tabela descartado nesta página (`descartados`, de
     `_destino_dos_blocos_table`: sobre grades nossas com texto nativo,
     DAN-0006, ou sobre uma grade vazia sem palavra nenhuma — com o rótulo
-    dele, `Table` ou `Form`) ou bloco que voltou vazio sem falha. Frase da
+    dele, `Table` ou `Form`) ou bloco que voltou sem texto e sem falha —
+    vazio, ou sem palavra, como o `<img/>` (`_bloco_utilizavel`; até
+    2026-12-08 só o vazio, e a frase dizia "voltou vazio"). Frase da
     mensagem do bloco `Table` aprovada pelo usuário em 2026-11-16; da
     frente A1 em diante ela só vale para o bloco de tabela que a página
     descartou. A frase do marcador no Markdown não
@@ -898,14 +932,20 @@ def _mensagem_de_vazio(
 
     pulados = [bloco for bloco in cobrem if bloco.skipped]
     descartados_que_cobrem = [bloco for bloco in cobrem if id(bloco) in descartados]
-    vazios = [bloco for bloco in cobrem if not bloco.skipped and not bloco.conteudo]
+    sem_texto = [
+        bloco
+        for bloco in cobrem
+        if not bloco.skipped
+        and id(bloco) not in descartados
+        and not (bloco.conteudo and tem_palavra(bloco.conteudo))
+    ]
     motivos = []
     if pulados:
         motivos.append(f"bloco pulado pelo OCR ({rotulos(pulados)})")
     if descartados_que_cobrem:
         motivos.append(f"bloco {rotulos(descartados_que_cobrem)} do OCR, descartado na reconciliação (DAN-0006)")
-    if vazios:
-        motivos.append(f"bloco do OCR que voltou vazio ({rotulos(vazios)})")
+    if sem_texto:
+        motivos.append(f"bloco do OCR que voltou sem texto ({rotulos(sem_texto)})")
     return "roteado para OCR (ABSORVIDO_OCR), mas coberto só por " + " e por ".join(motivos)
 
 

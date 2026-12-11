@@ -98,7 +98,9 @@ def fase2_sem_ocr(doc: fitz.Document) -> list[list[ObjetoGeometrico]]:
 
 
 def fase2_com_ocr_real(caminho: Path, doc: fitz.Document) -> list[list[ObjetoGeometrico]]:
-    from coletar_ocr_real import PreditorGravado, carregar_coleta
+    from coletar_ocr_real import PreditorGravado, carregar_coleta, sem_servidor_local
+
+    sem_servidor_local()
     from PIL import Image
 
     from pdf_extractor.fase1.orquestrador import mapear_geometria
