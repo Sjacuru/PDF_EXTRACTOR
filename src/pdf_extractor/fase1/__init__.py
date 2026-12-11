@@ -7,7 +7,7 @@ introspecção nativa do PDF (rápida, exata, sempre executada) com detecção
 visual por modelo de layout (para preencher lacunas e resolver
 ambiguidades).
 
-Ver CLAUDE.md > "Decisões fechadas (Fase 1 — Mapeamento Geométrico e
-Layout)" para o histórico completo das decisões que fundamentam este
+Ver `docs/fases/fase1.md` > "Decisões fechadas (Fase 1 — Mapeamento
+Geométrico e Layout)" para o histórico completo das decisões que fundamentam este
 desenho.
 """

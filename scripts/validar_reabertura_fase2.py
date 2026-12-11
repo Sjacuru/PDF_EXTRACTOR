@@ -6,7 +6,7 @@ Artefato de inspeção, não código de produção (mesma categoria de
     uv run scripts/validar_reabertura_fase2.py [PARTE ...]
 
 Uma parte por frente da reabertura, na ordem aprovada em 2026-11-05 (ver
-CLAUDE.md, "Antes do item 11"); sem argumento, roda todas. Pipeline sem
+`docs/fases/fase2.md`, "Reabertura antes do item 11 da Fase 3"); sem argumento, roda todas. Pipeline sem
 modelo algum: Fase 1 só com a introspecção nativa (sem o detector do
 Surya: tabela e texto nativo não dependem dele), classificação e
 reconstrução de tabela da Fase 2, reconciliação com um resultado de OCR

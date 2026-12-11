@@ -2,4 +2,4 @@
 
 Extrator e reconstrutor de PDF estruturado para Markdown fiel ao layout original, para consumo por LLMs.
 
-Contexto de arquitetura, decisões e status do projeto: ver `CLAUDE.md`.
+Regras de trabalho, decisões estratégicas, estado e próximo passo: `CLAUDE.md`. Histórico de desenho por fase: `docs/fases/`. Glossário: `CONTEXT.md`. Decisões de arquitetura: `docs/adr/`; limitações adiadas: `docs/dan/`. Pendências: `docs/pendencias.md`.

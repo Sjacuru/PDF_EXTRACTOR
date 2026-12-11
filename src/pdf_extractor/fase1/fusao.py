@@ -8,7 +8,8 @@ Detecções do Surya sem nenhuma sobreposição entram no mapa como objetos
 primários próprios, origem=VISUAL.
 
 Também decide `contem_texto` de toda imagem nativa (papel que seria do
-item 4, absorvido aqui — ver CLAUDE.md): uma imagem que recebeu ao menos
+item 4, absorvido aqui — ver `docs/fases/fase1.md > "Implementação da
+Fase 1"`): uma imagem que recebeu ao menos
 uma detecção de texto sobreposta vira `contem_texto=True`; uma imagem que
 não recebeu nenhuma vira `contem_texto=False` — nunca fica em branco.
 """

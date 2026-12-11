@@ -68,4 +68,4 @@ Ofereça a criação de um ADR apenas quando as três condições abaixo forem v
 2. Surpreendente sem contexto — um leitor futuro se perguntará "por que fizeram desta forma?"
 3. Resultado de uma decisão com trade-offs reais — havia alternativas legítimas e uma foi escolhida por motivos específicos
 
-Se qualquer uma das três condições não for atendida, não crie o ADR coloque aqui as instruções para criar DAN e remova-as do CLAUDE.md. Use o ADR como exemplo.
+Se qualquer uma das três condições não for atendida, não crie o ADR. Se a questão for uma limitação adiada de propósito, ou uma área com diretrizes estáveis e trade-offs em aberto, abra um DAN: o critério curto está no `CLAUDE.md` (seção "Metodologia"), e o modelo e as regras de numeração e de encerramento, em `docs/metodologia.md`.

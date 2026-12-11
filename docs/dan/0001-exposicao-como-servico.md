@@ -14,7 +14,7 @@
 
 - ADR-0001: nenhum documento sai para serviços de terceiros. A exposição futura é entre máquinas do próprio usuário.
 - Os PDFs nascem na máquina do trabalho; a sensibilidade institucional dos documentos deve ser reavaliada antes de qualquer trânsito contínuo trabalho→casa.
-- Acesso remoto **administrativo** (SSH) está configurado desde 2026-09 (ver CLAUDE.md, "Alternância de modelo na máquina canônica") — mas é só para operar a máquina de fora (trocar qual servidor de inferência está ativo), não é comunicação *dentro* do pipeline. Não resolve nada das áreas adiadas abaixo (protocolo de exposição, autenticação para trânsito de documentos): continuam em aberto.
+- Acesso remoto **administrativo** (SSH) está configurado desde 2026-09 (ver `scripts/maquina_canonica/README.md`, "Alternância de modelo na máquina canônica") — mas é só para operar a máquina de fora (trocar qual servidor de inferência está ativo), não é comunicação *dentro* do pipeline. Não resolve nada das áreas adiadas abaixo (protocolo de exposição, autenticação para trânsito de documentos): continuam em aberto.
 
 ## Áreas de Complexidade Adiadas
 

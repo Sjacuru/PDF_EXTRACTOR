@@ -15,7 +15,7 @@ acrescentar campos próprios a `ObjetoGeometrico` — não se confirmou: a
 ligação de continuidade de tabela acabou sendo um registro separado
 (`fase3/modelos.py::ContinuidadeTabela`). O que a reunião de fato entrega é
 um módulo só para o contrato que as três fases leem, sem o import
-condicional. Ver CLAUDE.md > "Onde vivem os tipos novos".
+condicional. Ver `docs/fases/fase2.md` > "Onde vivem os tipos novos".
 
 O isolamento entre fases continua valendo e é auditado por teste: este
 módulo não importa nada de `fase1/`, `fase2/` ou `fase3/`, e a lógica de
@@ -103,7 +103,7 @@ class ConflitoRegistrado:
     primária (vira o `ObjetoGeometrico`), mas a leitura do Surya não é
     descartada — fica anexada como conflito aqui, visível apenas em log de
     auditoria interno, nunca no Markdown final (decisão "Resolução de
-    sobreposição" em CLAUDE.md).
+    sobreposição" em `docs/fases/fase1.md`).
     """
 
     bbox_alternativo: BoundingBox

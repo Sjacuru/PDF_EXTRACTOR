@@ -3,12 +3,17 @@
 > Árvore detalhada movida do `CLAUDE.md` em 2026-12-11, texto literal. As descrições dos artefatos de validação estão em `docs/validacao/README.md`, e as dos scripts em `scripts/README.md`. A descrição de cada módulo tem a fonte de verdade na docstring dele.
 
 PDF_Extractor/
-├── CLAUDE.md                    ← este arquivo
+├── CLAUDE.md                    ← instruções para o Claude Code: regras, estado, onde registrar cada coisa
+├── README.md                    ← ponteiros para o resto da documentação
 ├── CONTEXT.md                   ← glossário de domínio
 ├── docs/
 │   ├── adr/                     ← Registros de Decisão de Arquitetura
 │   │   ├── 0001-execucao-local-first.md
 │   │   └── 0002-perfil-gpu-canonico.md
+│   ├── fases/                   ← histórico de desenho e implementação por fase (README.md, fase1.md, fase2.md, fase3.md)
+│   ├── metodologia.md           ← modelos e regras de ADR, DAN, CONTEXT.md e grill-me
+│   ├── pendencias.md            ← índice das pendências abertas
+│   ├── mapa-do-repositorio.md   ← este arquivo
 │   ├── dan/                     ← Notas de Arquitetura Adiadas
 │   │   ├── 0001-exposicao-como-servico.md
 │   │   ├── 0002-sobreposicao-texto-nativo.md

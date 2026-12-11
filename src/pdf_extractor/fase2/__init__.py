@@ -20,6 +20,6 @@ Duas características do desenho, ambas resultado do grill-me:
   Fase 1, e a bbox estimada pelo modelo é ajustada para a união exata dos
   objetos nativos que ela contém.
 
-Ver CLAUDE.md > "Grill-me da Fase 2" para as decisões e a validação
+Ver `docs/fases/fase2.md` > "Grill-me da Fase 2" para as decisões e a validação
 empírica que as fundamentou.
 """

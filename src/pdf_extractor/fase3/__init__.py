@@ -20,6 +20,6 @@ Três características do desenho, todas resultado do grill-me:
 - **Nada some em silêncio.** Falha de extração, conteúdo vindo de OCR,
   descrição de imagem e bloco deduplicado aparecem marcados no Markdown.
 
-Ver CLAUDE.md > "Grill-me da Fase 3" e "Anatomia e Fluxo da Fase 3" para as
+Ver `docs/fases/fase3.md` > "Grill-me da Fase 3" e "Anatomia e Fluxo da Fase 3" para as
 decisões e a pesquisa que as fundamentou.
 """

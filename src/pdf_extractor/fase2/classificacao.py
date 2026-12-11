@@ -10,7 +10,7 @@ mantém o módulo testável em milissegundos, com objetos construídos à mão e
 sem PDF nenhum — relevante numa fase em que as outras etapas custam minutos
 por rodada.
 
-Ver CLAUDE.md > "Roteamento do `VETOR_GRAFICO`" para a cascata e,
+Ver `docs/fases/fase2.md` > "Roteamento do `VETOR_GRAFICO`" para a cascata e,
 especialmente, para a correção da ordem descoberta ao desenhar este módulo.
 
 A definição de "isto é uma grade" mora em `fase2.tabela` (`forma_grade`),
@@ -134,7 +134,7 @@ def _rotear_vetor(
     Grade é avaliada primeiro porque uma tabela nativa **tem texto dentro
     dela**, e portanto também dispara o sinal de conflito. Checar conflito
     antes tornaria o teste de grade inalcançável e o parser de tabela código
-    morto. Ver CLAUDE.md > "Correção da ordem da cascata".
+    morto. Ver `docs/fases/fase2.md` > "Correção da ordem da cascata".
     """
     retas = _retas_contidas(objeto.bbox, caixas_vetoriais)
 

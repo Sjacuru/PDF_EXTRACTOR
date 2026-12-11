@@ -92,9 +92,8 @@ _Avoid_: sinônimos rejeitados
 
 ### grill-me
 
-Arquivo de prompt: `docs/prompts/grill-me.md`.
-Skill to-PRD: `docs/prompts/To-PRD.md`.
-PDF de referência do IPMP: `docs/IPMP TCU2026 - Indicador_percepcao_maturidade.pdf`.
+Arquivo de prompt: `docs/prompts/01_grill-me.md`.
+Skill to-PRD: `docs/prompts/02_To-PRD.md`.
 
 Use antes de projetar cada novo módulo para submeter o plano a um teste de estresse em relação ao modelo de domínio e às decisões documentadas. Atualize o CONTEXT.md e os ADRs em linha à medida que as decisões se consolidam — não acumule alterações para depois.
 

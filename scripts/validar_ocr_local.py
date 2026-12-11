@@ -24,7 +24,7 @@ instalação específico desta máquina, não algo que o adaptador deva assumir
 — a máquina canônica terá o seu próprio.
 
 Os quatro ajustes abaixo foram descobertos empiricamente; três não são óbvios e
-sem eles o OCR não funciona (ver CLAUDE.md, "Validação do gate do Ramo 3").
+sem eles o OCR não funciona (ver `docs/fases/fase2.md`, "Validação do gate do Ramo 3").
 """
 
 import os

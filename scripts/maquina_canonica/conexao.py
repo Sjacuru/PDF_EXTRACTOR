@@ -4,7 +4,7 @@ cada script novo. Qualquer coisa que precise SSH/SFTP na maquina canonica
 deve importar daqui, nunca reescrever `paramiko.SSHClient()` com IP fixo.
 
 Sempre prefere a rede local (mais estavel; a rota publica teve quedas
-consistentes em 2026-09-11, ver CLAUDE.md) e autentica por chave, nunca por
+consistentes em 2026-09-11, ver scripts/maquina_canonica/README.md) e autentica por chave, nunca por
 senha (a senha em .env e so backup historico).
 
 A porta SSH pode diferir entre as duas rotas: desde 2026-10-08 o roteador

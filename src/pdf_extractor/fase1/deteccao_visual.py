@@ -6,8 +6,8 @@ Deliberadamente não usa o restante do Surya (layout, OCR, reconhecimento
 de tabela) — essa parte completa exige um servidor de inferência local
 (vllm ou llama.cpp) rodando à parte, fora do escopo desta versão. Só o
 detector de linha de texto é usado: é um modelo torch pequeno e autônomo,
-sem essa exigência (ver CLAUDE.md, decisão do item 6, para o raciocínio
-completo).
+sem essa exigência (ver `docs/fases/fase1.md > "Implementação da Fase 1"`,
+item 6, para o raciocínio completo).
 
 Por isso `conteudo` nunca é "preenchido" aqui: o detector acha ONDE há
 texto, não O QUE o texto diz — isso permanece tarefa de OCR completo,

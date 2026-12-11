@@ -2,7 +2,7 @@
 backend llamacpp local.
 
 Encapsula o que a validação empírica do gate do Ramo 3 descobriu (ver
-CLAUDE.md > "Validação do gate do Ramo 3"): quatro ajustes obrigatórios ao
+`docs/fases/fase2.md` > "Validação do gate do Ramo 3"): quatro ajustes obrigatórios ao
 ambiente do Surya, nenhum deles o padrão de fábrica do pacote, sem os quais
 o motor trava (`device lost` na GPU integrada), degenera em loop de
 repetição, ou silenciosamente devolve lixo a partir da segunda requisição.
@@ -16,7 +16,8 @@ conexão recusada em mais uma, por baixo delas: os dois reenvios HTTP
 padrão da biblioteca `openai` a cada geração (ver
 `fase2/cliente_surya.py`). Escrever uma terceira
 camada de retry por cima duplicaria lógica já testada dentro da dependência
-e arriscaria divergir dela. Ver CLAUDE.md > "Achado ao desenhar o item 4".
+e arriscaria divergir dela. Ver `docs/fases/fase2.md` > "Achado ao desenhar o
+item 4".
 """
 
 from __future__ import annotations

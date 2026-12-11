@@ -27,7 +27,8 @@ vertical. Linha de grade cruza repetidamente outras linhas de grade; borda
 de moldura só cruza nos 4 cantos; haste de letra não cruza nada. Testada
 contra os 6 casos reais conhecidos (2 tabelas do PDF sintético, 2 falsos
 positivos do PDF de glifo vetorial, 2 tabelas do manual com mescla) — única
-das três que acerta as 6. Ver CLAUDE.md > "Regra de cruzamento" para o
+das três que acerta as 6. Ver `docs/fases/fase2.md` > "Validação do item 3
+(parser de tabela) contra o manual real" para o
 histórico completo, incluindo o caso espelhado (lista com bordas, 1 coluna)
 que motivou o limiar ser simétrico entre as duas direções.
 

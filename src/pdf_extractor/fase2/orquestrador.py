@@ -293,7 +293,7 @@ def classificar_e_extrair(
 
     Devolve `(paginas_finais, falhas)`: `paginas_finais` no mesmo formato
     de entrada, com todo objeto terminando com `proveniencia` decidida
-    (nunca `None` — ver "Regra dos defaults" no CLAUDE.md); `falhas` é o
+    (nunca `None` — ver `docs/fases/fase2.md` > "Regra dos defaults"); `falhas` é o
     agregado de toda falha registrada no documento, para relatório de
     auditoria por lote sem precisar vasculhar cada objeto de novo (mesmo
     padrão já usado por `reconciliar_pagina`).

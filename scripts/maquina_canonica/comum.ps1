@@ -1,8 +1,8 @@
 # Funcoes compartilhadas pelos scripts de alternancia de modelo da maquina
 # canonica (RTX 5070 Ti, 16GB VRAM). Principio: um modelo de inferencia por
 # vez na GPU -- gpt-oss-20b (~13,8GB) e o VLM de descricao nao cabem juntos,
-# entao ativar um sempre para o outro primeiro. Ver CLAUDE.md, "Forma de
-# execucao da Fase 2".
+# entao ativar um sempre para o outro primeiro. Ver docs/fases/fase2.md,
+# "Forma de execucao da Fase 2".
 
 function Parar-LlamaServerExistente {
     $processos = Get-Process -Name llama-server -ErrorAction SilentlyContinue
