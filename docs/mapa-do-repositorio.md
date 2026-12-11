@@ -9,7 +9,9 @@ PDF_Extractor/
 ├── docs/
 │   ├── adr/                     ← Registros de Decisão de Arquitetura
 │   │   ├── 0001-execucao-local-first.md
-│   │   └── 0002-perfil-gpu-canonico.md
+│   │   ├── 0002-perfil-gpu-canonico.md
+│   │   ├── 0003-geometria-exata-primeiro.md
+│   │   └── 0004-conteudo-em-html-normalizado.md
 │   ├── fases/                   ← histórico de desenho e implementação por fase (README.md, fase1.md, fase2.md, fase3.md)
 │   ├── metodologia.md           ← modelos e regras de ADR, DAN, CONTEXT.md e grill-me
 │   ├── pendencias.md            ← índice das pendências abertas

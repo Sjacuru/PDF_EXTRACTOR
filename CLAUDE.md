@@ -27,6 +27,7 @@ Um sistema modular de preparação de dados para IA: converte documentos visuais
 - **Idioma dos documentos:** português brasileiro (pt-BR) apenas — fora de escopo suporte a outros idiomas.
 - **Gerenciamento de ambiente/dependências:** uv (`pyproject.toml` + lockfile), com grupos de dependências opcionais para expressar os dois perfis de hardware (ex.: extra `[gpu]` para PyTorch+CUDA).
 - **Validação de fidelidade:** golden-files (editáveis manualmente, versionados) como espinha dorsal + checks estruturais automatizados (contagem de páginas/tabelas/headings) como complemento; revisão humana concentrada no momento de criar/atualizar um golden-file, não em toda execução.
+- **Geometria exata primeiro** (ADR-0003): a posição vem da introspecção nativa e nunca é reestimada por modelo onde o dado exato existe; o OCR lê, a Fase 1 posiciona. **`conteudo` em HTML normalizado** é o contrato entre a Fase 2 e a Fase 3 (ADR-0004); só a Fase 3 escreve Markdown.
 
 ## Estado atual e próximo passo
 
